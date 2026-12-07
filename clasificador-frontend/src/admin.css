@@ -79,6 +79,7 @@ input:focus-visible, select:focus-visible { outline: 3px solid #a797ec; outline-
 .warn-chip { background: #fff4e6; color: var(--warn) }
 .muted-chip { background: #f2f1f4; color: var(--ink-3) }
 .alert.info { background: #f1f4fb; color: #3f5683 }
+.alert.success { background: #eaf5ef; color: #28734f }
 .alert.with-action { display: flex; justify-content: space-between; gap: 12px; align-items: center }
 .alert { font-size: 12.5px }
 

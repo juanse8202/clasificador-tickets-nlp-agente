@@ -9,6 +9,7 @@ export default function AgentReviews() {
   const [corrections, setCorrections] = useState({})
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const [notice, setNotice] = useState('')
 
   const refresh = useCallback(async () => {
     setError('')
@@ -19,9 +20,10 @@ export default function AgentReviews() {
   useEffect(() => { refresh() }, [refresh])
 
   async function resolve(sessionId, resolution) {
-    setBusy(true); setError('')
+    setBusy(true); setError(''); setNotice('')
     try {
-      await request(`/agent/reviews/${encodeURIComponent(sessionId)}`, { method: 'POST', body: { resolution, corrected_area: resolution === 'correct' ? corrections[sessionId] : null } })
+      const result = await request(`/agent/reviews/${encodeURIComponent(sessionId)}`, { method: 'POST', body: { resolution, corrected_area: resolution === 'correct' ? corrections[sessionId] : null } })
+      if (result.ticket_code) setNotice(`Ticket ${result.ticket_code} creado y notificado al área ${resolution === 'correct' ? corrections[sessionId] : 'sugerida'}. Puedes encontrarlo en Tickets.`)
       await refresh()
     } catch (e) { setError(e.message) } finally { setBusy(false) }
   }
@@ -29,6 +31,7 @@ export default function AgentReviews() {
   return <section className="section agent-review-page">
     <PageHeader kicker="AGENTE · REVISIÓN HUMANA" title="Solicitudes pendientes">Revisa, corrige o rechaza las clasificaciones que el agente dejó para atención humana.</PageHeader>
     {error && <div className="alert error" role="alert">{error}</div>}
+    {notice && <div className="alert success" role="status">{notice}</div>}
     {!items.length ? <div className="card agent-empty"><h3>No hay revisiones pendientes</h3><p>Cuando el agente derive un caso, aparecerá aquí.</p><button className="secondary-button" onClick={refresh} disabled={busy}>Actualizar</button></div> : <div className="agent-review-list">
       {items.map((item) => {
         const original = item.messages.filter((message) => message.role === 'user').map((message) => message.content).join('\n')

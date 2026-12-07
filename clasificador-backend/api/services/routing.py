@@ -99,6 +99,37 @@ def create_ticket(conn: sqlite3.Connection, name: str, email: str | None, messag
     return ticket
 
 
+def create_agent_ticket(conn: sqlite3.Connection, message: str, prediction: dict,
+                        area_label: str) -> dict:
+    """Persiste una derivación aprobada por una persona y avisa al área elegida."""
+    area = conn.execute('SELECT * FROM areas WHERE etiqueta_modelo = ? AND activa = 1',
+                        (area_label,)).fetchone()
+    if area is None:
+        raise RoutingError(422, 'El área elegida no existe o está inactiva.')
+    probabilities = prediction.get('probabilities') or {}
+    label = prediction.get('label')
+    confidence = probabilities.get(label) if label else None
+    stamp = now()
+    ticket_id = conn.execute(
+        'INSERT INTO tickets (cliente_nombre, cliente_email, mensaje, etiqueta_predicha, confianza, '
+        'probabilidades, area_id, estado, requiere_revision, corregido, creado_en, actualizado_en) '
+        "VALUES (?, NULL, ?, ?, ?, ?, ?, 'nuevo', 0, ?, ?, ?)",
+        ('Cliente del asistente', message, label, confidence, json.dumps(probabilities), area['id'],
+         int(label != area_label), stamp, stamp)).lastrowid
+    code = f'TK-{stamp[:4]}-{ticket_id:06d}'
+    conn.execute('UPDATE tickets SET codigo = ? WHERE id = ?', (code, ticket_id))
+    log_event(conn, ticket_id, 'creado', {'canal': 'asistente'}, 'cliente')
+    log_event(conn, ticket_id, 'clasificacion',
+              {'etiqueta': label, 'confianza': confidence, 'motivo': None}, 'agente')
+    if label != area_label:
+        log_event(conn, ticket_id, 'reasignacion_area',
+                  {'desde': label, 'hacia': area['nombre'], 'correccion_modelo': True}, 'admin')
+    log_event(conn, ticket_id, 'enrutado', {'area': area['nombre']}, 'admin')
+    ticket = dict(conn.execute('SELECT * FROM tickets WHERE id = ?', (ticket_id,)).fetchone())
+    notify_area(conn, ticket, dict(area))
+    return ticket
+
+
 def update_ticket(conn: sqlite3.Connection, ticket_id: int, changes: dict, actor: str = 'admin') -> dict:
     ticket = conn.execute('SELECT * FROM tickets WHERE id = ?', (ticket_id,)).fetchone()
     if ticket is None:

@@ -4,11 +4,14 @@ from __future__ import annotations
 import threading
 import time
 from fastapi import APIRouter, Depends, HTTPException, Request
+import sqlite3
 
 from api.auth import require_admin
+from api.db import get_db
 from api.model import model_or_503
 from api.routers.public import RateLimiter
 from api.schemas import AgentChatInput, AgentReviewInput
+from api.services.routing import RoutingError, create_agent_ticket
 from src.agent.llm import AnthropicDecisionModel
 from src.agent.reception import AgentSession, JsonlEventLogger, ReceptionAgent
 from src.models.train import ROOT
@@ -89,16 +92,38 @@ def pending_reviews():
 
 
 @router.post('/reviews/{session_id}', dependencies=[Depends(require_admin)])
-def resolve_review(session_id: str, payload: AgentReviewInput):
+def resolve_review(session_id: str, payload: AgentReviewInput,
+                   conn: sqlite3.Connection = Depends(get_db)):
     with sessions_lock:
         record = sessions.get(session_id)
         if record is None:
             raise HTTPException(status_code=404, detail='La revisión expiró o no existe.')
         session = record[0]
+        prediction = session.pending_prediction or {}
+        if session.status != 'handoff':
+            raise HTTPException(status_code=409, detail='La revisión ya fue resuelta.')
+        if payload.resolution == 'approve' and not prediction.get('label'):
+            raise HTTPException(status_code=422, detail='No hay sugerencia automática para aprobar.')
+        if payload.resolution == 'correct' and not payload.corrected_area:
+            raise HTTPException(status_code=422, detail='Selecciona el área corregida.')
+        ticket = None
+        if payload.resolution in {'approve', 'correct'}:
+            area_label = payload.corrected_area if payload.resolution == 'correct' else prediction['label']
+            customer_message = '\n'.join(m['content'] for m in session.messages
+                                         if m.get('role') == 'user').strip()
+            try:
+                with conn:
+                    ticket = create_agent_ticket(conn, customer_message, prediction, area_label)
+            except RoutingError as exc:
+                raise HTTPException(status_code=exc.status, detail=exc.detail) from exc
         try:
             result = _review_agent().resolve_handoff(session, payload.resolution,
                                                      corrected_area=payload.corrected_area)
         except ValueError as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
         sessions.pop(session_id, None)
+    if ticket:
+        result['ticket_code'] = ticket['codigo']
+        result['ticket_id'] = ticket['id']
+        result['message'] += f" Ticket creado: {ticket['codigo']}. Lo encontrarás en Tickets y en Notificaciones del área {area_label}."
     return result
