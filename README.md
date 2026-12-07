@@ -27,7 +27,6 @@ Desde la raíz del proyecto, con **Python 3.12**:
 python3.12 -m venv .venv312
 source .venv312/bin/activate
 python -m pip install -r requirements.txt
-python -m pip install --no-deps 'https://github.com/explosion/spacy-models/releases/download/es_core_news_sm-3.8.0/es_core_news_sm-3.8.0-py3-none-any.whl'
 ```
 
 Las versiones de dependencias están fijadas en `requirements.txt`. Para ejecutar el notebook EDA se necesitan además `pandas`, `matplotlib` e `ipykernel` en el entorno utilizado por Jupyter.
@@ -59,6 +58,14 @@ Los archivos crudos, procesados y artefactos están excluidos de Git. Cada integ
 ## Pipeline NLP
 
 El pipeline utiliza normalización, tokenización, stop words en español, **stemming o lematización** y TF-IDF con **unigramas o unigramas y bigramas**. La normalización aplica Unicode NFKC y minúsculas, elimina URLs, puntuación y emojis, y conserva tildes y números. Las negaciones `no`, `ni`, `nunca`, `jamás`, `jamas`, `tampoco` y `sin` se conservan al retirar stop words.
+
+### Agente de recepción y clasificación
+
+El módulo `src/agent/` implementa un agente conversacional que usa el pipeline como herramienta y deriva casos ambiguos o fallidos a revisión humana. Está conectado al chat público `/asistente` y a la cola administrativa `/admin/revisiones-agente`. Consulta [Agente de recepción](docs/AGENTE_RECEPCION.md) para el contrato, configuración de `ANTHROPIC_API_KEY`, ejecución y matriz de cinco casos reproducibles.
+
+### Aplicación web integrada
+
+El backend FastAPI y el frontend React están copiados en `clasificador-backend/` y `clasificador-frontend/`, con procedencia registrada en [COMPONENTES_BASE.md](docs/COMPONENTES_BASE.md). Para ejecutarlos, consulta las instrucciones de [`clasificador-backend/README.md`](clasificador-backend/README.md) y [`Agente de recepción`](docs/AGENTE_RECEPCION.md). El entorno Python y los artefactos del modelo se preparan desde la raíz.
 
 Ejemplo con «No puedo aplicar el cupón de descuento 😊»:
 
@@ -223,6 +230,9 @@ Las pruebas abarcan el procesamiento, la comparación, las particiones y la audi
 - `src/data/`: preparación, validación y particiones.
 - `src/nlp/`: normalización y tokenización compartidas.
 - `src/models/`: entrenamiento, comparación e inferencia.
+- `src/agent/`: agente de recepción y clasificación.
+- `clasificador-backend/`: copia individual del backend FastAPI.
+- `clasificador-frontend/`: copia individual del frontend React.
 - `data/templates/`: plantillas y borradores versionados.
 - `notebooks/`: análisis exploratorio.
 - `docs/`: alcance, fuentes, requisitos y análisis.
@@ -232,10 +242,11 @@ Las pruebas abarcan el procesamiento, la comparación, las particiones y la audi
 
 - [Informe técnico](docs/INFORME_TECNICO.md): problema, dataset, decisiones, resultados, arquitectura y asistencia de IA.
 - [Contribuciones](CONTRIBUCIONES.md): Alvaro, AlexTiclla y juanse8202, según los autores reales de Git y sus commits/PR.
+- [Procedencia de componentes](docs/COMPONENTES_BASE.md): repositorios de origen y commits base de las copias locales de backend y frontend.
 - Diapositivas en [PDF](docs/PRESENTACION.pdf) y [HTML interactivo](docs/PRESENTACION.html), disponibles sin conexión.
 - [Cierre de entrega](docs/ENTREGA.md): revisión del PR documental y publicación coordinada de `entrega-final` después de integrarlo en `main`.
 
-El docente aprobó usar varios repositorios, según la confirmación del equipo. Los componentes actuales son NLP, backend y frontend, alojados por separado en `topicos-proyecto`.
+El docente aprobó usar varios repositorios, según la confirmación del equipo. Los repositorios compartidos siguen alojados por separado en `topicos-proyecto`; este fork individual incluye copias de backend y frontend. Sus commits de origen están registrados en [Procedencia de componentes](docs/COMPONENTES_BASE.md).
 
 ## Mejoras futuras
 
