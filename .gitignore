@@ -243,3 +243,24 @@ node_modules/
 
 /artifacts/comparison_customers_v2/
 /artifacts/comparison_customers_v3/
+
+# Archivos locales o generados que no se deben publicar
+/Enunciado_Parcial_Final_Agente_IA_Actualizado.pdf
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/.mypy_cache/
+**/.ruff_cache/
+**/.venv*/
+**/venv/
+**/env/
+**/node_modules/
+/clasificador-frontend/dist/
+/clasificador-frontend/build/
+**/.env.*
+!**/.env.example
+*.log
+*.sqlite
+*.sqlite3
+*.db
+/artifacts/agent/
