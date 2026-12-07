@@ -427,8 +427,8 @@ python -m src.models.render_comparison_report artifacts/comparison_customers_v3 
 # Backend
 cd ../clasificador-backend
 MODEL_DIR=artifacts/comparison_customers_v3 ADMIN_PASSWORD=… SECRET_KEY=… \
-  PYTHONPATH=../clasificador-tickets-nlp ../clasificador-tickets-nlp/.venv312/bin/python -m uvicorn api.main:app --port 8000
-PYTHONPATH=../clasificador-tickets-nlp ../clasificador-tickets-nlp/.venv312/bin/python -m pytest -q
+  PYTHONPATH=.. ../.venv312/bin/python -m uvicorn api.main:app --port 8000
+PYTHONPATH=.. ../.venv312/bin/python -m pytest -q
 
 # Frontend
 cd ../clasificador-frontend && npm install && npm run build && npm run dev

@@ -1,0 +1,104 @@
+"""API del agente público y revisión administrativa human-in-the-loop."""
+from __future__ import annotations
+
+import threading
+import time
+from fastapi import APIRouter, Depends, HTTPException, Request
+
+from api.auth import require_admin
+from api.model import model_or_503
+from api.routers.public import RateLimiter
+from api.schemas import AgentChatInput, AgentReviewInput
+from src.agent.llm import AnthropicDecisionModel
+from src.agent.reception import AgentSession, JsonlEventLogger, ReceptionAgent
+from src.models.train import ROOT
+
+router = APIRouter(prefix='/agent')
+sessions: dict[str, tuple[AgentSession, float]] = {}
+sessions_lock = threading.RLock()
+limiter = RateLimiter()
+SESSION_TTL_SECONDS = 30 * 60
+MAX_SESSIONS = 500
+AGENT_RATE_LIMIT_PER_MINUTE = 5
+
+
+class _ReviewMetadata:
+    provider_name = 'human_review'
+    model = None
+
+
+def _cleanup_sessions(now: float) -> None:
+    expired = [key for key, (_, touched) in sessions.items()
+               if now - touched > SESSION_TTL_SECONDS]
+    for key in expired:
+        sessions.pop(key, None)
+    if len(sessions) >= MAX_SESSIONS:
+        oldest = sorted(sessions, key=lambda key: sessions[key][1])
+        for key in oldest[:len(sessions) - MAX_SESSIONS + 1]:
+            sessions.pop(key, None)
+
+
+def _agent():
+    try:
+        decision_model = AnthropicDecisionModel()
+    except ValueError as exc:
+        raise HTTPException(status_code=503,
+                            detail='El asistente no está configurado. El administrador debe definir ANTHROPIC_API_KEY.') from exc
+    logger = JsonlEventLogger(ROOT / 'artifacts/agent/events.jsonl')
+    return ReceptionAgent(model_or_503(), decision_model, logger)
+
+
+def _review_agent():
+    # La persona puede resolver revisiones aunque la API LLM esté temporalmente fuera de servicio.
+    return ReceptionAgent(None, _ReviewMetadata(), JsonlEventLogger(ROOT / 'artifacts/agent/events.jsonl'))
+
+
+@router.post('/chat')
+def chat(payload: AgentChatInput, request: Request):
+    client_ip = request.client.host if request.client else 'desconocido'
+    if not limiter.allow(client_ip, AGENT_RATE_LIMIT_PER_MINUTE):
+        raise HTTPException(status_code=429, detail='Alcanzaste el límite de mensajes. Inténtalo de nuevo en un minuto.')
+    now = time.monotonic()
+    with sessions_lock:
+        _cleanup_sessions(now)
+        if payload.session_id:
+            record = sessions.get(payload.session_id)
+            if record is None:
+                raise HTTPException(status_code=404, detail='La conversación expiró o no existe. Inicia otra.')
+            session = record[0]
+        else:
+            session = AgentSession.new()
+    result = _agent().handle(payload.message, session)
+    with sessions_lock:
+        sessions[session.id] = (session, time.monotonic())
+    return result
+
+
+@router.get('/reviews', dependencies=[Depends(require_admin)])
+def pending_reviews():
+    now = time.monotonic()
+    with sessions_lock:
+        _cleanup_sessions(now)
+        pending = []
+        for session, _ in sessions.values():
+            if session.status == 'handoff':
+                pending.append({'session_id': session.id,
+                                'messages': session.messages,
+                                'prediction': session.pending_prediction})
+    return {'items': pending, 'total': len(pending)}
+
+
+@router.post('/reviews/{session_id}', dependencies=[Depends(require_admin)])
+def resolve_review(session_id: str, payload: AgentReviewInput):
+    with sessions_lock:
+        record = sessions.get(session_id)
+        if record is None:
+            raise HTTPException(status_code=404, detail='La revisión expiró o no existe.')
+        session = record[0]
+        try:
+            result = _review_agent().resolve_handoff(session, payload.resolution,
+                                                     corrected_area=payload.corrected_area)
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+        sessions.pop(session_id, None)
+    return result
