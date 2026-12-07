@@ -99,9 +99,14 @@ class ReceptionAgent:
                     if decision['action'] == 'classify':
                         raise ValueError('El modelo solicitó repetir una herramienta; límite de una llamada alcanzado.')
                     if decision['action'] == 'respond':
-                        # El texto final siempre comunica la etiqueta real devuelta por la herramienta.
-                        decision['message'] = (f"El área sugerida para tu solicitud es {prediction['label']}. "
-                                               'Una persona puede revisar la asignación si hace falta.')
+                        # Las solicitudes clasificadas esperan aprobación humana antes de crear
+                        # el ticket y notificar al área.
+                        decision = {
+                            'action': 'handoff',
+                            'reason': 'clasificacion_pendiente_revision_humana',
+                            'message': (f"El área sugerida para tu solicitud es {prediction['label']}. "
+                                        'La envié a revisión humana antes de crear el ticket.'),
+                        }
         except Exception as exc:
             status_code = getattr(getattr(exc, 'response', None), 'status_code', None)
             error_type = type(exc).__name__

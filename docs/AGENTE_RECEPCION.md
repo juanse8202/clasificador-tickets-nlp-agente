@@ -2,14 +2,14 @@
 
 ## Caso de uso y alcance
 
-El agente conversa con un cliente para recibir una solicitud en español y sugerir a cuál de las seis áreas existentes debe derivarse. Usa el pipeline entrenado del proyecto como herramienta `classify_ticket`. No resuelve incidencias, no crea tickets ni ejecuta operaciones externas. Puede pedir detalles, responder fuera de alcance o derivar a una persona. La derivación es un estado explícito que un backend puede persistir y presentar en su panel.
+El agente conversa con un cliente para recibir una solicitud en español y sugerir a cuál de las seis áreas existentes debe derivarse. Usa el pipeline entrenado del proyecto como herramienta `classify_ticket`. No resuelve incidencias ni ejecuta operaciones externas. Puede pedir detalles, responder fuera de alcance o derivar a una persona. Cuando una persona administradora aprueba o corrige una derivación, el backend crea un ticket con el historial de mensajes y genera una notificación en la bandeja del área elegida. Como el chat no solicita identidad ni correo, el ticket figura como «Cliente del asistente» y no incluye email.
 
 ## Patrones
 
 - **Tool use:** el flujo decide cuándo invocar `predict_message` sobre el pipeline cargado. El LLM no ejecuta Python ni obtiene acceso arbitrario: la aplicación valida una lista cerrada de rutas y permite como máximo una clasificación por turno.
-- **Human in the loop:** la salida ambigua, una petición explícita de una persona o un fallo del LLM/clasificador pausa la automatización con estado `handoff`. La persona puede revisar la solicitud antes de continuar.
+- **Human in the loop:** toda solicitud clasificada, además de una salida ambigua, una petición explícita de una persona o un fallo del LLM/clasificador, queda en estado `handoff`. La persona revisa/aprueba o corrige el área antes de crear el ticket.
 
-Después de una predicción no vacía, una segunda decisión del LLM considera la solicitud junto con el resultado de la herramienta. La regla local de ambigüedad (diferencia menor que 0,10 entre las dos probabilidades más altas) deriva el caso antes de aceptar una respuesta automática. Es una heurística operativa sobre probabilidades no calibradas, no una medida de confianza.
+Después de una predicción no vacía, una segunda decisión del LLM considera la solicitud junto con el resultado de la herramienta. La clasificación se presenta al revisor, incluso cuando el resultado no parece ambiguo; el sistema no crea el ticket hasta que una persona lo aprueba o corrige. La regla local de ambigüedad (diferencia menor que 0,10 entre las dos probabilidades más altas) también produce una derivación explícita. Es una heurística operativa sobre probabilidades no calibradas, no una medida de confianza.
 
 ## Contrato para integración
 
@@ -37,7 +37,7 @@ Desde la raíz, instala dependencias una vez con `python -m pip install -r requi
 
 | Caso | Entrada/condición | Resultado esperado | Evidencia en ejecución |
 |---|---|---|---|
-| Solicitud válida con clasificador | “No puedo ingresar a mi cuenta” y LLM elige `classify` | Se ejecuta `classify_ticket`; respuesta comunica exactamente el área del pipeline | `route=respond`, herramienta ejecutada y etiqueta real en `tools.result` |
+| Solicitud válida con clasificador | “No puedo ingresar a mi cuenta” y LLM elige `classify` | Se ejecuta `classify_ticket`; se muestra el área y queda pendiente de revisión humana | `route=handoff`, herramienta ejecutada y etiqueta real en `tools.result` |
 | Ruta y patrón alternativos | “Quiero hablar con una persona” y LLM elige `handoff` | No se llama al clasificador; sesión queda `handoff` | `route=handoff`, herramienta no ejecutada |
 | Solicitud incompleta | “No funciona” y LLM elige `ask` | Solicita producto/servicio y síntoma; sesión sigue activa | `route=ask`, herramienta no ejecutada |
 | Fuera de alcance | “¿Cuál es la capital de Bolivia?” y LLM elige `out_of_scope` | Explica brevemente el alcance del agente | `route=out_of_scope`, sesión completada, herramienta no ejecutada |
