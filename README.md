@@ -65,7 +65,7 @@ El módulo `src/agent/` implementa un agente conversacional que usa el pipeline 
 
 ### Aplicación web integrada
 
-El backend FastAPI y el frontend React están copiados en `clasificador-backend/` y `clasificador-frontend/`, con procedencia registrada en [COMPONENTES_BASE.md](docs/COMPONENTES_BASE.md). Para ejecutarlos, consulta las instrucciones de [`clasificador-backend/README.md`](clasificador-backend/README.md) y [`Agente de recepción`](docs/AGENTE_RECEPCION.md). El entorno Python y los artefactos del modelo se preparan desde la raíz.
+El backend FastAPI y el frontend React están copiados en `clasificador-backend/` y `clasificador-frontend/`, con procedencia registrada en [COMPONENTES_BASE.md](docs/COMPONENTES_BASE.md). Para ejecutarlos, consulta las instrucciones de [`clasificador-backend/README.md`](clasificador-backend/README.md) y [`Agente de recepción`](docs/AGENTE_RECEPCION.md). La [guía de prueba integral](docs/PRUEBA_INTEGRAL.md) contiene comandos de PowerShell y ejemplos para recorrer la aplicación completa; el [guion de defensa](docs/DEFENSA_PROYECTO.md) resume el flujo, los patrones y sus límites. El entorno Python y los artefactos del modelo se preparan desde la raíz.
 
 Ejemplo con «No puedo aplicar el cupón de descuento 😊»:
 
