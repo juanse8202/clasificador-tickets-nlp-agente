@@ -25,10 +25,11 @@ def make_agent(monkeypatch, decision_model, tmp_path):
                           JsonlEventLogger(tmp_path / 'events.jsonl'))
 
 
-def test_valid_request_calls_classifier_tool_and_uses_real_label(monkeypatch, tmp_path):
+def test_valid_request_calls_classifier_tool_and_hands_off_real_label_for_review(monkeypatch, tmp_path):
     decisions = ScriptedDecisionModel(('classify', 'Clasificar.'), ('respond', 'Respuesta'))
     result = make_agent(monkeypatch, decisions, tmp_path).handle('No puedo ingresar a mi cuenta')
-    assert result['action'] == 'respond'
+    assert result['action'] == 'handoff'
+    assert result['status'] == 'handoff'
     assert result['suggested_area'] == 'Soporte TI'
     assert 'Soporte TI' in result['message']
     assert decisions.calls[1]['prediction']['label'] == 'Soporte TI'

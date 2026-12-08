@@ -66,6 +66,15 @@ Los endpoints de predicción y métricas del panel requieren autenticación. La 
 
 El clasificador de terminal también permite repetir `--model` para comparar varios pipelines, mostrar probabilidades por área y examinar el preprocesamiento de cada uno. Su comparación no reentrena ni sustituye la evaluación con etiquetas.
 
+## Patrones agénticos aplicados
+
+El agente de recepción implementa **tool use** y **human in the loop** en un mismo flujo. Se eligieron porque permiten reutilizar el clasificador existente como herramienta verificable y mantener una revisión humana antes de crear un ticket a partir de una predicción.
+
+1. **Tool use:** ante una solicitud concreta, el modelo de lenguaje elige una ruta dentro de un conjunto cerrado de acciones. Si elige `classify`, la aplicación invoca `predict_message` con el pipeline serializado del proyecto, con un máximo de una clasificación por turno. El resultado real —el área sugerida y los datos de predicción permitidos— se incorpora a la siguiente decisión del modelo y se conserva en la respuesta y el registro. El LLM no ejecuta código ni puede llamar herramientas arbitrarias.
+2. **Human in the loop:** después de una clasificación, la solicitud queda en estado `handoff`, incluso si el modelo de lenguaje propone responder. En `/admin/revisiones-agente`, una persona puede aprobar el área sugerida, corregirla o rechazar la solicitud. Solo al aprobar o corregir se crea el ticket y se notifica al área correspondiente; los casos ambiguos y los fallos también se derivan para revisión.
+
+La matriz de escenarios, el contrato, los límites y los pasos para ejecutar este flujo están en [Agente de recepción y clasificación](AGENTE_RECEPCION.md). Incluye rutas de clasificación, derivación, solicitud incompleta, fuera de alcance y fallo del servicio.
+
 La separación en varios repositorios fue aprobada por el docente, según la confirmación del equipo. [ARQUITECTURA.md](ARQUITECTURA.md) describe los componentes y [ENTREGA.md](ENTREGA.md) explica cómo coordinar sus versiones.
 
 ## Reproducción y evidencia
