@@ -1,0 +1,434 @@
+{
+  "labels": [
+    "Atención al Cliente",
+    "Finanzas",
+    "Logística",
+    "Marketing",
+    "Soporte TI",
+    "Ventas"
+  ],
+  "splits": {
+    "train": {
+      "records": 15560,
+      "class_counts": {
+        "Atención al Cliente": 2828,
+        "Finanzas": 2655,
+        "Logística": 1978,
+        "Marketing": 387,
+        "Soporte TI": 4894,
+        "Ventas": 2818
+      },
+      "class_share": {
+        "Atención al Cliente": 0.1817,
+        "Finanzas": 0.1706,
+        "Logística": 0.1271,
+        "Marketing": 0.0249,
+        "Soporte TI": 0.3145,
+        "Ventas": 0.1811
+      },
+      "words": {
+        "count": 15560,
+        "mean": 5.91,
+        "median": 6.0,
+        "min": 3,
+        "max": 14,
+        "p25": 5.0,
+        "p75": 7.0
+      },
+      "chars": {
+        "count": 15560,
+        "mean": 40.86,
+        "median": 40.0,
+        "min": 19,
+        "max": 81,
+        "p25": 34.0,
+        "p75": 47.0
+      },
+      "words_histogram": [
+        {
+          "bin": "1-2",
+          "count": 0
+        },
+        {
+          "bin": "3-4",
+          "count": 2962
+        },
+        {
+          "bin": "5-6",
+          "count": 7389
+        },
+        {
+          "bin": "7-8",
+          "count": 4336
+        },
+        {
+          "bin": "9-10",
+          "count": 773
+        },
+        {
+          "bin": "11-12",
+          "count": 82
+        },
+        {
+          "bin": "13-14",
+          "count": 18
+        },
+        {
+          "bin": "15+",
+          "count": 0
+        }
+      ],
+      "words_by_class": {
+        "Atención al Cliente": {
+          "count": 2828,
+          "mean": 6.17,
+          "median": 6.0,
+          "min": 3,
+          "max": 11,
+          "p25": 5.0,
+          "p75": 7.0
+        },
+        "Finanzas": {
+          "count": 2655,
+          "mean": 6.15,
+          "median": 6.0,
+          "min": 3,
+          "max": 10,
+          "p25": 5.0,
+          "p75": 7.0
+        },
+        "Logística": {
+          "count": 1978,
+          "mean": 6.65,
+          "median": 7.0,
+          "min": 4,
+          "max": 10,
+          "p25": 6.0,
+          "p75": 7.0
+        },
+        "Marketing": {
+          "count": 387,
+          "mean": 7.63,
+          "median": 7.0,
+          "min": 5,
+          "max": 14,
+          "p25": 6.0,
+          "p75": 8.5
+        },
+        "Soporte TI": {
+          "count": 4894,
+          "mean": 5.55,
+          "median": 5.0,
+          "min": 3,
+          "max": 13,
+          "p25": 4.0,
+          "p75": 7.0
+        },
+        "Ventas": {
+          "count": 2818,
+          "mean": 5.29,
+          "median": 5.0,
+          "min": 3,
+          "max": 9,
+          "p25": 4.0,
+          "p75": 6.0
+        }
+      }
+    },
+    "validation": {
+      "records": 194,
+      "class_counts": {
+        "Atención al Cliente": 39,
+        "Finanzas": 25,
+        "Logística": 26,
+        "Marketing": 4,
+        "Soporte TI": 57,
+        "Ventas": 43
+      },
+      "class_share": {
+        "Atención al Cliente": 0.201,
+        "Finanzas": 0.1289,
+        "Logística": 0.134,
+        "Marketing": 0.0206,
+        "Soporte TI": 0.2938,
+        "Ventas": 0.2216
+      },
+      "words": {
+        "count": 194,
+        "mean": 7.06,
+        "median": 7.0,
+        "min": 5,
+        "max": 11,
+        "p25": 6.0,
+        "p75": 8.0
+      },
+      "chars": {
+        "count": 194,
+        "mean": 51.12,
+        "median": 50.0,
+        "min": 38,
+        "max": 71,
+        "p25": 45.0,
+        "p75": 56.0
+      },
+      "words_histogram": [
+        {
+          "bin": "1-2",
+          "count": 0
+        },
+        {
+          "bin": "3-4",
+          "count": 0
+        },
+        {
+          "bin": "5-6",
+          "count": 65
+        },
+        {
+          "bin": "7-8",
+          "count": 104
+        },
+        {
+          "bin": "9-10",
+          "count": 23
+        },
+        {
+          "bin": "11-12",
+          "count": 2
+        },
+        {
+          "bin": "13-14",
+          "count": 0
+        },
+        {
+          "bin": "15+",
+          "count": 0
+        }
+      ],
+      "words_by_class": {
+        "Atención al Cliente": {
+          "count": 39,
+          "mean": 7.21,
+          "median": 7.0,
+          "min": 5,
+          "max": 9,
+          "p25": 6.0,
+          "p75": 8.5
+        },
+        "Finanzas": {
+          "count": 25,
+          "mean": 7.44,
+          "median": 7.0,
+          "min": 5,
+          "max": 9,
+          "p25": 7.0,
+          "p75": 8.0
+        },
+        "Logística": {
+          "count": 26,
+          "mean": 7.65,
+          "median": 7.0,
+          "min": 7,
+          "max": 9,
+          "p25": 7.0,
+          "p75": 8.0
+        },
+        "Marketing": {
+          "count": 4,
+          "mean": 7.25,
+          "median": 7.0,
+          "min": 7,
+          "max": 8,
+          "p25": 7.0,
+          "p75": 7.25
+        },
+        "Soporte TI": {
+          "count": 57,
+          "mean": 7.0,
+          "median": 7.0,
+          "min": 5,
+          "max": 11,
+          "p25": 6.0,
+          "p75": 8.0
+        },
+        "Ventas": {
+          "count": 43,
+          "mean": 6.4,
+          "median": 6.0,
+          "min": 5,
+          "max": 8,
+          "p25": 5.5,
+          "p75": 7.0
+        }
+      }
+    },
+    "validation_real": {
+      "records": 448,
+      "class_counts": {
+        "Atención al Cliente": 70,
+        "Finanzas": 79,
+        "Logística": 55,
+        "Marketing": 8,
+        "Soporte TI": 160,
+        "Ventas": 76
+      },
+      "class_share": {
+        "Atención al Cliente": 0.1562,
+        "Finanzas": 0.1763,
+        "Logística": 0.1228,
+        "Marketing": 0.0179,
+        "Soporte TI": 0.3571,
+        "Ventas": 0.1696
+      },
+      "words": {
+        "count": 448,
+        "mean": 5.27,
+        "median": 5.0,
+        "min": 3,
+        "max": 8,
+        "p25": 4.0,
+        "p75": 6.0
+      },
+      "chars": {
+        "count": 448,
+        "mean": 36.31,
+        "median": 36.5,
+        "min": 21,
+        "max": 54,
+        "p25": 32.0,
+        "p75": 41.0
+      },
+      "words_histogram": [
+        {
+          "bin": "1-2",
+          "count": 0
+        },
+        {
+          "bin": "3-4",
+          "count": 127
+        },
+        {
+          "bin": "5-6",
+          "count": 251
+        },
+        {
+          "bin": "7-8",
+          "count": 70
+        },
+        {
+          "bin": "9-10",
+          "count": 0
+        },
+        {
+          "bin": "11-12",
+          "count": 0
+        },
+        {
+          "bin": "13-14",
+          "count": 0
+        },
+        {
+          "bin": "15+",
+          "count": 0
+        }
+      ],
+      "words_by_class": {
+        "Atención al Cliente": {
+          "count": 70,
+          "mean": 5.74,
+          "median": 6.0,
+          "min": 3,
+          "max": 8,
+          "p25": 5.0,
+          "p75": 6.0
+        },
+        "Finanzas": {
+          "count": 79,
+          "mean": 5.7,
+          "median": 6.0,
+          "min": 3,
+          "max": 8,
+          "p25": 5.0,
+          "p75": 6.0
+        },
+        "Logística": {
+          "count": 55,
+          "mean": 6.07,
+          "median": 6.0,
+          "min": 4,
+          "max": 8,
+          "p25": 6.0,
+          "p75": 7.0
+        },
+        "Marketing": {
+          "count": 8,
+          "mean": 6.0,
+          "median": 6.0,
+          "min": 5,
+          "max": 8,
+          "p25": 5.75,
+          "p75": 6.0
+        },
+        "Soporte TI": {
+          "count": 160,
+          "mean": 4.78,
+          "median": 5.0,
+          "min": 3,
+          "max": 8,
+          "p25": 4.0,
+          "p75": 6.0
+        },
+        "Ventas": {
+          "count": 76,
+          "mean": 4.79,
+          "median": 5.0,
+          "min": 3,
+          "max": 8,
+          "p25": 4.0,
+          "p75": 6.0
+        }
+      }
+    },
+    "test": {
+      "records": 707,
+      "class_counts": {
+        "Atención al Cliente": 128,
+        "Finanzas": 124,
+        "Logística": 84,
+        "Marketing": 19,
+        "Soporte TI": 222,
+        "Ventas": 130
+      },
+      "class_share": {
+        "Atención al Cliente": 0.181,
+        "Finanzas": 0.1754,
+        "Logística": 0.1188,
+        "Marketing": 0.0269,
+        "Soporte TI": 0.314,
+        "Ventas": 0.1839
+      }
+    }
+  },
+  "inputs_sha256": {
+    "train": "3cb2d9be83d907b2d5860f4832647948d2e574768a439eb08a438d27da22f650",
+    "validation": "9f971baa837df94cdbc390eb91a524e1452abe5e5d1327b9a75d59474282e9e3",
+    "validation_real": "36de76b790cde0503de3fd00ac4e5385f19d7ce6d921cc4796f667a40ef620aa",
+    "test": "7205ec8c0cdfcb67d3368d573c0b2db35e234e6feb5a25f9e99ee5e19296634f"
+  },
+  "note": "Solo agregados. De test se cuentan etiquetas; sus textos no se procesan.",
+  "preprocessing": {
+    "method": "lemmatization",
+    "ngrams": 1,
+    "vocabulary_size": 9092,
+    "tokens_per_message_train": {
+      "count": 15560,
+      "mean": 4.05,
+      "median": 4.0,
+      "min": 1,
+      "max": 10,
+      "p25": 3.0,
+      "p75": 5.0
+    },
+    "model_sha256": "53ced62d93ebebd41b11cd05406a4b3d02800d0a39bf57de95d407c69330c26c"
+  }
+}

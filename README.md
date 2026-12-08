@@ -53,7 +53,7 @@ python -m src.data.build_customer_splits
 
 Las particiones priorizan el conjunto de prueba y apartan posibles similitudes mediante trigramas de caracteres. Es una heurística: puede excluir falsos positivos y no garantiza detectar todas las paráfrasis. `test` permanece reservado y no se usa para seleccionar configuraciones. El generador de la versión para clientes **no sobrescribe** un directorio de salida existente; conserva o mueve los resultados anteriores antes de regenerarlo.
 
-Los datos crudos y procesados, así como los artefactos experimentales, están excluidos de Git. Se versionan los artefactos de `artifacts/comparison_customers_v3/` porque el backend los necesita para iniciar; así también están disponibles al clonar el proyecto en otro equipo.
+Los datos crudos y procesados, así como los artefactos experimentales, están excluidos de Git. Se versionan los artefactos de `artifacts/comparison_customers_v3/` que requiere el backend: el pipeline, el informe de métricas, los tres finalistas y `dataset_stats.json`, que contiene solo estadísticas agregadas y no incluye textos de los mensajes. Así el panel de métricas también funciona al clonar el proyecto en otro equipo, sin subir `data/processed/`.
 
 ## Pipeline NLP
 
