@@ -81,4 +81,12 @@ class AnthropicDecisionModel:
             raise ValueError('El LLM no devolvió una decisión JSON válida.') from exc
         if not isinstance(decision, dict):
             raise ValueError('La decisión del LLM debe ser un objeto JSON.')
+        message = decision.get('message')
+        if isinstance(message, str):
+            # Preserve the optional follow-up as a separate paragraph even if the
+            # model returns it on the same line as the main question.
+            decision['message'] = re.sub(
+                r'([?.!])\s+(?=(?:si lo sabes|si sabes|si conoces|'
+                r'si tienes ese dato|como dato opcional)\b)',
+                r'\1\n\n', message, flags=re.IGNORECASE)
         return decision
