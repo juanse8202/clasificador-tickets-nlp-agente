@@ -2,21 +2,21 @@
 
 ## Presentación en 60 segundos
 
-> El proyecto recibe solicitudes de soporte escritas en español y recomienda un área entre seis opciones. Un pipeline NLP serializado realiza la clasificación y se reutiliza en la API. La aplicación incluye un asistente de recepción que puede pedir detalles, usar el clasificador como herramienta o derivar el caso. Una persona administradora revisa, aprueba, corrige o rechaza toda sugerencia antes de crear un ticket. El sistema no resuelve el incidente ni ejecuta acciones externas.
+> El proyecto recibe solicitudes de soporte escritas en español y recomienda un área entre seis opciones. Un pipeline NLP serializado realiza la clasificación y se reutiliza en la API. La aplicación incluye un asistente de recepción que puede pedir detalles, usar el clasificador como herramienta o derivar el caso. Cuando la solicitud es clara, el sistema crea el ticket y notifica al área; los casos ambiguos, los fallos y las derivaciones explícitas quedan para revisión humana. El sistema no resuelve el incidente ni ejecuta acciones externas.
 
 ## Flujo que conviene mostrar
 
 1. Cliente escribe el problema en `/asistente`.
 2. El agente pide información adicional cuando el mensaje es insuficiente.
 3. Si corresponde, invoca la herramienta de clasificación basada en el pipeline NLP.
-4. La sesión queda pendiente en **Revisiones del agente**.
-5. La persona aprueba o corrige la sugerencia; al aprobar o corregir se crea el ticket y se notifica al área.
-6. El ticket aparece en **Tickets** para asignación y seguimiento.
+4. Si detecta problemas de varias áreas, pregunta cuál debe atenderse primero. Si la sugerencia queda clara y el agente responde, la API crea el ticket y lo notifica al área. Si la ambigüedad persiste o el agente deriva el caso, la sesión queda pendiente en **Revisiones del agente**.
+5. Para los casos pendientes, la persona revisa, corrige o rechaza la sugerencia.
+6. El ticket creado aparece en **Tickets** para asignación y seguimiento.
 
 ## Conceptos clave
 
 - **Tool use:** la aplicación decide si invoca `classify_ticket`; el LLM no ejecuta código arbitrario. Solo se aceptan rutas previstas y se limita la invocación.
-- **Human in the loop:** las clasificaciones del agente requieren una decisión humana antes de crear el ticket.
+- **Human in the loop:** una ambigüedad que persiste después de preguntar prioridad, las derivaciones explícitas y los fallos requieren revisión humana. Las clasificaciones claras pueden crear el ticket automáticamente.
 - **Separación de responsabilidades:** el pipeline clasifica; FastAPI expone servicios y persiste tickets; React presenta el chat y el panel.
 - **Privacidad de trazas:** los registros del agente guardan rutas, hashes y resultados reducidos, no el mensaje original. El proveedor LLM sí recibe el historial para decidir la ruta.
 
@@ -30,8 +30,8 @@
 
 ## Preguntas probables
 
-**¿Por qué no crear el ticket apenas predice el área?**  
-Para mantener una revisión humana antes de enrutar una solicitud real y poder corregir una clasificación equivocada.
+**¿Cuándo crea el agente un ticket sin revisión humana?**
+Cuando el cliente ya aportó suficiente información, el LLM continúa con la clasificación. Si la diferencia entre las dos probabilidades principales es menor que 0,10, el agente pregunta cuál problema debe priorizarse y vuelve a clasificar la respuesta. Si la duda persiste, deriva el caso a revisión. Ese margen es una regla operativa y las probabilidades no están calibradas.
 
 **¿Qué pasa si el mensaje está incompleto?**  
 El agente puede pedir detalles y mantener la conversación abierta; no debe forzar una etiqueta con información insuficiente.

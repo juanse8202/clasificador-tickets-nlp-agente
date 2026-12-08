@@ -40,14 +40,14 @@ Invoke-RestMethod http://127.0.0.1:8000/health
 
 La API debe responder JSON con el estado del modelo sin error. Abre `http://127.0.0.1:5173/asistente` para el chat y `http://127.0.0.1:5173/admin/login` para el panel. Si el estado del panel dice «API desconectada», revisa que la Terminal 1 siga ejecutándose.
 
-## Recorrido principal: clasificar y aprobar
+## Recorrido principal: aclarar y crear un ticket claro
 
 1. En `/asistente`, envía: `No puedo ingresar a mi cuenta`.
 2. Si el agente solicita detalles, responde: `Desde esta mañana aparece usuario o contraseña incorrectos y ya intenté restablecer el acceso.`
-3. El caso clasificado debe terminar pendiente de revisión humana y mostrar el área sugerida. El agente no crea el ticket por sí solo.
-4. Entra a `/admin/login` e inicia sesión con el valor local de `ADMIN_PASSWORD`.
-5. Abre **Revisiones del agente**, verifica el mensaje y el área sugerida y pulsa **Aprobar sugerencia**.
-6. La interfaz debe confirmar un código de ticket. Comprueba que aparece en **Tickets** y que se creó una notificación para el área.
+3. Si la clasificación es clara y el agente responde, la API crea el ticket automáticamente y muestra su código.
+4. Comprueba que aparece en **Tickets** y que se creó una notificación para el área.
+
+Si el agente deriva la conversación, entra a `/admin/login` e inicia sesión con el valor local de `ADMIN_PASSWORD`. En **Revisiones del agente**, verifica el mensaje y la sugerencia; puedes aprobarla, corregirla o rechazarla. Si la diferencia entre las dos probabilidades principales es menor que 0,10, primero debe preguntar qué problema priorizar; solo la ambigüedad que persista después de la respuesta va a esta cola.
 
 La respuesta del LLM puede variar entre ejecuciones. Puede pedir detalles antes de clasificar; revisa la conversación completa antes de concluir que el flujo falló.
 
@@ -59,8 +59,9 @@ Prueba cada caso como una conversación nueva (botón **Iniciar otra conversaci�
 |---|---|
 | `Quiero hablar con una persona` | El asistente deriva a revisión humana sin sugerencia automática; no debe llamar al clasificador. No se puede aprobar una sugerencia inexistente; se puede corregir a un área o rechazar. |
 | `No funciona` | El asistente pide más información y permite continuar la conversación; no crea ticket todavía. Responde, por ejemplo: `La aplicación de ventas se cierra cuando intento guardar un pedido.` |
+| `Estoy preparando una campaña de descuentos, pero varios pedidos de esa promoción llegan tarde y algunos clientes recibieron un producto distinto.` | Si detecta varios problemas, los presenta en una lista y pregunta cuál atender primero, sin pedir al cliente que elija un área. Responde: `Lo más urgente son los productos equivocados.` El agente debe pedir detalles (por ejemplo: `Pedí una mochila negra y recibí una azul`) antes de clasificar esa prioridad. Si aún no identifica la ruta, deriva a revisión humana. |
 | `¿Cuál es la capital de Bolivia?` | El asistente explica que esa consulta está fuera del alcance de soporte y termina sin crear ticket. |
-| `No puedo aplicar el cupón de descuento` | El asistente debería clasificar el caso y dejarlo para revisión. En la cola, usa el selector para elegir otra área y pulsa **Corregir**; confirma que se creó el ticket en el área corregida. |
+| `No puedo aplicar el cupón de descuento` | El asistente debería clasificar el caso; si la predicción es clara, crea el ticket automáticamente. Si se deriva a revisión, usa el selector para elegir otra área y pulsa **Corregir**. |
 
 No fuerces el escenario de fallo desactivando servicios o cambiando credenciales durante una demostración normal. El fallo del clasificador se verifica de forma aislada y determinista con la prueba simulada:
 

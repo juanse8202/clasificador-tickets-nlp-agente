@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { request } from '../../api.js'
 import { Icon } from '../../components/ui.jsx'
@@ -6,12 +6,18 @@ import { Icon } from '../../components/ui.jsx'
 const WELCOME = 'Hola. Cuéntame qué problema o solicitud necesitas gestionar.'
 
 export default function Asistente() {
+  const messagesContainer = useRef(null)
   const [messages, setMessages] = useState([{ role: 'assistant', content: WELCOME }])
   const [draft, setDraft] = useState('')
   const [sessionId, setSessionId] = useState(null)
   const [busy, setBusy] = useState(false)
   const [closed, setClosed] = useState(false)
   const [error, setError] = useState('')
+
+  useEffect(() => {
+    const container = messagesContainer.current
+    if (container) container.scrollTop = container.scrollHeight
+  }, [messages, busy])
 
   async function submit(event) {
     event.preventDefault()
@@ -36,7 +42,7 @@ export default function Asistente() {
     <main className="assistant-main">
       <div className="public-intro"><div className="eyebrow"><span className="eyebrow-dot"/> ASISTENTE DE RECEPCIÓN</div><h1>Cuéntanos qué<br/><span>necesitas.</span></h1><p>El asistente puede pedir detalles y sugerir el área que debería revisar tu solicitud. No resuelve incidencias.</p></div>
       <section className="assistant-card" aria-label="Conversación con el asistente">
-        <div className="assistant-messages" aria-live="polite">
+        <div ref={messagesContainer} className="assistant-messages" aria-live="polite">
           {messages.map((item, index) => <div key={`${index}-${item.role}`} className={`assistant-message ${item.role}`}>
             <span className="assistant-role">{item.role === 'user' ? 'Tú' : 'Asistente'}</span>
             <p>{item.content}</p>

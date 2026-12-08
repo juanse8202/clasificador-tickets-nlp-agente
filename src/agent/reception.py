@@ -26,6 +26,9 @@ class AgentSession:
     messages: list[dict]
     status: str = 'active'
     pending_prediction: dict | None = None
+    priority_question_asked: bool = False
+    priority_start_user_index: int | None = None
+    priority_detail_question_asked: bool = False
 
     @classmethod
     def new(cls) -> 'AgentSession':
@@ -76,17 +79,50 @@ class ReceptionAgent:
         try:
             decision = self.decision_model.decide(session.messages, prediction=None)
             decision = self._validate_decision(decision)
+            if (decision['action'] == 'ask'
+                    and decision['reason'] == 'prioridad_entre_areas'):
+                session.priority_question_asked = True
+                session.priority_start_user_index = sum(
+                    item['role'] == 'user' for item in session.messages)
+            elif (decision['action'] == 'ask'
+                  and decision['reason'] == 'detalle_problema_prioritario'):
+                session.priority_detail_question_asked = True
             if decision['action'] == 'classify':
-                ticket_text = '\n'.join(item['content'] for item in session.messages
-                                         if item['role'] == 'user')
+                user_messages = [item['content'] for item in session.messages
+                                 if item['role'] == 'user']
+                # Classify the selected issue and its follow-up details, while the API
+                # still stores the full conversation on the ticket.
+                focus_start = session.priority_start_user_index
+                focused_messages = (user_messages[focus_start:]
+                                    if focus_start is not None else user_messages)
+                ticket_text = '\n'.join(focused_messages)
                 tool_executed = True
                 prediction = predict_message(self.model, ticket_text)
                 if prediction['label'] is None:
                     decision = {'action': 'ask', 'reason': 'sin_vocabulario_reconocido',
                                 'message': 'No reconocí términos suficientes. ¿Puedes describir el producto o servicio y qué ocurre?'}
                 elif self._is_ambiguous(prediction):
-                    decision = {'action': 'handoff', 'reason': 'prediccion_ambigua',
-                                'message': 'La solicitud podría corresponder a más de un área. La dejaré para revisión de una persona.'}
+                    if not session.priority_question_asked:
+                        session.priority_question_asked = True
+                        session.priority_start_user_index = len(user_messages)
+                        decision = {
+                            'action': 'ask',
+                            'reason': 'prioridad_entre_areas',
+                            'message': ('Quiero entender cuál incidente es más importante para ti. '
+                                        '¿Cuál de los problemas que mencionaste quieres resolver primero? '
+                                        'Describe brevemente qué ocurrió; no necesitas saber qué área debe atenderlo.'),
+                        }
+                    elif not session.priority_detail_question_asked:
+                        session.priority_detail_question_asked = True
+                        decision = {
+                            'action': 'ask',
+                            'reason': 'detalle_problema_prioritario',
+                            'message': ('Gracias. Para dirigir bien el ticket, cuéntame un poco más '
+                                        'sobre ese problema: ¿qué ocurrió exactamente y qué esperabas que pasara?'),
+                        }
+                    else:
+                        decision = {'action': 'handoff', 'reason': 'prediccion_ambigua',
+                                    'message': 'Con los detalles disponibles aún no puedo identificar una ruta clara. Dejaré el caso para revisión de una persona.'}
                 else:
                     decision = self._validate_decision(
                         self.decision_model.decide(session.messages,
@@ -99,13 +135,11 @@ class ReceptionAgent:
                     if decision['action'] == 'classify':
                         raise ValueError('El modelo solicitó repetir una herramienta; límite de una llamada alcanzado.')
                     if decision['action'] == 'respond':
-                        # Las solicitudes clasificadas esperan aprobación humana antes de crear
-                        # el ticket y notificar al área.
+                        # La API crea automáticamente el ticket cuando la clasificación es clara.
                         decision = {
-                            'action': 'handoff',
-                            'reason': 'clasificacion_pendiente_revision_humana',
-                            'message': (f"El área sugerida para tu solicitud es {prediction['label']}. "
-                                        'La envié a revisión humana antes de crear el ticket.'),
+                            'action': 'respond',
+                            'reason': 'clasificacion_lista_para_ticket',
+                            'message': f"La clasificación sugiere el área {prediction['label']}.",
                         }
         except Exception as exc:
             status_code = getattr(getattr(exc, 'response', None), 'status_code', None)
@@ -207,7 +241,8 @@ class ReceptionAgent:
             self.logger.write(event)
         return {'session_id': session.id, 'trace_id': trace_id, 'status': session.status,
                 'action': action, 'message': message,
-                'suggested_area': prediction.get('label') if prediction else None,
+                'suggested_area': (prediction.get('label')
+                                   if prediction and action != 'ask' else None),
                 'prediction': _safe_prediction(prediction), 'reason': reason}
 
 

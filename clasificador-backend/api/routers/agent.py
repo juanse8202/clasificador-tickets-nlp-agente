@@ -57,7 +57,8 @@ def _review_agent():
 
 
 @router.post('/chat')
-def chat(payload: AgentChatInput, request: Request):
+def chat(payload: AgentChatInput, request: Request,
+         conn: sqlite3.Connection = Depends(get_db)):
     client_ip = request.client.host if request.client else 'desconocido'
     if not limiter.allow(client_ip, AGENT_RATE_LIMIT_PER_MINUTE):
         raise HTTPException(status_code=429, detail='Alcanzaste el límite de mensajes. Inténtalo de nuevo en un minuto.')
@@ -72,6 +73,32 @@ def chat(payload: AgentChatInput, request: Request):
         else:
             session = AgentSession.new()
     result = _agent().handle(payload.message, session)
+    if (result.get('action') == 'respond'
+            and result.get('reason') == 'clasificacion_lista_para_ticket'
+            and result.get('prediction') and result['prediction'].get('label')):
+        customer_message = '\n'.join(m['content'] for m in session.messages
+                                      if m.get('role') == 'user').strip()
+        try:
+            with conn:
+                ticket = create_agent_ticket(conn, customer_message,
+                                             result['prediction'],
+                                             result['prediction']['label'],
+                                             actor='agente')
+        except RoutingError as exc:
+            # If the suggested area is unavailable, retain the case for an administrator.
+            session.status = 'handoff'
+            session.pending_prediction = result['prediction']
+            result.update({
+                'status': 'handoff',
+                'action': 'handoff',
+                'reason': 'area_no_disponible',
+                'message': 'No pude registrar el ticket automáticamente. Lo enviaré a revisión humana.',
+            })
+        else:
+            result['ticket_code'] = ticket['codigo']
+            result['ticket_id'] = ticket['id']
+            result['message'] = (f"Tu solicitud quedó registrada con el código {ticket['codigo']} "
+                                 f"y fue enviada al área {result['prediction']['label']}.")
     with sessions_lock:
         sessions[session.id] = (session, time.monotonic())
     return result

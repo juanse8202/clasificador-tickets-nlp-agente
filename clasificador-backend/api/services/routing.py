@@ -100,8 +100,8 @@ def create_ticket(conn: sqlite3.Connection, name: str, email: str | None, messag
 
 
 def create_agent_ticket(conn: sqlite3.Connection, message: str, prediction: dict,
-                        area_label: str) -> dict:
-    """Persiste una derivación aprobada por una persona y avisa al área elegida."""
+                        area_label: str, actor: str = 'admin') -> dict:
+    """Persiste una derivación aprobada por una persona o por la política del agente."""
     area = conn.execute('SELECT * FROM areas WHERE etiqueta_modelo = ? AND activa = 1',
                         (area_label,)).fetchone()
     if area is None:
@@ -124,7 +124,7 @@ def create_agent_ticket(conn: sqlite3.Connection, message: str, prediction: dict
     if label != area_label:
         log_event(conn, ticket_id, 'reasignacion_area',
                   {'desde': label, 'hacia': area['nombre'], 'correccion_modelo': True}, 'admin')
-    log_event(conn, ticket_id, 'enrutado', {'area': area['nombre']}, 'admin')
+    log_event(conn, ticket_id, 'enrutado', {'area': area['nombre']}, actor)
     ticket = dict(conn.execute('SELECT * FROM tickets WHERE id = ?', (ticket_id,)).fetchone())
     notify_area(conn, ticket, dict(area))
     return ticket
