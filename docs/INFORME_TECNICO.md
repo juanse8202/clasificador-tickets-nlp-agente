@@ -70,6 +70,28 @@ El clasificador de terminal también permite repetir `--model` para comparar var
 
 El agente de recepción implementa **tool use** y **human in the loop** en un mismo flujo. Se eligieron porque permiten reutilizar el clasificador existente como herramienta verificable y mantener una revisión humana antes de crear un ticket a partir de una predicción.
 
+### Flujo del agente
+
+```mermaid
+flowchart TD
+    A[Cliente envía una solicitud en /asistente] --> B[Backend valida la entrada]
+    B --> C[LLM decide la siguiente acción]
+    C -->|Falta información| D[Solicita detalles]
+    D --> A
+    C -->|Fuera de alcance| E[Explica el alcance y finaliza]
+    C -->|Derivación explícita| H[Cola de revisión humana]
+    C -->|Clasificar| F[Tool use: predict_message sobre el pipeline real]
+    F -->|Error del servicio| G[Respuesta segura y derivación]
+    G --> H
+    F -->|Predicción real| I[LLM considera la solicitud y el resultado]
+    I --> H
+    H --> J{Decisión de la persona}
+    J -->|Aprueba o corrige| K[Crea ticket y notifica al área]
+    J -->|Rechaza| L[Cierra la solicitud sin crear ticket]
+```
+
+**Figura 1.** Flujo del agente de recepción. El clasificador interviene como herramienta; una persona debe aprobar o corregir la sugerencia antes de crear el ticket.
+
 1. **Tool use:** ante una solicitud concreta, el modelo de lenguaje elige una ruta dentro de un conjunto cerrado de acciones. Si elige `classify`, la aplicación invoca `predict_message` con el pipeline serializado del proyecto, con un máximo de una clasificación por turno. El resultado real —el área sugerida y los datos de predicción permitidos— se incorpora a la siguiente decisión del modelo y se conserva en la respuesta y el registro. El LLM no ejecuta código ni puede llamar herramientas arbitrarias.
 2. **Human in the loop:** después de una clasificación, la solicitud queda en estado `handoff`, incluso si el modelo de lenguaje propone responder. En `/admin/revisiones-agente`, una persona puede aprobar el área sugerida, corregirla o rechazar la solicitud. Solo al aprobar o corregir se crea el ticket y se notifica al área correspondiente; los casos ambiguos y los fallos también se derivan para revisión.
 

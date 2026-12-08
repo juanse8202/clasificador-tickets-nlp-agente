@@ -8,5 +8,6 @@ Las capturas de los escenarios documentados en [EVIDENCIAS_AGENTE.md](../EVIDENC
 - `04-solicitud-incompleta.png` — el agente solicita detalles adicionales.
 - `05-fuera-de-alcance.png` — respuesta para una consulta ajena al servicio.
 - `06-fallo-clasificador-prueba.md` — comando y salida de la prueba automatizada que simula el fallo.
+- `REGISTROS_EJECUCION.md` — extractos JSONL saneados para los cinco escenarios.
 
 Usa mensajes ficticios de demostración y verifica que las capturas no expongan claves, contraseñas ni datos reales de clientes.

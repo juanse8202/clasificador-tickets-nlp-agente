@@ -14,3 +14,11 @@ Resultado observado en la terminal:
 ```
 
 El aviso es una advertencia deprecada de importación de Click desde spaCy. La prueba también comprueba en el registro JSONL el motivo `fallo_modelo_o_herramienta`, el tipo `RuntimeError` y `executed: true`.
+
+## Registro JSONL verificado
+
+La prueba escribe este evento en un archivo temporal, lo lee y comprueba sus campos. El extracto muestra los campos verificados; el directorio temporal lo administra pytest y no se conserva tras la ejecución.
+
+```json
+{"route":"handoff","reason":"fallo_modelo_o_herramienta","tools":[{"name":"classify_ticket","executed":true,"result":null}],"error":"RuntimeError"}
+```
