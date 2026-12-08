@@ -44,3 +44,5 @@ Desde la raíz, instala dependencias una vez con `python -m pip install -r requi
 | Fallo del servicio | LLM elige `classify` y el pipeline lanza una excepción | Mensaje claro de revisión manual; sin detalles internos al usuario | `route=handoff`, `reason=fallo_modelo_o_herramienta`, `error` con tipo |
 
 Las entradas del LLM pueden cambiar una ruta; para reproducir, registrar junto a la entrega el proveedor/modelo, versión del pipeline y el evento JSONL. No registrar conversaciones privadas sin autorización. Los casos también pueden ejecutarse con un doble determinista de `decision_model` y un pipeline simulado.
+
+Los resultados observados de los cinco escenarios, la verificación automatizada y el estado de las capturas están en [Evidencias de ejecución del agente](EVIDENCIAS_AGENTE.md).
