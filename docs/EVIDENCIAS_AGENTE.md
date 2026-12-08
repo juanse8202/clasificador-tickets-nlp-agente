@@ -1,6 +1,6 @@
 # Evidencias de ejecución del agente
 
-Esta página reúne los cinco escenarios de la consigna con sus entradas, resultados esperados, resultados observados y registros de ejecución. Las capturas compartidas durante la conversación se usaron para describir lo observado. Los archivos de imagen no estaban disponibles en el repositorio ni en Descargas, por lo que aún deben copiarse a `docs/evidencias_agente/` para que formen parte del paquete versionado.
+Esta página reúne los cinco escenarios de la consigna con sus entradas, resultados esperados, resultados observados y registros de ejecución. Las capturas compartidas durante la conversación se usaron para describir lo observado. La carpeta [`evidencias_agente/`](evidencias_agente/README.md) ya está creada; copia allí los archivos de imagen para incluirlos en el paquete versionado.
 
 | Caso | Entrada o condición | Resultado esperado | Resultado observado y registro |
 |---|---|---|---|
