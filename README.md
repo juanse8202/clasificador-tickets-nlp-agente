@@ -53,7 +53,7 @@ python -m src.data.build_customer_splits
 
 Las particiones priorizan el conjunto de prueba y apartan posibles similitudes mediante trigramas de caracteres. Es una heurística: puede excluir falsos positivos y no garantiza detectar todas las paráfrasis. `test` permanece reservado y no se usa para seleccionar configuraciones. El generador de la versión para clientes **no sobrescribe** un directorio de salida existente; conserva o mueve los resultados anteriores antes de regenerarlo.
 
-Los archivos crudos, procesados y artefactos están excluidos de Git. Cada integrante debe regenerarlos o conservar una copia apropiada de los archivos locales necesarios.
+Los datos crudos y procesados, así como los artefactos experimentales, están excluidos de Git. Se versionan los artefactos de `artifacts/comparison_customers_v3/` porque el backend los necesita para iniciar; así también están disponibles al clonar el proyecto en otro equipo.
 
 ## Pipeline NLP
 
@@ -112,7 +112,7 @@ Para comparar varios modelos en una misma sesión, repetir `--model`. Cada mensa
   --model artifacts/comparison_customers_v3/finalists/knn.joblib
 ```
 
-Los archivos `.joblib` deben existir localmente; Git no descarga los artefactos entrenados. La traza se muestra por modelo porque sus métodos y vocabularios pueden ser distintos. Las probabilidades son estimaciones no calibradas: una cifra mayor no demuestra que un modelo sea mejor. Esta comparación de mensajes es exploratoria; no sustituye la evaluación con etiquetas y no modifica los modelos.
+Los `.joblib` de los tres finalistas v3 están incluidos en el repositorio y se descargan al clonarlo. Otros artefactos generados deben existir localmente. La traza se muestra por modelo porque sus métodos y vocabularios pueden ser distintos. Las probabilidades son estimaciones no calibradas: una cifra mayor no demuestra que un modelo sea mejor. Esta comparación de mensajes es exploratoria; no sustituye la evaluación con etiquetas y no modifica los modelos.
 
 #### Decisiones técnicas
 

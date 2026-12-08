@@ -242,7 +242,6 @@ node_modules/
 /artifacts/comparison_customers/
 
 /artifacts/comparison_customers_v2/
-/artifacts/comparison_customers_v3/
 
 # Archivos locales o generados que no se deben publicar
 /Enunciado_Parcial_Final_Agente_IA_Actualizado.pdf

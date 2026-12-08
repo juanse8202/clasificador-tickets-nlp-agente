@@ -1,0 +1,4337 @@
+{
+  "selection": "Mayor media de F1 macro en CV. Se aplica la regla de una desviación estándar: entre las configuraciones cuya media no queda por debajo de (mejor media - desviación de la mejor) se elige la más simple: unigramas, luego el modelo más simple (Naive Bayes, después Regresión Logística y por último KNN, que guarda todo el entrenamiento y es el más costoso en inferencia), mayor regularización (alpha mayor, C menor, k mayor), sin pesos de clase ni ponderación por distancia y stemming; la última desambiguación es la mayor media.",
+  "seed": 42,
+  "folds": 3,
+  "test_used": false,
+  "inputs_sha256": {
+    "train": "3cb2d9be83d907b2d5860f4832647948d2e574768a439eb08a438d27da22f650",
+    "validation": "9f971baa837df94cdbc390eb91a524e1452abe5e5d1327b9a75d59474282e9e3",
+    "validation_real": "36de76b790cde0503de3fd00ac4e5385f19d7ce6d921cc4796f667a40ef620aa",
+    "simulated": "00fe934a10728d389379c9bdb77791bfd01d93d66071475d82b1f1b7a3072a3f"
+  },
+  "versions": {
+    "python": "3.12.10",
+    "scikit_learn": "1.6.1",
+    "nltk": "3.9.1",
+    "spacy": "3.8.7",
+    "joblib": "1.6.0",
+    "spacy_model": "3.8.0"
+  },
+  "counts": {
+    "train": 15560,
+    "validation": 194,
+    "validation_real": 448,
+    "simulated": 24
+  },
+  "grid": {
+    "naive_bayes": [
+      {
+        "alpha": 0.01
+      },
+      {
+        "alpha": 0.03
+      },
+      {
+        "alpha": 0.1
+      },
+      {
+        "alpha": 0.3
+      },
+      {
+        "alpha": 0.5
+      },
+      {
+        "alpha": 1.0
+      }
+    ],
+    "logistic_regression": [
+      {
+        "C": 0.1,
+        "class_weight": null
+      },
+      {
+        "C": 0.1,
+        "class_weight": "balanced"
+      },
+      {
+        "C": 1.0,
+        "class_weight": null
+      },
+      {
+        "C": 1.0,
+        "class_weight": "balanced"
+      },
+      {
+        "C": 10.0,
+        "class_weight": null
+      },
+      {
+        "C": 10.0,
+        "class_weight": "balanced"
+      },
+      {
+        "C": 30.0,
+        "class_weight": null
+      },
+      {
+        "C": 30.0,
+        "class_weight": "balanced"
+      },
+      {
+        "C": 100.0,
+        "class_weight": null
+      },
+      {
+        "C": 100.0,
+        "class_weight": "balanced"
+      }
+    ],
+    "knn": [
+      {
+        "n_neighbors": 1,
+        "weights": "uniform"
+      },
+      {
+        "n_neighbors": 1,
+        "weights": "distance"
+      },
+      {
+        "n_neighbors": 3,
+        "weights": "uniform"
+      },
+      {
+        "n_neighbors": 3,
+        "weights": "distance"
+      },
+      {
+        "n_neighbors": 5,
+        "weights": "uniform"
+      },
+      {
+        "n_neighbors": 5,
+        "weights": "distance"
+      },
+      {
+        "n_neighbors": 7,
+        "weights": "uniform"
+      },
+      {
+        "n_neighbors": 7,
+        "weights": "distance"
+      },
+      {
+        "n_neighbors": 11,
+        "weights": "uniform"
+      },
+      {
+        "n_neighbors": 11,
+        "weights": "distance"
+      },
+      {
+        "n_neighbors": 15,
+        "weights": "uniform"
+      },
+      {
+        "n_neighbors": 15,
+        "weights": "distance"
+      },
+      {
+        "n_neighbors": 25,
+        "weights": "uniform"
+      },
+      {
+        "n_neighbors": 25,
+        "weights": "distance"
+      }
+    ]
+  },
+  "n_configurations": 120,
+  "elapsed_seconds": {
+    "stemming": 112.5,
+    "lemmatization": 130.8
+  },
+  "configurations": [
+    {
+      "method": "stemming",
+      "ngrams": 1,
+      "model": "naive_bayes",
+      "parameter_name": "alpha",
+      "parameter_value": 0.01,
+      "class_weight": null,
+      "weights": null,
+      "fold_f1_macro": [
+        0.9577308966929866,
+        0.9555960928167383,
+        0.9584816061122109
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9572695318739787,
+      "f1_macro_std": 0.0012223447049969176
+    },
+    {
+      "method": "stemming",
+      "ngrams": 1,
+      "model": "naive_bayes",
+      "parameter_name": "alpha",
+      "parameter_value": 0.03,
+      "class_weight": null,
+      "weights": null,
+      "fold_f1_macro": [
+        0.9635018518806437,
+        0.9580706528946807,
+        0.9644453312869049
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9620059453540765,
+      "f1_macro_std": 0.002809203137693719
+    },
+    {
+      "method": "stemming",
+      "ngrams": 1,
+      "model": "naive_bayes",
+      "parameter_name": "alpha",
+      "parameter_value": 0.1,
+      "class_weight": null,
+      "weights": null,
+      "fold_f1_macro": [
+        0.9659716326243117,
+        0.9629323155145134,
+        0.9686195411359045
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9658411630915765,
+      "f1_macro_std": 0.002323632291819715
+    },
+    {
+      "method": "stemming",
+      "ngrams": 1,
+      "model": "naive_bayes",
+      "parameter_name": "alpha",
+      "parameter_value": 0.3,
+      "class_weight": null,
+      "weights": null,
+      "fold_f1_macro": [
+        0.9653540018655423,
+        0.9561390341110404,
+        0.9664570154692164
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9626500171485998,
+      "f1_macro_std": 0.004625929444555703
+    },
+    {
+      "method": "stemming",
+      "ngrams": 1,
+      "model": "naive_bayes",
+      "parameter_name": "alpha",
+      "parameter_value": 0.5,
+      "class_weight": null,
+      "weights": null,
+      "fold_f1_macro": [
+        0.9592267685579938,
+        0.9508989574332359,
+        0.9630063199252862
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.957710681972172,
+      "f1_macro_std": 0.005057729762799246
+    },
+    {
+      "method": "stemming",
+      "ngrams": 1,
+      "model": "naive_bayes",
+      "parameter_name": "alpha",
+      "parameter_value": 1.0,
+      "class_weight": null,
+      "weights": null,
+      "fold_f1_macro": [
+        0.929156724932923,
+        0.9188615565009949,
+        0.9307780583613701
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9262654465984292,
+      "f1_macro_std": 0.005277017589050072
+    },
+    {
+      "method": "stemming",
+      "ngrams": 1,
+      "model": "logistic_regression",
+      "parameter_name": "C",
+      "parameter_value": 0.1,
+      "class_weight": null,
+      "weights": null,
+      "fold_f1_macro": [
+        0.830879122785393,
+        0.7982686280100607,
+        0.8265757112642346
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.8185744873532294,
+      "f1_macro_std": 0.014465494125182266
+    },
+    {
+      "method": "stemming",
+      "ngrams": 1,
+      "model": "logistic_regression",
+      "parameter_name": "C",
+      "parameter_value": 0.1,
+      "class_weight": "balanced",
+      "weights": null,
+      "fold_f1_macro": [
+        0.905086631228112,
+        0.8985512379643995,
+        0.9087310084408724
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.904122959211128,
+      "f1_macro_std": 0.0042113679136084195
+    },
+    {
+      "method": "stemming",
+      "ngrams": 1,
+      "model": "logistic_regression",
+      "parameter_name": "C",
+      "parameter_value": 1.0,
+      "class_weight": null,
+      "weights": null,
+      "fold_f1_macro": [
+        0.9352916410311383,
+        0.9258490526805239,
+        0.9385513959441277
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9332306965519299,
+      "f1_macro_std": 0.005386588296029936
+    },
+    {
+      "method": "stemming",
+      "ngrams": 1,
+      "model": "logistic_regression",
+      "parameter_name": "C",
+      "parameter_value": 1.0,
+      "class_weight": "balanced",
+      "weights": null,
+      "fold_f1_macro": [
+        0.9558369628900905,
+        0.9545049245671811,
+        0.9567115068800414
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9556844647791043,
+      "f1_macro_std": 0.0009072644345311701
+    },
+    {
+      "method": "stemming",
+      "ngrams": 1,
+      "model": "logistic_regression",
+      "parameter_name": "C",
+      "parameter_value": 10.0,
+      "class_weight": null,
+      "weights": null,
+      "fold_f1_macro": [
+        0.9659392622755895,
+        0.9607883963240703,
+        0.9725728213800923
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.966433493326584,
+      "f1_macro_std": 0.004823647770728075
+    },
+    {
+      "method": "stemming",
+      "ngrams": 1,
+      "model": "logistic_regression",
+      "parameter_name": "C",
+      "parameter_value": 10.0,
+      "class_weight": "balanced",
+      "weights": null,
+      "fold_f1_macro": [
+        0.9695720373772829,
+        0.9656431334085857,
+        0.9742780851104212
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9698310852987633,
+      "f1_macro_std": 0.0035299600651637042
+    },
+    {
+      "method": "stemming",
+      "ngrams": 1,
+      "model": "logistic_regression",
+      "parameter_name": "C",
+      "parameter_value": 30.0,
+      "class_weight": null,
+      "weights": null,
+      "fold_f1_macro": [
+        0.9692292909444192,
+        0.963295586544997,
+        0.9727190638291004
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9684146471061722,
+      "f1_macro_std": 0.0038900055242804513
+    },
+    {
+      "method": "stemming",
+      "ngrams": 1,
+      "model": "logistic_regression",
+      "parameter_name": "C",
+      "parameter_value": 30.0,
+      "class_weight": "balanced",
+      "weights": null,
+      "fold_f1_macro": [
+        0.971031632222967,
+        0.9678247906358001,
+        0.975760398959464
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9715389406060769,
+      "f1_macro_std": 0.0032594980404280337
+    },
+    {
+      "method": "stemming",
+      "ngrams": 1,
+      "model": "logistic_regression",
+      "parameter_name": "C",
+      "parameter_value": 100.0,
+      "class_weight": null,
+      "weights": null,
+      "fold_f1_macro": [
+        0.9691127539995521,
+        0.9648957066779579,
+        0.972020352244917
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9686762709741422,
+      "f1_macro_std": 0.0029249537531729456
+    },
+    {
+      "method": "stemming",
+      "ngrams": 1,
+      "model": "logistic_regression",
+      "parameter_name": "C",
+      "parameter_value": 100.0,
+      "class_weight": "balanced",
+      "weights": null,
+      "fold_f1_macro": [
+        0.9692749481477064,
+        0.9668900765817119,
+        0.9733536886294641
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9698395711196275,
+      "f1_macro_std": 0.0026687911747053507
+    },
+    {
+      "method": "stemming",
+      "ngrams": 1,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 1,
+      "class_weight": null,
+      "weights": "uniform",
+      "fold_f1_macro": [
+        0.9242261644122794,
+        0.9340690878002885,
+        0.9253369156554627
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9278773892893435,
+      "f1_macro_std": 0.004401612577142367
+    },
+    {
+      "method": "stemming",
+      "ngrams": 1,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 1,
+      "class_weight": null,
+      "weights": "distance",
+      "fold_f1_macro": [
+        0.9242261644122794,
+        0.9340690878002885,
+        0.9253369156554627
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9278773892893435,
+      "f1_macro_std": 0.004401612577142367
+    },
+    {
+      "method": "stemming",
+      "ngrams": 1,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 3,
+      "class_weight": null,
+      "weights": "uniform",
+      "fold_f1_macro": [
+        0.8869836961000809,
+        0.8843177121343847,
+        0.8810075637760256
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.8841029906701637,
+      "f1_macro_std": 0.0024444656360920543
+    },
+    {
+      "method": "stemming",
+      "ngrams": 1,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 3,
+      "class_weight": null,
+      "weights": "distance",
+      "fold_f1_macro": [
+        0.9280533369393278,
+        0.9365720274378856,
+        0.9275396222631503
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9307216622134545,
+      "f1_macro_std": 0.00414214563051195
+    },
+    {
+      "method": "stemming",
+      "ngrams": 1,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 5,
+      "class_weight": null,
+      "weights": "uniform",
+      "fold_f1_macro": [
+        0.8907146900216567,
+        0.8828009218657531,
+        0.8792353075571504
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.88425030648152,
+      "f1_macro_std": 0.0047971930865816515
+    },
+    {
+      "method": "stemming",
+      "ngrams": 1,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 5,
+      "class_weight": null,
+      "weights": "distance",
+      "fold_f1_macro": [
+        0.9365517522346717,
+        0.9357723725943545,
+        0.9282501815508718
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9335247687932994,
+      "f1_macro_std": 0.0037432437884291157
+    },
+    {
+      "method": "stemming",
+      "ngrams": 1,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 7,
+      "class_weight": null,
+      "weights": "uniform",
+      "fold_f1_macro": [
+        0.888838365790006,
+        0.8856794325904499,
+        0.8805103909006796
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.8850093964270451,
+      "f1_macro_std": 0.003432734846009827
+    },
+    {
+      "method": "stemming",
+      "ngrams": 1,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 7,
+      "class_weight": null,
+      "weights": "distance",
+      "fold_f1_macro": [
+        0.9351047713535751,
+        0.9368440615513607,
+        0.9280625764884606
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9333371364644655,
+      "f1_macro_std": 0.0037966669420587493
+    },
+    {
+      "method": "stemming",
+      "ngrams": 1,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 11,
+      "class_weight": null,
+      "weights": "uniform",
+      "fold_f1_macro": [
+        0.8872125412814528,
+        0.8711074383247116,
+        0.8859325692566918
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.8814175162876188,
+      "f1_macro_std": 0.007309029246849869
+    },
+    {
+      "method": "stemming",
+      "ngrams": 1,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 11,
+      "class_weight": null,
+      "weights": "distance",
+      "fold_f1_macro": [
+        0.9334106638503613,
+        0.9268366467961447,
+        0.9309436014698979
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.930396970705468,
+      "f1_macro_std": 0.0027115221987841012
+    },
+    {
+      "method": "stemming",
+      "ngrams": 1,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 15,
+      "class_weight": null,
+      "weights": "uniform",
+      "fold_f1_macro": [
+        0.8743869369362884,
+        0.8659877327641482,
+        0.874686500236833
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.8716870566457565,
+      "f1_macro_std": 0.00403188575180083
+    },
+    {
+      "method": "stemming",
+      "ngrams": 1,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 15,
+      "class_weight": null,
+      "weights": "distance",
+      "fold_f1_macro": [
+        0.9270016842074827,
+        0.9233488245380567,
+        0.9253658383670934
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9252387823708776,
+      "f1_macro_std": 0.0014939775457394916
+    },
+    {
+      "method": "stemming",
+      "ngrams": 1,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 25,
+      "class_weight": null,
+      "weights": "uniform",
+      "fold_f1_macro": [
+        0.8436484301565725,
+        0.8326624527474316,
+        0.8364332233969537
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.837581368766986,
+      "f1_macro_std": 0.004557894488436799
+    },
+    {
+      "method": "stemming",
+      "ngrams": 1,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 25,
+      "class_weight": null,
+      "weights": "distance",
+      "fold_f1_macro": [
+        0.9069014773070938,
+        0.8973268599102484,
+        0.9104811809527259
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9049031727233561,
+      "f1_macro_std": 0.005553014582439707
+    },
+    {
+      "method": "stemming",
+      "ngrams": 2,
+      "model": "naive_bayes",
+      "parameter_name": "alpha",
+      "parameter_value": 0.01,
+      "class_weight": null,
+      "weights": null,
+      "fold_f1_macro": [
+        0.9668543171872067,
+        0.9638257312104735,
+        0.9654569219669389
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9653789901215397,
+      "f1_macro_std": 0.0012376424588740448
+    },
+    {
+      "method": "stemming",
+      "ngrams": 2,
+      "model": "naive_bayes",
+      "parameter_name": "alpha",
+      "parameter_value": 0.03,
+      "class_weight": null,
+      "weights": null,
+      "fold_f1_macro": [
+        0.9703913451589123,
+        0.9657048881345104,
+        0.9694820969525323
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9685261100819851,
+      "f1_macro_std": 0.0020291464597847874
+    },
+    {
+      "method": "stemming",
+      "ngrams": 2,
+      "model": "naive_bayes",
+      "parameter_name": "alpha",
+      "parameter_value": 0.1,
+      "class_weight": null,
+      "weights": null,
+      "fold_f1_macro": [
+        0.9720599951649792,
+        0.9661342443827255,
+        0.9707042148897908
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9696328181458318,
+      "f1_macro_std": 0.0025350277869048148
+    },
+    {
+      "method": "stemming",
+      "ngrams": 2,
+      "model": "naive_bayes",
+      "parameter_name": "alpha",
+      "parameter_value": 0.3,
+      "class_weight": null,
+      "weights": null,
+      "fold_f1_macro": [
+        0.9643195106832959,
+        0.9560843600370648,
+        0.96509682555918
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9618335654265135,
+      "f1_macro_std": 0.004077668987842432
+    },
+    {
+      "method": "stemming",
+      "ngrams": 2,
+      "model": "naive_bayes",
+      "parameter_name": "alpha",
+      "parameter_value": 0.5,
+      "class_weight": null,
+      "weights": null,
+      "fold_f1_macro": [
+        0.9489339833900314,
+        0.9355284917011654,
+        0.9496487673645363
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9447037474852443,
+      "f1_macro_std": 0.006494444706054993
+    },
+    {
+      "method": "stemming",
+      "ngrams": 2,
+      "model": "naive_bayes",
+      "parameter_name": "alpha",
+      "parameter_value": 1.0,
+      "class_weight": null,
+      "weights": null,
+      "fold_f1_macro": [
+        0.9040851284585852,
+        0.880935233187205,
+        0.9024898572970352
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.8958367396476085,
+      "f1_macro_std": 0.010557063784083253
+    },
+    {
+      "method": "stemming",
+      "ngrams": 2,
+      "model": "logistic_regression",
+      "parameter_name": "C",
+      "parameter_value": 0.1,
+      "class_weight": null,
+      "weights": null,
+      "fold_f1_macro": [
+        0.789717630356123,
+        0.770209074370272,
+        0.7923989567538529
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.7841085538267493,
+      "f1_macro_std": 0.009889186845019717
+    },
+    {
+      "method": "stemming",
+      "ngrams": 2,
+      "model": "logistic_regression",
+      "parameter_name": "C",
+      "parameter_value": 0.1,
+      "class_weight": "balanced",
+      "weights": null,
+      "fold_f1_macro": [
+        0.9121315170568645,
+        0.9034346908242489,
+        0.91281743160177
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9094612131609611,
+      "f1_macro_std": 0.004270585307027348
+    },
+    {
+      "method": "stemming",
+      "ngrams": 2,
+      "model": "logistic_regression",
+      "parameter_name": "C",
+      "parameter_value": 1.0,
+      "class_weight": null,
+      "weights": null,
+      "fold_f1_macro": [
+        0.9282419662244455,
+        0.907351372967863,
+        0.9259766291511821
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9205233227811634,
+      "f1_macro_std": 0.009359776864397186
+    },
+    {
+      "method": "stemming",
+      "ngrams": 2,
+      "model": "logistic_regression",
+      "parameter_name": "C",
+      "parameter_value": 1.0,
+      "class_weight": "balanced",
+      "weights": null,
+      "fold_f1_macro": [
+        0.9593397690937393,
+        0.952545909819003,
+        0.956375552720619
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9560870772111204,
+      "f1_macro_std": 0.0027810722813230953
+    },
+    {
+      "method": "stemming",
+      "ngrams": 2,
+      "model": "logistic_regression",
+      "parameter_name": "C",
+      "parameter_value": 10.0,
+      "class_weight": null,
+      "weights": null,
+      "fold_f1_macro": [
+        0.9657105094480887,
+        0.9605873484907442,
+        0.9703414155977494
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9655464245121941,
+      "f1_macro_std": 0.003983771176630749
+    },
+    {
+      "method": "stemming",
+      "ngrams": 2,
+      "model": "logistic_regression",
+      "parameter_name": "C",
+      "parameter_value": 10.0,
+      "class_weight": "balanced",
+      "weights": null,
+      "fold_f1_macro": [
+        0.9717838024219195,
+        0.9656279878794152,
+        0.9717191328298748
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9697103077104031,
+      "f1_macro_std": 0.002886756766210381
+    },
+    {
+      "method": "stemming",
+      "ngrams": 2,
+      "model": "logistic_regression",
+      "parameter_name": "C",
+      "parameter_value": 30.0,
+      "class_weight": null,
+      "weights": null,
+      "fold_f1_macro": [
+        0.9694254189177806,
+        0.9639087661333781,
+        0.9743044228048269
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9692128692853285,
+      "f1_macro_std": 0.00424666947284192
+    },
+    {
+      "method": "stemming",
+      "ngrams": 2,
+      "model": "logistic_regression",
+      "parameter_name": "C",
+      "parameter_value": 30.0,
+      "class_weight": "balanced",
+      "weights": null,
+      "fold_f1_macro": [
+        0.972655108810604,
+        0.966485966067041,
+        0.9751843403274881
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9714418050683777,
+      "f1_macro_std": 0.003653264126948918
+    },
+    {
+      "method": "stemming",
+      "ngrams": 2,
+      "model": "logistic_regression",
+      "parameter_name": "C",
+      "parameter_value": 100.0,
+      "class_weight": null,
+      "weights": null,
+      "fold_f1_macro": [
+        0.9699034745186187,
+        0.9618407006757792,
+        0.9719543808128738
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9678995186690905,
+      "f1_macro_std": 0.004365280499884579
+    },
+    {
+      "method": "stemming",
+      "ngrams": 2,
+      "model": "logistic_regression",
+      "parameter_name": "C",
+      "parameter_value": 100.0,
+      "class_weight": "balanced",
+      "weights": null,
+      "fold_f1_macro": [
+        0.9694089986708784,
+        0.9655933914662871,
+        0.9739511516095898
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9696511805822517,
+      "f1_macro_std": 0.0034163360209335495
+    },
+    {
+      "method": "stemming",
+      "ngrams": 2,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 1,
+      "class_weight": null,
+      "weights": "uniform",
+      "fold_f1_macro": [
+        0.9292940897733608,
+        0.9392643934143649,
+        0.9244633352236686
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.931007272803798,
+      "f1_macro_std": 0.00616274170386999
+    },
+    {
+      "method": "stemming",
+      "ngrams": 2,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 1,
+      "class_weight": null,
+      "weights": "distance",
+      "fold_f1_macro": [
+        0.9292940897733608,
+        0.9392643934143649,
+        0.9244633352236686
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.931007272803798,
+      "f1_macro_std": 0.00616274170386999
+    },
+    {
+      "method": "stemming",
+      "ngrams": 2,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 3,
+      "class_weight": null,
+      "weights": "uniform",
+      "fold_f1_macro": [
+        0.8741591351198617,
+        0.8807462827337279,
+        0.8795807144892556
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.8781620441142817,
+      "f1_macro_std": 0.0028702029714914256
+    },
+    {
+      "method": "stemming",
+      "ngrams": 2,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 3,
+      "class_weight": null,
+      "weights": "distance",
+      "fold_f1_macro": [
+        0.926665379441002,
+        0.9285631620108327,
+        0.9275585692468034
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9275957035662127,
+      "f1_macro_std": 0.0007752113212308602
+    },
+    {
+      "method": "stemming",
+      "ngrams": 2,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 5,
+      "class_weight": null,
+      "weights": "uniform",
+      "fold_f1_macro": [
+        0.879839670557743,
+        0.8779507407699686,
+        0.8700476211461684
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.8759460108246268,
+      "f1_macro_std": 0.0042414828016463565
+    },
+    {
+      "method": "stemming",
+      "ngrams": 2,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 5,
+      "class_weight": null,
+      "weights": "distance",
+      "fold_f1_macro": [
+        0.928277904771878,
+        0.9293838955515931,
+        0.9238994753498307
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9271870918911006,
+      "f1_macro_std": 0.002368138621087184
+    },
+    {
+      "method": "stemming",
+      "ngrams": 2,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 7,
+      "class_weight": null,
+      "weights": "uniform",
+      "fold_f1_macro": [
+        0.8770447241317262,
+        0.8778936969150876,
+        0.8735693670993793
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.8761692627153977,
+      "f1_macro_std": 0.0018707897810578782
+    },
+    {
+      "method": "stemming",
+      "ngrams": 2,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 7,
+      "class_weight": null,
+      "weights": "distance",
+      "fold_f1_macro": [
+        0.9299718198456626,
+        0.9278163580663845,
+        0.9234388554385058
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9270756777835176,
+      "f1_macro_std": 0.0027180092527884173
+    },
+    {
+      "method": "stemming",
+      "ngrams": 2,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 11,
+      "class_weight": null,
+      "weights": "uniform",
+      "fold_f1_macro": [
+        0.8723482266358257,
+        0.8530442420956623,
+        0.8722129959509135
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.8658684882274672,
+      "f1_macro_std": 0.009068279457220432
+    },
+    {
+      "method": "stemming",
+      "ngrams": 2,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 11,
+      "class_weight": null,
+      "weights": "distance",
+      "fold_f1_macro": [
+        0.9171299771597905,
+        0.907779891371982,
+        0.9217379048683502
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9155492578000409,
+      "f1_macro_std": 0.005806923480462171
+    },
+    {
+      "method": "stemming",
+      "ngrams": 2,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 15,
+      "class_weight": null,
+      "weights": "uniform",
+      "fold_f1_macro": [
+        0.8599188325211137,
+        0.8459174161626613,
+        0.8620814473201158
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.8559725653346303,
+      "f1_macro_std": 0.007164670001478431
+    },
+    {
+      "method": "stemming",
+      "ngrams": 2,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 15,
+      "class_weight": null,
+      "weights": "distance",
+      "fold_f1_macro": [
+        0.9070744985700149,
+        0.8925924696301064,
+        0.9091315333583964
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9029328338528392,
+      "f1_macro_std": 0.0073598096544332066
+    },
+    {
+      "method": "stemming",
+      "ngrams": 2,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 25,
+      "class_weight": null,
+      "weights": "uniform",
+      "fold_f1_macro": [
+        0.8295725398785218,
+        0.8125464588042363,
+        0.825571604128045
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.8225635342702677,
+      "f1_macro_std": 0.007269031223346845
+    },
+    {
+      "method": "stemming",
+      "ngrams": 2,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 25,
+      "class_weight": null,
+      "weights": "distance",
+      "fold_f1_macro": [
+        0.8806700957317323,
+        0.8647540255236953,
+        0.8811557254584578
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.8755266155712951,
+      "f1_macro_std": 0.0076199510631895315
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 1,
+      "model": "naive_bayes",
+      "parameter_name": "alpha",
+      "parameter_value": 0.01,
+      "class_weight": null,
+      "weights": null,
+      "fold_f1_macro": [
+        0.9593740395626328,
+        0.9581065294997883,
+        0.9666562585468598
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.961378942536427,
+      "f1_macro_std": 0.003767332712086106
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 1,
+      "model": "naive_bayes",
+      "parameter_name": "alpha",
+      "parameter_value": 0.03,
+      "class_weight": null,
+      "weights": null,
+      "fold_f1_macro": [
+        0.9632352418083263,
+        0.9628386671400975,
+        0.9714368710417051
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9658369266633763,
+      "f1_macro_std": 0.00396306704856666
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 1,
+      "model": "naive_bayes",
+      "parameter_name": "alpha",
+      "parameter_value": 0.1,
+      "class_weight": null,
+      "weights": null,
+      "fold_f1_macro": [
+        0.9664417891790685,
+        0.9666911016395653,
+        0.9734964182002585
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9688764363396308,
+      "f1_macro_std": 0.0032684056735291633
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 1,
+      "model": "naive_bayes",
+      "parameter_name": "alpha",
+      "parameter_value": 0.3,
+      "class_weight": null,
+      "weights": null,
+      "fold_f1_macro": [
+        0.9639630206011116,
+        0.9583506057378638,
+        0.9703748045155954
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9642294769515236,
+      "f1_macro_std": 0.0049124731247174565
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 1,
+      "model": "naive_bayes",
+      "parameter_name": "alpha",
+      "parameter_value": 0.5,
+      "class_weight": null,
+      "weights": null,
+      "fold_f1_macro": [
+        0.9597221518623998,
+        0.9540011911684637,
+        0.9616926675372421
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.958472003522702,
+      "f1_macro_std": 0.003262090877163131
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 1,
+      "model": "naive_bayes",
+      "parameter_name": "alpha",
+      "parameter_value": 1.0,
+      "class_weight": null,
+      "weights": null,
+      "fold_f1_macro": [
+        0.9218814714704505,
+        0.9099710406849401,
+        0.9222226017317698
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9180250379623868,
+      "f1_macro_std": 0.0056967386326234465
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 1,
+      "model": "logistic_regression",
+      "parameter_name": "C",
+      "parameter_value": 0.1,
+      "class_weight": null,
+      "weights": null,
+      "fold_f1_macro": [
+        0.821025089163867,
+        0.7971507526641074,
+        0.8255008119653212
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.8145588845977652,
+      "f1_macro_std": 0.012444284276019828
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 1,
+      "model": "logistic_regression",
+      "parameter_name": "C",
+      "parameter_value": 0.1,
+      "class_weight": "balanced",
+      "weights": null,
+      "fold_f1_macro": [
+        0.9054673831510835,
+        0.9023011808443403,
+        0.9127210410016701
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9068298683323647,
+      "f1_macro_std": 0.004361623996210966
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 1,
+      "model": "logistic_regression",
+      "parameter_name": "C",
+      "parameter_value": 1.0,
+      "class_weight": null,
+      "weights": null,
+      "fold_f1_macro": [
+        0.9322008786148692,
+        0.9228525181522974,
+        0.9343784208990794
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9298106058887486,
+      "f1_macro_std": 0.004999777415778694
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 1,
+      "model": "logistic_regression",
+      "parameter_name": "C",
+      "parameter_value": 1.0,
+      "class_weight": "balanced",
+      "weights": null,
+      "fold_f1_macro": [
+        0.9526010814493842,
+        0.953628592292952,
+        0.957295264374173
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9545083127055031,
+      "f1_macro_std": 0.002014823290190151
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 1,
+      "model": "logistic_regression",
+      "parameter_name": "C",
+      "parameter_value": 10.0,
+      "class_weight": null,
+      "weights": null,
+      "fold_f1_macro": [
+        0.9611612371704825,
+        0.9615114869105273,
+        0.9707671004494194
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.964479941510143,
+      "f1_macro_std": 0.00444799163412671
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 1,
+      "model": "logistic_regression",
+      "parameter_name": "C",
+      "parameter_value": 10.0,
+      "class_weight": "balanced",
+      "weights": null,
+      "fold_f1_macro": [
+        0.9659990111293185,
+        0.9637847049020639,
+        0.9713515228186266
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9670450796166697,
+      "f1_macro_std": 0.0031764632119990806
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 1,
+      "model": "logistic_regression",
+      "parameter_name": "C",
+      "parameter_value": 30.0,
+      "class_weight": null,
+      "weights": null,
+      "fold_f1_macro": [
+        0.9627025026665513,
+        0.9636498070475792,
+        0.9723545448576704
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9662356181906002,
+      "f1_macro_std": 0.004343983890801513
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 1,
+      "model": "logistic_regression",
+      "parameter_name": "C",
+      "parameter_value": 30.0,
+      "class_weight": "balanced",
+      "weights": null,
+      "fold_f1_macro": [
+        0.9661808705440684,
+        0.9667352597661961,
+        0.9751526525830979
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.969356260964454,
+      "f1_macro_std": 0.0041049119925536
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 1,
+      "model": "logistic_regression",
+      "parameter_name": "C",
+      "parameter_value": 100.0,
+      "class_weight": null,
+      "weights": null,
+      "fold_f1_macro": [
+        0.9620968991456968,
+        0.9630557234074608,
+        0.9724774980860729
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9658767068797435,
+      "f1_macro_std": 0.004683849513907908
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 1,
+      "model": "logistic_regression",
+      "parameter_name": "C",
+      "parameter_value": 100.0,
+      "class_weight": "balanced",
+      "weights": null,
+      "fold_f1_macro": [
+        0.9672807733619062,
+        0.965757128320598,
+        0.972219355410119
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9684190856975411,
+      "f1_macro_std": 0.0027582495619780786
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 1,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 1,
+      "class_weight": null,
+      "weights": "uniform",
+      "fold_f1_macro": [
+        0.9194382087712988,
+        0.9234669321551777,
+        0.9168431960488957
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.919916112325124,
+      "f1_macro_std": 0.002725162240611864
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 1,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 1,
+      "class_weight": null,
+      "weights": "distance",
+      "fold_f1_macro": [
+        0.9194382087712988,
+        0.9234669321551777,
+        0.9168431960488957
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.919916112325124,
+      "f1_macro_std": 0.002725162240611864
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 1,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 3,
+      "class_weight": null,
+      "weights": "uniform",
+      "fold_f1_macro": [
+        0.8854885006620047,
+        0.8786604806178682,
+        0.880085734796708
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.881411572025527,
+      "f1_macro_std": 0.002940957633013913
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 1,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 3,
+      "class_weight": null,
+      "weights": "distance",
+      "fold_f1_macro": [
+        0.9253750120595668,
+        0.9245586266899936,
+        0.9222609211287788
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9240648532927797,
+      "f1_macro_std": 0.0013183954154327637
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 1,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 5,
+      "class_weight": null,
+      "weights": "uniform",
+      "fold_f1_macro": [
+        0.8884889819212467,
+        0.8763869121161565,
+        0.8760802197531188
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.8803187045968407,
+      "f1_macro_std": 0.005778615100504277
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 1,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 5,
+      "class_weight": null,
+      "weights": "distance",
+      "fold_f1_macro": [
+        0.9338513335498796,
+        0.9280951788579627,
+        0.922508985448057
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.928151832618633,
+      "f1_macro_std": 0.004630667507834985
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 1,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 7,
+      "class_weight": null,
+      "weights": "uniform",
+      "fold_f1_macro": [
+        0.8898132960610647,
+        0.8820097938019674,
+        0.8806371623355753
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.8841534173995358,
+      "f1_macro_std": 0.004041179624239699
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 1,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 7,
+      "class_weight": null,
+      "weights": "distance",
+      "fold_f1_macro": [
+        0.93379178192924,
+        0.9313181068504252,
+        0.9297602648546787
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9316233845447813,
+      "f1_macro_std": 0.0016599554880826035
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 1,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 11,
+      "class_weight": null,
+      "weights": "uniform",
+      "fold_f1_macro": [
+        0.880583292984939,
+        0.8689133320401671,
+        0.8885966147541171
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.879364413259741,
+      "f1_macro_std": 0.008081755396681878
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 1,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 11,
+      "class_weight": null,
+      "weights": "distance",
+      "fold_f1_macro": [
+        0.9277119704566325,
+        0.9218872140052284,
+        0.934340887708852
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9279800240569043,
+      "f1_macro_std": 0.0050877229175434685
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 1,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 15,
+      "class_weight": null,
+      "weights": "uniform",
+      "fold_f1_macro": [
+        0.8717320314810952,
+        0.851819898379904,
+        0.8647207491502754
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.8627575596704249,
+      "f1_macro_std": 0.008246770917970887
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 1,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 15,
+      "class_weight": null,
+      "weights": "distance",
+      "fold_f1_macro": [
+        0.9195281842064088,
+        0.915621483494944,
+        0.9295298064955423
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9215598247322984,
+      "f1_macro_std": 0.00585696363838639
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 1,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 25,
+      "class_weight": null,
+      "weights": "uniform",
+      "fold_f1_macro": [
+        0.8425701501623902,
+        0.8285366135199058,
+        0.8299237439846489
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.8336768358889817,
+      "f1_macro_std": 0.006313969264298771
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 1,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 25,
+      "class_weight": null,
+      "weights": "distance",
+      "fold_f1_macro": [
+        0.8995115983830413,
+        0.8906071877385698,
+        0.8934747584109825
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.8945311815108644,
+      "f1_macro_std": 0.0037111682397701
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 2,
+      "model": "naive_bayes",
+      "parameter_name": "alpha",
+      "parameter_value": 0.01,
+      "class_weight": null,
+      "weights": null,
+      "fold_f1_macro": [
+        0.9612113982222854,
+        0.9617944940645388,
+        0.9677297794725149
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.963578557253113,
+      "f1_macro_std": 0.0029449940154387733
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 2,
+      "model": "naive_bayes",
+      "parameter_name": "alpha",
+      "parameter_value": 0.03,
+      "class_weight": null,
+      "weights": null,
+      "fold_f1_macro": [
+        0.9624749828135947,
+        0.9642092538343768,
+        0.9717769272201392
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9661537212893703,
+      "f1_macro_std": 0.004038750441927769
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 2,
+      "model": "naive_bayes",
+      "parameter_name": "alpha",
+      "parameter_value": 0.1,
+      "class_weight": null,
+      "weights": null,
+      "fold_f1_macro": [
+        0.9656768679852004,
+        0.9641072772349499,
+        0.9730870229267995
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.96762372271565,
+      "f1_macro_std": 0.003915919702843602
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 2,
+      "model": "naive_bayes",
+      "parameter_name": "alpha",
+      "parameter_value": 0.3,
+      "class_weight": null,
+      "weights": null,
+      "fold_f1_macro": [
+        0.9576608146002369,
+        0.9525214198231625,
+        0.965549339220462
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9585771912146205,
+      "f1_macro_std": 0.005357952378174282
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 2,
+      "model": "naive_bayes",
+      "parameter_name": "alpha",
+      "parameter_value": 0.5,
+      "class_weight": null,
+      "weights": null,
+      "fold_f1_macro": [
+        0.941048000079464,
+        0.932839386982821,
+        0.9437392421726593
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9392088764116481,
+      "f1_macro_std": 0.004635981930436568
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 2,
+      "model": "naive_bayes",
+      "parameter_name": "alpha",
+      "parameter_value": 1.0,
+      "class_weight": null,
+      "weights": null,
+      "fold_f1_macro": [
+        0.895946091401663,
+        0.8783943964652009,
+        0.8964509027693044
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.8902637968787227,
+      "f1_macro_std": 0.008395463388505721
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 2,
+      "model": "logistic_regression",
+      "parameter_name": "C",
+      "parameter_value": 0.1,
+      "class_weight": null,
+      "weights": null,
+      "fold_f1_macro": [
+        0.7758122578577061,
+        0.7567094181034962,
+        0.7826233604594931
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.7717150121402319,
+      "f1_macro_std": 0.01096885496787771
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 2,
+      "model": "logistic_regression",
+      "parameter_name": "C",
+      "parameter_value": 0.1,
+      "class_weight": "balanced",
+      "weights": null,
+      "fold_f1_macro": [
+        0.9098815723509514,
+        0.9041089412093949,
+        0.9120627405461718
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9086844180355059,
+      "f1_macro_std": 0.003355653420092735
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 2,
+      "model": "logistic_regression",
+      "parameter_name": "C",
+      "parameter_value": 1.0,
+      "class_weight": null,
+      "weights": null,
+      "fold_f1_macro": [
+        0.9243197257388348,
+        0.9063825738353187,
+        0.9262885885729956
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9189969627157164,
+      "f1_macro_std": 0.008955862524416044
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 2,
+      "model": "logistic_regression",
+      "parameter_name": "C",
+      "parameter_value": 1.0,
+      "class_weight": "balanced",
+      "weights": null,
+      "fold_f1_macro": [
+        0.9549421981282076,
+        0.952356419553853,
+        0.9564612010166139
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9545866062328915,
+      "f1_macro_std": 0.0016945288256163976
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 2,
+      "model": "logistic_regression",
+      "parameter_name": "C",
+      "parameter_value": 10.0,
+      "class_weight": null,
+      "weights": null,
+      "fold_f1_macro": [
+        0.963501226882341,
+        0.9573002923753665,
+        0.9691090494772093
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.963303522911639,
+      "f1_macro_std": 0.004822931419624673
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 2,
+      "model": "logistic_regression",
+      "parameter_name": "C",
+      "parameter_value": 10.0,
+      "class_weight": "balanced",
+      "weights": null,
+      "fold_f1_macro": [
+        0.9665347927017779,
+        0.9622045373813446,
+        0.972197959278966
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9669790964540295,
+      "f1_macro_std": 0.004091876071287553
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 2,
+      "model": "logistic_regression",
+      "parameter_name": "C",
+      "parameter_value": 30.0,
+      "class_weight": null,
+      "weights": null,
+      "fold_f1_macro": [
+        0.9639101591361617,
+        0.9585319401984291,
+        0.9726019309983807
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9650146767776572,
+      "f1_macro_std": 0.00579690317859235
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 2,
+      "model": "logistic_regression",
+      "parameter_name": "C",
+      "parameter_value": 30.0,
+      "class_weight": "balanced",
+      "weights": null,
+      "fold_f1_macro": [
+        0.9684624119059785,
+        0.9650575090740853,
+        0.9743721046609503
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.969297341880338,
+      "f1_macro_std": 0.0038482250266215065
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 2,
+      "model": "logistic_regression",
+      "parameter_name": "C",
+      "parameter_value": 100.0,
+      "class_weight": null,
+      "weights": null,
+      "fold_f1_macro": [
+        0.9636572847258291,
+        0.9631844113795434,
+        0.9682593742035003
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9650336901029576,
+      "f1_macro_std": 0.0022890581378633016
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 2,
+      "model": "logistic_regression",
+      "parameter_name": "C",
+      "parameter_value": 100.0,
+      "class_weight": "balanced",
+      "weights": null,
+      "fold_f1_macro": [
+        0.9667644341451648,
+        0.9670196743374535,
+        0.9738963980114731
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9692268354980303,
+      "f1_macro_std": 0.003303523113198134
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 2,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 1,
+      "class_weight": null,
+      "weights": "uniform",
+      "fold_f1_macro": [
+        0.9192962684274817,
+        0.9254705083051812,
+        0.9157740170114264
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9201802645813631,
+      "f1_macro_std": 0.004007623797424404
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 2,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 1,
+      "class_weight": null,
+      "weights": "distance",
+      "fold_f1_macro": [
+        0.9192962684274817,
+        0.9254705083051812,
+        0.9157740170114264
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9201802645813631,
+      "f1_macro_std": 0.004007623797424404
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 2,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 3,
+      "class_weight": null,
+      "weights": "uniform",
+      "fold_f1_macro": [
+        0.8709165699994251,
+        0.8744434266212107,
+        0.8744283388961427
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.8732627785055929,
+      "f1_macro_std": 0.0016590313791832827
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 2,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 3,
+      "class_weight": null,
+      "weights": "distance",
+      "fold_f1_macro": [
+        0.9226909934656269,
+        0.9211034273271169,
+        0.9186503416061873
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9208149207996437,
+      "f1_macro_std": 0.0016621560044300147
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 2,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 5,
+      "class_weight": null,
+      "weights": "uniform",
+      "fold_f1_macro": [
+        0.8743186425110133,
+        0.870672750978943,
+        0.869476412927147
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.8714892688057011,
+      "f1_macro_std": 0.00205942109289285
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 2,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 5,
+      "class_weight": null,
+      "weights": "distance",
+      "fold_f1_macro": [
+        0.9245265119704537,
+        0.9202584454253872,
+        0.9170210410713829
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9206019994890746,
+      "f1_macro_std": 0.003073710613163019
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 2,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 7,
+      "class_weight": null,
+      "weights": "uniform",
+      "fold_f1_macro": [
+        0.8763167198784565,
+        0.8772834274114701,
+        0.870470739977692
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.8746902957558729,
+      "f1_macro_std": 0.0030096643320566678
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 2,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 7,
+      "class_weight": null,
+      "weights": "distance",
+      "fold_f1_macro": [
+        0.9258489641453811,
+        0.9213187037703331,
+        0.9157981826585222
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9209886168580788,
+      "f1_macro_std": 0.00410984753580775
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 2,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 11,
+      "class_weight": null,
+      "weights": "uniform",
+      "fold_f1_macro": [
+        0.8651057992811765,
+        0.8477501773798455,
+        0.8674737479707845
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.8601099082106022,
+      "f1_macro_std": 0.008792951908800655
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 2,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 11,
+      "class_weight": null,
+      "weights": "distance",
+      "fold_f1_macro": [
+        0.9094803107188995,
+        0.9005906215825498,
+        0.9148812777306393
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.9083174033440296,
+      "f1_macro_std": 0.005891800995599881
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 2,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 15,
+      "class_weight": null,
+      "weights": "uniform",
+      "fold_f1_macro": [
+        0.8538545782183499,
+        0.8308840127998519,
+        0.8467200659260962
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.8438195523147659,
+      "f1_macro_std": 0.009599355996402652
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 2,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 15,
+      "class_weight": null,
+      "weights": "distance",
+      "fold_f1_macro": [
+        0.9003299056478221,
+        0.8834704213071931,
+        0.898219607637646
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.8940066448642204,
+      "f1_macro_std": 0.007499881979323893
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 2,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 25,
+      "class_weight": null,
+      "weights": "uniform",
+      "fold_f1_macro": [
+        0.8254841750234391,
+        0.8039572311587065,
+        0.8127479771111338
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.8140631277644265,
+      "f1_macro_std": 0.008837403237357246
+    },
+    {
+      "method": "lemmatization",
+      "ngrams": 2,
+      "model": "knn",
+      "parameter_name": "n_neighbors",
+      "parameter_value": 25,
+      "class_weight": null,
+      "weights": "distance",
+      "fold_f1_macro": [
+        0.8771134189371277,
+        0.8565619227015263,
+        0.8581722236020717
+      ],
+      "errors": [],
+      "status": "ok",
+      "f1_macro_mean": 0.8639491884135753,
+      "f1_macro_std": 0.009331701924282872
+    }
+  ],
+  "selected": {
+    "method": "lemmatization",
+    "ngrams": 1,
+    "model": "naive_bayes",
+    "parameter_name": "alpha",
+    "parameter_value": 0.1,
+    "class_weight": null,
+    "weights": null,
+    "fold_f1_macro": [
+      0.9664417891790685,
+      0.9666911016395653,
+      0.9734964182002585
+    ],
+    "errors": [],
+    "status": "ok",
+    "f1_macro_mean": 0.9688764363396308,
+    "f1_macro_std": 0.0032684056735291633,
+    "min_df": 1,
+    "max_df": 1.0
+  },
+  "best_by_mean": {
+    "model": "logistic_regression",
+    "method": "stemming",
+    "ngrams": 1,
+    "parameter_name": "C",
+    "parameter_value": 30.0,
+    "class_weight": "balanced",
+    "weights": null,
+    "f1_macro_mean": 0.9715389406060769,
+    "f1_macro_std": 0.0032594980404280337
+  },
+  "runner_up_other_model": {
+    "model": "logistic_regression",
+    "method": "stemming",
+    "ngrams": 1,
+    "parameter_name": "C",
+    "parameter_value": 30.0,
+    "class_weight": "balanced",
+    "weights": null,
+    "f1_macro_mean": 0.9715389406060769,
+    "f1_macro_std": 0.0032594980404280337
+  },
+  "paired_comparison": {
+    "logistic_regression": {
+      "model": "logistic_regression",
+      "method": "stemming",
+      "ngrams": 1,
+      "parameter_name": "C",
+      "parameter_value": 30.0,
+      "class_weight": "balanced",
+      "weights": null,
+      "f1_macro_mean": 0.9715389406060769,
+      "f1_macro_std": 0.0032594980404280337
+    },
+    "naive_bayes": {
+      "model": "naive_bayes",
+      "method": "stemming",
+      "ngrams": 2,
+      "parameter_name": "alpha",
+      "parameter_value": 0.1,
+      "class_weight": null,
+      "weights": null,
+      "f1_macro_mean": 0.9696328181458318,
+      "f1_macro_std": 0.0025350277869048148
+    },
+    "fold_differences_lr_minus_nb": [
+      -0.0010283629420122509,
+      0.0016905462530745208,
+      0.005056184069673231
+    ],
+    "mean_difference": 0.001906122460245167,
+    "std_difference": 0.0024886787539008513,
+    "lr_exceeds_nb_by_more_than_one_std": false
+  },
+  "pairwise_comparisons": [
+    {
+      "a": "naive_bayes",
+      "b": "logistic_regression",
+      "fold_differences_a_minus_b": [
+        0.0010283629420122509,
+        -0.0016905462530745208,
+        -0.005056184069673231
+      ],
+      "mean_difference": -0.001906122460245167,
+      "std_difference": 0.0024886787539008513
+    },
+    {
+      "a": "naive_bayes",
+      "b": "knn",
+      "fold_differences_a_minus_b": [
+        0.03550824293030752,
+        0.03036187178837102,
+        0.04245403333891895
+      ],
+      "mean_difference": 0.0361080493525325,
+      "std_difference": 0.00495479017714132
+    },
+    {
+      "a": "logistic_regression",
+      "b": "knn",
+      "fold_differences_a_minus_b": [
+        0.03447987998829527,
+        0.03205241804144554,
+        0.04751021740859218
+      ],
+      "mean_difference": 0.038014171812777664,
+      "std_difference": 0.006787454326141826
+    }
+  ],
+  "variants": [
+    {
+      "model": "naive_bayes",
+      "method": "stemming",
+      "ngrams": 1,
+      "parameter_name": "alpha",
+      "parameter_value": 0.1,
+      "class_weight": null,
+      "weights": null,
+      "f1_macro_mean": 0.9658411630915765,
+      "f1_macro_std": 0.002323632291819715
+    },
+    {
+      "model": "naive_bayes",
+      "method": "stemming",
+      "ngrams": 2,
+      "parameter_name": "alpha",
+      "parameter_value": 0.1,
+      "class_weight": null,
+      "weights": null,
+      "f1_macro_mean": 0.9696328181458318,
+      "f1_macro_std": 0.0025350277869048148
+    },
+    {
+      "model": "naive_bayes",
+      "method": "lemmatization",
+      "ngrams": 1,
+      "parameter_name": "alpha",
+      "parameter_value": 0.1,
+      "class_weight": null,
+      "weights": null,
+      "f1_macro_mean": 0.9688764363396308,
+      "f1_macro_std": 0.0032684056735291633
+    },
+    {
+      "model": "naive_bayes",
+      "method": "lemmatization",
+      "ngrams": 2,
+      "parameter_name": "alpha",
+      "parameter_value": 0.1,
+      "class_weight": null,
+      "weights": null,
+      "f1_macro_mean": 0.96762372271565,
+      "f1_macro_std": 0.003915919702843602
+    },
+    {
+      "model": "logistic_regression",
+      "method": "stemming",
+      "ngrams": 1,
+      "parameter_name": "C",
+      "parameter_value": 30.0,
+      "class_weight": "balanced",
+      "weights": null,
+      "f1_macro_mean": 0.9715389406060769,
+      "f1_macro_std": 0.0032594980404280337
+    },
+    {
+      "model": "logistic_regression",
+      "method": "stemming",
+      "ngrams": 2,
+      "parameter_name": "C",
+      "parameter_value": 30.0,
+      "class_weight": "balanced",
+      "weights": null,
+      "f1_macro_mean": 0.9714418050683777,
+      "f1_macro_std": 0.003653264126948918
+    },
+    {
+      "model": "logistic_regression",
+      "method": "lemmatization",
+      "ngrams": 1,
+      "parameter_name": "C",
+      "parameter_value": 30.0,
+      "class_weight": "balanced",
+      "weights": null,
+      "f1_macro_mean": 0.969356260964454,
+      "f1_macro_std": 0.0041049119925536
+    },
+    {
+      "model": "logistic_regression",
+      "method": "lemmatization",
+      "ngrams": 2,
+      "parameter_name": "C",
+      "parameter_value": 30.0,
+      "class_weight": "balanced",
+      "weights": null,
+      "f1_macro_mean": 0.969297341880338,
+      "f1_macro_std": 0.0038482250266215065
+    },
+    {
+      "model": "knn",
+      "method": "stemming",
+      "ngrams": 1,
+      "parameter_name": "n_neighbors",
+      "parameter_value": 5,
+      "class_weight": null,
+      "weights": "distance",
+      "f1_macro_mean": 0.9335247687932994,
+      "f1_macro_std": 0.0037432437884291157
+    },
+    {
+      "model": "knn",
+      "method": "stemming",
+      "ngrams": 2,
+      "parameter_name": "n_neighbors",
+      "parameter_value": 1,
+      "class_weight": null,
+      "weights": "uniform",
+      "f1_macro_mean": 0.931007272803798,
+      "f1_macro_std": 0.00616274170386999
+    },
+    {
+      "model": "knn",
+      "method": "lemmatization",
+      "ngrams": 1,
+      "parameter_name": "n_neighbors",
+      "parameter_value": 7,
+      "class_weight": null,
+      "weights": "distance",
+      "f1_macro_mean": 0.9316233845447813,
+      "f1_macro_std": 0.0016599554880826035
+    },
+    {
+      "model": "knn",
+      "method": "lemmatization",
+      "ngrams": 2,
+      "parameter_name": "n_neighbors",
+      "parameter_value": 7,
+      "class_weight": null,
+      "weights": "distance",
+      "f1_macro_mean": 0.9209886168580788,
+      "f1_macro_std": 0.00410984753580775
+    }
+  ],
+  "threshold": 0.9682794425656489,
+  "finalists": {
+    "naive_bayes": {
+      "config": {
+        "model": "naive_bayes",
+        "method": "lemmatization",
+        "ngrams": 1,
+        "parameter_name": "alpha",
+        "parameter_value": 0.1,
+        "class_weight": null,
+        "weights": null,
+        "f1_macro_mean": 0.9688764363396308,
+        "f1_macro_std": 0.0032684056735291633,
+        "min_df": 1,
+        "max_df": 1.0
+      },
+      "is_selected": true,
+      "best_by_mean": {
+        "model": "naive_bayes",
+        "method": "stemming",
+        "ngrams": 2,
+        "parameter_name": "alpha",
+        "parameter_value": 0.1,
+        "class_weight": null,
+        "weights": null,
+        "f1_macro_mean": 0.9696328181458318,
+        "f1_macro_std": 0.0025350277869048148
+      },
+      "cv": {
+        "f1_macro_mean": 0.9688764363396308,
+        "f1_macro_std": 0.0032684056735291633,
+        "fold_f1_macro": [
+          0.9664417891790685,
+          0.9666911016395653,
+          0.9734964182002585
+        ],
+        "out_of_fold": {
+          "records": 15560,
+          "accuracy": 0.965681233933162,
+          "balanced_accuracy": 0.9681408733029427,
+          "f1_macro": 0.9688814173196838,
+          "f1_weighted": 0.9655943205144691,
+          "classification_report": {
+            "Atención al Cliente": {
+              "precision": 0.9844247787610619,
+              "recall": 0.9833804809052333,
+              "f1-score": 0.983902352733062,
+              "support": 2828.0
+            },
+            "Finanzas": {
+              "precision": 0.9524340393905611,
+              "recall": 0.9653483992467043,
+              "f1-score": 0.9588477366255144,
+              "support": 2655.0
+            },
+            "Logística": {
+              "precision": 0.9693775100401606,
+              "recall": 0.9762386248736097,
+              "f1-score": 0.9727959697732997,
+              "support": 1978.0
+            },
+            "Marketing": {
+              "precision": 0.9870801033591732,
+              "recall": 0.9870801033591732,
+              "f1-score": 0.9870801033591732,
+              "support": 387.0
+            },
+            "Soporte TI": {
+              "precision": 0.957839791206585,
+              "recall": 0.9748671843073151,
+              "f1-score": 0.9662784810126582,
+              "support": 4894.0
+            },
+            "Ventas": {
+              "precision": 0.9679582712369598,
+              "recall": 0.921930447125621,
+              "f1-score": 0.9443838604143948,
+              "support": 2818.0
+            },
+            "accuracy": 0.965681233933162,
+            "macro avg": {
+              "precision": 0.9698524156657502,
+              "recall": 0.9681408733029427,
+              "f1-score": 0.9688814173196838,
+              "support": 15560.0
+            },
+            "weighted avg": {
+              "precision": 0.9657756240545271,
+              "recall": 0.965681233933162,
+              "f1-score": 0.9655943205144691,
+              "support": 15560.0
+            }
+          },
+          "confusion_matrix_labels": [
+            "Atención al Cliente",
+            "Finanzas",
+            "Logística",
+            "Marketing",
+            "Soporte TI",
+            "Ventas"
+          ],
+          "confusion_matrix": [
+            [
+              2781,
+              8,
+              13,
+              0,
+              16,
+              10
+            ],
+            [
+              9,
+              2563,
+              3,
+              0,
+              54,
+              26
+            ],
+            [
+              4,
+              4,
+              1931,
+              0,
+              25,
+              14
+            ],
+            [
+              1,
+              0,
+              0,
+              382,
+              2,
+              2
+            ],
+            [
+              14,
+              54,
+              16,
+              5,
+              4771,
+              34
+            ],
+            [
+              16,
+              62,
+              29,
+              0,
+              113,
+              2598
+            ]
+          ]
+        }
+      },
+      "vocabulary_size": 9092,
+      "validation": {
+        "records": 194,
+        "accuracy": 0.9484536082474226,
+        "balanced_accuracy": 0.949008044858718,
+        "f1_macro": 0.9571549818772476,
+        "f1_weighted": 0.9486985574903992,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 39.0
+          },
+          "Finanzas": {
+            "precision": 0.9583333333333334,
+            "recall": 0.92,
+            "f1-score": 0.9387755102040817,
+            "support": 25.0
+          },
+          "Logística": {
+            "precision": 1.0,
+            "recall": 0.8846153846153846,
+            "f1-score": 0.9387755102040817,
+            "support": 26.0
+          },
+          "Marketing": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 4.0
+          },
+          "Soporte TI": {
+            "precision": 0.875,
+            "recall": 0.9824561403508771,
+            "f1-score": 0.9256198347107438,
+            "support": 57.0
+          },
+          "Ventas": {
+            "precision": 0.975,
+            "recall": 0.9069767441860465,
+            "f1-score": 0.9397590361445783,
+            "support": 43.0
+          },
+          "accuracy": 0.9484536082474226,
+          "macro avg": {
+            "precision": 0.9680555555555556,
+            "recall": 0.949008044858718,
+            "f1-score": 0.9571549818772476,
+            "support": 194.0
+          },
+          "weighted avg": {
+            "precision": 0.9523625429553264,
+            "recall": 0.9484536082474226,
+            "f1-score": 0.9486985574903992,
+            "support": 194.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            39,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            23,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            1,
+            23,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            56,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            4,
+            39
+          ]
+        ]
+      },
+      "validation_real": {
+        "records": 448,
+        "accuracy": 0.9441964285714286,
+        "balanced_accuracy": 0.9511176081025347,
+        "f1_macro": 0.9538353615426068,
+        "f1_weighted": 0.9438797726721326,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 0.9852941176470589,
+            "recall": 0.9571428571428572,
+            "f1-score": 0.9710144927536232,
+            "support": 70.0
+          },
+          "Finanzas": {
+            "precision": 0.9333333333333333,
+            "recall": 0.8860759493670886,
+            "f1-score": 0.9090909090909091,
+            "support": 79.0
+          },
+          "Logística": {
+            "precision": 0.9649122807017544,
+            "recall": 1.0,
+            "f1-score": 0.9821428571428571,
+            "support": 55.0
+          },
+          "Marketing": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 8.0
+          },
+          "Soporte TI": {
+            "precision": 0.9281437125748503,
+            "recall": 0.96875,
+            "f1-score": 0.9480122324159022,
+            "support": 160.0
+          },
+          "Ventas": {
+            "precision": 0.9315068493150684,
+            "recall": 0.8947368421052632,
+            "f1-score": 0.912751677852349,
+            "support": 76.0
+          },
+          "accuracy": 0.9441964285714286,
+          "macro avg": {
+            "precision": 0.9571983822620109,
+            "recall": 0.9511176081025347,
+            "f1-score": 0.9538353615426068,
+            "support": 448.0
+          },
+          "weighted avg": {
+            "precision": 0.9443562758195204,
+            "recall": 0.9441964285714286,
+            "f1-score": 0.9438797726721326,
+            "support": 448.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            67,
+            2,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            70,
+            0,
+            0,
+            6,
+            3
+          ],
+          [
+            0,
+            0,
+            55,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            1,
+            0,
+            155,
+            2
+          ],
+          [
+            1,
+            1,
+            0,
+            0,
+            6,
+            68
+          ]
+        ]
+      },
+      "simulated": {
+        "records": 24,
+        "accuracy": 0.6666666666666666,
+        "balanced_accuracy": 0.6666666666666666,
+        "f1_macro": 0.6539682539682539,
+        "f1_weighted": 0.6539682539682539,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1-score": 0.6666666666666666,
+            "support": 4.0
+          },
+          "Finanzas": {
+            "precision": 0.6,
+            "recall": 0.75,
+            "f1-score": 0.6666666666666666,
+            "support": 4.0
+          },
+          "Logística": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1-score": 0.8571428571428571,
+            "support": 4.0
+          },
+          "Marketing": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1-score": 0.6666666666666666,
+            "support": 4.0
+          },
+          "Soporte TI": {
+            "precision": 0.6,
+            "recall": 0.75,
+            "f1-score": 0.6666666666666666,
+            "support": 4.0
+          },
+          "Ventas": {
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1-score": 0.4,
+            "support": 4.0
+          },
+          "accuracy": 0.6666666666666666,
+          "macro avg": {
+            "precision": 0.7833333333333333,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.6539682539682539,
+            "support": 24.0
+          },
+          "weighted avg": {
+            "precision": 0.7833333333333333,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.6539682539682539,
+            "support": 24.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            3,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            1,
+            0,
+            1
+          ]
+        ]
+      },
+      "cost": {
+        "fit_seconds": 23.76,
+        "predict_ms_per_1000_pipeline": 1460.2,
+        "predict_ms_per_1000_classifier": 0.3,
+        "artifact_bytes": 1074465
+      },
+      "model_sha256": "53ced62d93ebebd41b11cd05406a4b3d02800d0a39bf57de95d407c69330c26c"
+    },
+    "logistic_regression": {
+      "config": {
+        "model": "logistic_regression",
+        "method": "stemming",
+        "ngrams": 1,
+        "parameter_name": "C",
+        "parameter_value": 30.0,
+        "class_weight": "balanced",
+        "weights": null,
+        "f1_macro_mean": 0.9715389406060769,
+        "f1_macro_std": 0.0032594980404280337,
+        "min_df": 1,
+        "max_df": 1.0
+      },
+      "is_selected": false,
+      "best_by_mean": {
+        "model": "logistic_regression",
+        "method": "stemming",
+        "ngrams": 1,
+        "parameter_name": "C",
+        "parameter_value": 30.0,
+        "class_weight": "balanced",
+        "weights": null,
+        "f1_macro_mean": 0.9715389406060769,
+        "f1_macro_std": 0.0032594980404280337
+      },
+      "cv": {
+        "f1_macro_mean": 0.9715389406060769,
+        "f1_macro_std": 0.0032594980404280337,
+        "fold_f1_macro": [
+          0.971031632222967,
+          0.9678247906358001,
+          0.975760398959464
+        ],
+        "out_of_fold": {
+          "records": 15560,
+          "accuracy": 0.969987146529563,
+          "balanced_accuracy": 0.9705135239116752,
+          "f1_macro": 0.9715394905285987,
+          "f1_weighted": 0.9700403738565018,
+          "classification_report": {
+            "Atención al Cliente": {
+              "precision": 0.9839285714285714,
+              "recall": 0.9741867043847242,
+              "f1-score": 0.9790334044065387,
+              "support": 2828.0
+            },
+            "Finanzas": {
+              "precision": 0.9604329973870848,
+              "recall": 0.9691148775894539,
+              "f1-score": 0.9647544056992876,
+              "support": 2655.0
+            },
+            "Logística": {
+              "precision": 0.9842239185750636,
+              "recall": 0.9777553083923155,
+              "f1-score": 0.9809789500380421,
+              "support": 1978.0
+            },
+            "Marketing": {
+              "precision": 0.989501312335958,
+              "recall": 0.9741602067183462,
+              "f1-score": 0.9817708333333334,
+              "support": 387.0
+            },
+            "Soporte TI": {
+              "precision": 0.9774358974358974,
+              "recall": 0.9736411932979158,
+              "f1-score": 0.9755348551540588,
+              "support": 4894.0
+            },
+            "Ventas": {
+              "precision": 0.9402097902097902,
+              "recall": 0.9542228530872959,
+              "f1-score": 0.9471644945403311,
+              "support": 2818.0
+            },
+            "accuracy": 0.969987146529563,
+            "macro avg": {
+              "precision": 0.9726220812287275,
+              "recall": 0.9705135239116752,
+              "f1-score": 0.9715394905285987,
+              "support": 15560.0
+            },
+            "weighted avg": {
+              "precision": 0.9701358610373182,
+              "recall": 0.969987146529563,
+              "f1-score": 0.9700403738565018,
+              "support": 15560.0
+            }
+          },
+          "confusion_matrix_labels": [
+            "Atención al Cliente",
+            "Finanzas",
+            "Logística",
+            "Marketing",
+            "Soporte TI",
+            "Ventas"
+          ],
+          "confusion_matrix": [
+            [
+              2755,
+              3,
+              4,
+              0,
+              19,
+              47
+            ],
+            [
+              4,
+              2573,
+              4,
+              0,
+              34,
+              40
+            ],
+            [
+              7,
+              1,
+              1934,
+              0,
+              14,
+              22
+            ],
+            [
+              1,
+              1,
+              1,
+              377,
+              1,
+              6
+            ],
+            [
+              5,
+              48,
+              16,
+              4,
+              4765,
+              56
+            ],
+            [
+              28,
+              53,
+              6,
+              0,
+              42,
+              2689
+            ]
+          ]
+        }
+      },
+      "vocabulary_size": 7981,
+      "validation": {
+        "records": 194,
+        "accuracy": 0.9639175257731959,
+        "balanced_accuracy": 0.9684952243458976,
+        "f1_macro": 0.9734865833883753,
+        "f1_weighted": 0.9641066462605412,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 39.0
+          },
+          "Finanzas": {
+            "precision": 1.0,
+            "recall": 0.96,
+            "f1-score": 0.9795918367346939,
+            "support": 25.0
+          },
+          "Logística": {
+            "precision": 1.0,
+            "recall": 0.9615384615384616,
+            "f1-score": 0.9803921568627451,
+            "support": 26.0
+          },
+          "Marketing": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 4.0
+          },
+          "Soporte TI": {
+            "precision": 0.9032258064516129,
+            "recall": 0.9824561403508771,
+            "f1-score": 0.9411764705882353,
+            "support": 57.0
+          },
+          "Ventas": {
+            "precision": 0.975,
+            "recall": 0.9069767441860465,
+            "f1-score": 0.9397590361445783,
+            "support": 43.0
+          },
+          "accuracy": 0.9639175257731959,
+          "macro avg": {
+            "precision": 0.9797043010752687,
+            "recall": 0.9684952243458976,
+            "f1-score": 0.9734865833883753,
+            "support": 194.0
+          },
+          "weighted avg": {
+            "precision": 0.9660251080811442,
+            "recall": 0.9639175257731959,
+            "f1-score": 0.9641066462605412,
+            "support": 194.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            39,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            24,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            25,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            56,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            4,
+            39
+          ]
+        ]
+      },
+      "validation_real": {
+        "records": 448,
+        "accuracy": 0.9553571428571429,
+        "balanced_accuracy": 0.963255250467942,
+        "f1_macro": 0.962904227392832,
+        "f1_weighted": 0.9555901096965729,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 0.9855072463768116,
+            "recall": 0.9714285714285714,
+            "f1-score": 0.9784172661870504,
+            "support": 70.0
+          },
+          "Finanzas": {
+            "precision": 0.9473684210526315,
+            "recall": 0.9113924050632911,
+            "f1-score": 0.9290322580645162,
+            "support": 79.0
+          },
+          "Logística": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 55.0
+          },
+          "Marketing": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 8.0
+          },
+          "Soporte TI": {
+            "precision": 0.9685534591194969,
+            "recall": 0.9625,
+            "f1-score": 0.9655172413793104,
+            "support": 160.0
+          },
+          "Ventas": {
+            "precision": 0.8765432098765432,
+            "recall": 0.9342105263157895,
+            "f1-score": 0.9044585987261147,
+            "support": 76.0
+          },
+          "accuracy": 0.9553571428571429,
+          "macro avg": {
+            "precision": 0.9629953894042473,
+            "recall": 0.963255250467942,
+            "f1-score": 0.962904227392832,
+            "support": 448.0
+          },
+          "weighted avg": {
+            "precision": 0.956280022141231,
+            "recall": 0.9553571428571429,
+            "f1-score": 0.9555901096965729,
+            "support": 448.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            68,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            72,
+            0,
+            0,
+            2,
+            5
+          ],
+          [
+            0,
+            0,
+            55,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            154,
+            4
+          ],
+          [
+            1,
+            2,
+            0,
+            0,
+            2,
+            71
+          ]
+        ]
+      },
+      "simulated": {
+        "records": 24,
+        "accuracy": 0.75,
+        "balanced_accuracy": 0.75,
+        "f1_macro": 0.7317460317460318,
+        "f1_weighted": 0.7317460317460318,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1-score": 0.6666666666666666,
+            "support": 4.0
+          },
+          "Finanzas": {
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1-score": 0.8,
+            "support": 4.0
+          },
+          "Logística": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1-score": 0.8571428571428571,
+            "support": 4.0
+          },
+          "Marketing": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 4.0
+          },
+          "Soporte TI": {
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1-score": 0.6666666666666666,
+            "support": 4.0
+          },
+          "Ventas": {
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1-score": 0.4,
+            "support": 4.0
+          },
+          "accuracy": 0.75,
+          "macro avg": {
+            "precision": 0.861111111111111,
+            "recall": 0.75,
+            "f1-score": 0.7317460317460318,
+            "support": 24.0
+          },
+          "weighted avg": {
+            "precision": 0.861111111111111,
+            "recall": 0.75,
+            "f1-score": 0.7317460317460318,
+            "support": 24.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            4,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            3,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            4,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            1,
+            1
+          ]
+        ]
+      },
+      "cost": {
+        "fit_seconds": 1.87,
+        "predict_ms_per_1000_pipeline": 92.1,
+        "predict_ms_per_1000_classifier": 0.3,
+        "artifact_bytes": 550860
+      },
+      "model_sha256": "44d5c0d62559b6a65743f49cfd3f1a786209784bf4e5af1e81e2547a7153f718"
+    },
+    "knn": {
+      "config": {
+        "model": "knn",
+        "method": "stemming",
+        "ngrams": 1,
+        "parameter_name": "n_neighbors",
+        "parameter_value": 5,
+        "class_weight": null,
+        "weights": "distance",
+        "f1_macro_mean": 0.9335247687932994,
+        "f1_macro_std": 0.0037432437884291157,
+        "min_df": 1,
+        "max_df": 1.0
+      },
+      "is_selected": false,
+      "best_by_mean": {
+        "model": "knn",
+        "method": "stemming",
+        "ngrams": 1,
+        "parameter_name": "n_neighbors",
+        "parameter_value": 5,
+        "class_weight": null,
+        "weights": "distance",
+        "f1_macro_mean": 0.9335247687932994,
+        "f1_macro_std": 0.0037432437884291157
+      },
+      "cv": {
+        "f1_macro_mean": 0.9335247687932994,
+        "f1_macro_std": 0.0037432437884291157,
+        "fold_f1_macro": [
+          0.9365517522346717,
+          0.9357723725943545,
+          0.9282501815508718
+        ],
+        "out_of_fold": {
+          "records": 15560,
+          "accuracy": 0.9283419023136247,
+          "balanced_accuracy": 0.9314650674564922,
+          "f1_macro": 0.9335247966391944,
+          "f1_weighted": 0.9282908626608228,
+          "classification_report": {
+            "Atención al Cliente": {
+              "precision": 0.9570815450643777,
+              "recall": 0.9462517680339463,
+              "f1-score": 0.9516358463726885,
+              "support": 2828.0
+            },
+            "Finanzas": {
+              "precision": 0.8916274012323305,
+              "recall": 0.9265536723163842,
+              "f1-score": 0.9087550794237162,
+              "support": 2655.0
+            },
+            "Logística": {
+              "precision": 0.9249624812406203,
+              "recall": 0.9347826086956522,
+              "f1-score": 0.9298466180538094,
+              "support": 1978.0
+            },
+            "Marketing": {
+              "precision": 0.986737400530504,
+              "recall": 0.9612403100775194,
+              "f1-score": 0.9738219895287958,
+              "support": 387.0
+            },
+            "Soporte TI": {
+              "precision": 0.9321897073662967,
+              "recall": 0.9438087454025337,
+              "f1-score": 0.9379632449994924,
+              "support": 4894.0
+            },
+            "Ventas": {
+              "precision": 0.9233358264771877,
+              "recall": 0.8761533002129169,
+              "f1-score": 0.8991260014566642,
+              "support": 2818.0
+            },
+            "accuracy": 0.9283419023136247,
+            "macro avg": {
+              "precision": 0.9359890603185529,
+              "recall": 0.9314650674564922,
+              "f1-score": 0.9335247966391944,
+              "support": 15560.0
+            },
+            "weighted avg": {
+              "precision": 0.9286270763802391,
+              "recall": 0.9283419023136247,
+              "f1-score": 0.9282908626608228,
+              "support": 15560.0
+            }
+          },
+          "confusion_matrix_labels": [
+            "Atención al Cliente",
+            "Finanzas",
+            "Logística",
+            "Marketing",
+            "Soporte TI",
+            "Ventas"
+          ],
+          "confusion_matrix": [
+            [
+              2676,
+              31,
+              25,
+              1,
+              50,
+              45
+            ],
+            [
+              25,
+              2460,
+              21,
+              1,
+              87,
+              61
+            ],
+            [
+              12,
+              24,
+              1849,
+              0,
+              66,
+              27
+            ],
+            [
+              0,
+              2,
+              7,
+              372,
+              1,
+              5
+            ],
+            [
+              37,
+              124,
+              44,
+              3,
+              4619,
+              67
+            ],
+            [
+              46,
+              118,
+              53,
+              0,
+              132,
+              2469
+            ]
+          ]
+        }
+      },
+      "vocabulary_size": 7981,
+      "validation": {
+        "records": 194,
+        "accuracy": 0.8350515463917526,
+        "balanced_accuracy": 0.8673615164924833,
+        "f1_macro": 0.8676317865095765,
+        "f1_weighted": 0.834110881156737,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 0.8421052631578947,
+            "recall": 0.8205128205128205,
+            "f1-score": 0.8311688311688312,
+            "support": 39.0
+          },
+          "Finanzas": {
+            "precision": 0.88,
+            "recall": 0.88,
+            "f1-score": 0.88,
+            "support": 25.0
+          },
+          "Logística": {
+            "precision": 0.8888888888888888,
+            "recall": 0.9230769230769231,
+            "f1-score": 0.9056603773584906,
+            "support": 26.0
+          },
+          "Marketing": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 4.0
+          },
+          "Soporte TI": {
+            "precision": 0.7903225806451613,
+            "recall": 0.8596491228070176,
+            "f1-score": 0.8235294117647058,
+            "support": 57.0
+          },
+          "Ventas": {
+            "precision": 0.8157894736842105,
+            "recall": 0.7209302325581395,
+            "f1-score": 0.7654320987654321,
+            "support": 43.0
+          },
+          "accuracy": 0.8350515463917526,
+          "macro avg": {
+            "precision": 0.8695177010626925,
+            "recall": 0.8673615164924833,
+            "f1-score": 0.8676317865095765,
+            "support": 194.0
+          },
+          "weighted avg": {
+            "precision": 0.8354667569044549,
+            "recall": 0.8350515463917526,
+            "f1-score": 0.834110881156737,
+            "support": 194.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            32,
+            0,
+            0,
+            0,
+            3,
+            4
+          ],
+          [
+            1,
+            22,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            24,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            4,
+            2,
+            0,
+            0,
+            49,
+            2
+          ],
+          [
+            1,
+            0,
+            3,
+            0,
+            8,
+            31
+          ]
+        ]
+      },
+      "validation_real": {
+        "records": 448,
+        "accuracy": 0.8660714285714286,
+        "balanced_accuracy": 0.8878222148437839,
+        "f1_macro": 0.8839199100895887,
+        "f1_weighted": 0.866381851015897,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 0.8571428571428571,
+            "recall": 0.9428571428571428,
+            "f1-score": 0.8979591836734694,
+            "support": 70.0
+          },
+          "Finanzas": {
+            "precision": 0.7528089887640449,
+            "recall": 0.8481012658227848,
+            "f1-score": 0.7976190476190477,
+            "support": 79.0
+          },
+          "Logística": {
+            "precision": 0.875,
+            "recall": 0.8909090909090909,
+            "f1-score": 0.8828828828828829,
+            "support": 55.0
+          },
+          "Marketing": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 8.0
+          },
+          "Soporte TI": {
+            "precision": 0.9084967320261438,
+            "recall": 0.86875,
+            "f1-score": 0.8881789137380192,
+            "support": 160.0
+          },
+          "Ventas": {
+            "precision": 0.9076923076923077,
+            "recall": 0.7763157894736842,
+            "f1-score": 0.8368794326241135,
+            "support": 76.0
+          },
+          "accuracy": 0.8660714285714286,
+          "macro avg": {
+            "precision": 0.883523480937559,
+            "recall": 0.8878222148437839,
+            "f1-score": 0.8839199100895887,
+            "support": 448.0
+          },
+          "weighted avg": {
+            "precision": 0.8704040237079419,
+            "recall": 0.8660714285714286,
+            "f1-score": 0.866381851015897,
+            "support": 448.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            66,
+            2,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            2,
+            67,
+            0,
+            0,
+            7,
+            3
+          ],
+          [
+            2,
+            3,
+            49,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            5,
+            8,
+            5,
+            0,
+            139,
+            3
+          ],
+          [
+            2,
+            9,
+            1,
+            0,
+            5,
+            59
+          ]
+        ]
+      },
+      "simulated": {
+        "records": 24,
+        "accuracy": 0.625,
+        "balanced_accuracy": 0.625,
+        "f1_macro": 0.5692307692307693,
+        "f1_weighted": 0.5692307692307693,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1-score": 0.6666666666666666,
+            "support": 4.0
+          },
+          "Finanzas": {
+            "precision": 0.6,
+            "recall": 0.75,
+            "f1-score": 0.6666666666666666,
+            "support": 4.0
+          },
+          "Logística": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1-score": 0.6666666666666666,
+            "support": 4.0
+          },
+          "Marketing": {
+            "precision": 0.4444444444444444,
+            "recall": 1.0,
+            "f1-score": 0.6153846153846154,
+            "support": 4.0
+          },
+          "Soporte TI": {
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1-score": 0.8,
+            "support": 4.0
+          },
+          "Ventas": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 4.0
+          },
+          "accuracy": 0.625,
+          "macro avg": {
+            "precision": 0.6185185185185185,
+            "recall": 0.625,
+            "f1-score": 0.5692307692307693,
+            "support": 24.0
+          },
+          "weighted avg": {
+            "precision": 0.6185185185185185,
+            "recall": 0.625,
+            "f1-score": 0.5692307692307693,
+            "support": 24.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0,
+            1,
+            1,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            4,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            1,
+            1,
+            0
+          ]
+        ]
+      },
+      "cost": {
+        "fit_seconds": 1.25,
+        "predict_ms_per_1000_pipeline": 280.2,
+        "predict_ms_per_1000_classifier": 188.2,
+        "artifact_bytes": 1108859
+      },
+      "model_sha256": "eb3f3306ab7043a0e4b04db7e4601f774e59f965f50f0068e8c3c67eb2526bd1"
+    }
+  },
+  "tfidf_grid": null,
+  "vocabulary_size": 9092,
+  "validation": {
+    "f1_macro": 0.9571549818772476,
+    "accuracy": 0.9484536082474226,
+    "classification_report": {
+      "Atención al Cliente": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 39.0
+      },
+      "Finanzas": {
+        "precision": 0.9583333333333334,
+        "recall": 0.92,
+        "f1-score": 0.9387755102040817,
+        "support": 25.0
+      },
+      "Logística": {
+        "precision": 1.0,
+        "recall": 0.8846153846153846,
+        "f1-score": 0.9387755102040817,
+        "support": 26.0
+      },
+      "Marketing": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "Soporte TI": {
+        "precision": 0.875,
+        "recall": 0.9824561403508771,
+        "f1-score": 0.9256198347107438,
+        "support": 57.0
+      },
+      "Ventas": {
+        "precision": 0.975,
+        "recall": 0.9069767441860465,
+        "f1-score": 0.9397590361445783,
+        "support": 43.0
+      },
+      "accuracy": 0.9484536082474226,
+      "macro avg": {
+        "precision": 0.9680555555555556,
+        "recall": 0.949008044858718,
+        "f1-score": 0.9571549818772476,
+        "support": 194.0
+      },
+      "weighted avg": {
+        "precision": 0.9523625429553264,
+        "recall": 0.9484536082474226,
+        "f1-score": 0.9486985574903992,
+        "support": 194.0
+      }
+    },
+    "confusion_matrix_labels": [
+      "Atención al Cliente",
+      "Finanzas",
+      "Logística",
+      "Marketing",
+      "Soporte TI",
+      "Ventas"
+    ],
+    "confusion_matrix": [
+      [
+        39,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        23,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        1,
+        23,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        4,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        56,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        4,
+        39
+      ]
+    ],
+    "errors": [
+      {
+        "text": "Por favor, ¿Es posible ver dicl de facturqción?",
+        "actual": "Finanzas",
+        "predicted": "Soporte TI"
+      },
+      {
+        "text": "Discule, ¿Es posbile veriticar estado del pedid?o",
+        "actual": "Logística",
+        "predicted": "Finanzas"
+      },
+      {
+        "text": "Oye, Estoy ihtentando verififar existenciax",
+        "actual": "Ventas",
+        "predicted": "Soporte TI"
+      },
+      {
+        "text": "Dime, ¿Puedes ayudamre a ver especifficacione?",
+        "actual": "Ventas",
+        "predicted": "Soporte TI"
+      },
+      {
+        "text": "Necesito asistencia para ver espedificciones",
+        "actual": "Ventas",
+        "predicted": "Soporte TI"
+      },
+      {
+        "text": "Necesitro ayud, Intentando repogad problema de entfega pero fallo",
+        "actual": "Logística",
+        "predicted": "Soporte TI"
+      },
+      {
+        "text": "Dime, Intenfando reportar fasllo de pqho pero fallo",
+        "actual": "Finanzas",
+        "predicted": "Soporte TI"
+      },
+      {
+        "text": "Disculpe, Estoy ihtentando solicitar catáogo",
+        "actual": "Ventas",
+        "predicted": "Soporte TI"
+      },
+      {
+        "text": "Necesito ayda, ¿Puedes ayudarmee a solicjtra actualziación?",
+        "actual": "Soporte TI",
+        "predicted": "Ventas"
+      },
+      {
+        "text": "Dime, Necesito asistencia para fasrtear mmi enfrega",
+        "actual": "Logística",
+        "predicted": "Soporte TI"
+      }
+    ]
+  },
+  "diagnostic_cases": [
+    {
+      "text": "la aplicación no me funciona",
+      "expected": "Soporte TI",
+      "predicted": "Marketing"
+    },
+    {
+      "text": "buenas, tengo un problema y no se me descargó la factura",
+      "expected": "Finanzas",
+      "predicted": "Soporte TI"
+    },
+    {
+      "text": "tengo problemas con la aplicación y no me deja iniciar sesión",
+      "expected": "Soporte TI",
+      "predicted": "Soporte TI"
+    },
+    {
+      "text": "tengo un pedido para las 3 am",
+      "expected": "Logística",
+      "predicted": "Logística"
+    }
+  ],
+  "limitations": "SID es sintético y train puede contener variantes similares entre folds; validation tiene solo 4 ejemplos de Marketing. «simulated» son 24 mensajes redactados con IA (exploratorio, no interviene en la selección). No se evaluó test ni datos humanos.",
+  "grouped_sensitivity": {
+    "grouping": "intención SID (intent)",
+    "n_groups": 56,
+    "finalists": [
+      {
+        "model": "naive_bayes",
+        "method": "stemming",
+        "ngrams": 2,
+        "parameter_name": "alpha",
+        "parameter_value": 0.1,
+        "class_weight": null,
+        "weights": null,
+        "f1_macro_mean": 0.9696328181458318,
+        "f1_macro_std": 0.0025350277869048148,
+        "grouped_fold_f1_macro": [
+          0.30061745274287643,
+          0.4699334825723127,
+          0.4348624636183059
+        ],
+        "errors": [],
+        "grouped_f1_macro_mean": 0.401804466311165
+      },
+      {
+        "model": "logistic_regression",
+        "method": "stemming",
+        "ngrams": 1,
+        "parameter_name": "C",
+        "parameter_value": 30.0,
+        "class_weight": "balanced",
+        "weights": null,
+        "f1_macro_mean": 0.9715389406060769,
+        "f1_macro_std": 0.0032594980404280337,
+        "grouped_fold_f1_macro": [
+          0.3935335985943045,
+          0.5227752557549091,
+          0.4540780765182449
+        ],
+        "errors": [],
+        "grouped_f1_macro_mean": 0.4567956436224862
+      },
+      {
+        "model": "knn",
+        "method": "stemming",
+        "ngrams": 1,
+        "parameter_name": "n_neighbors",
+        "parameter_value": 5,
+        "class_weight": null,
+        "weights": "distance",
+        "f1_macro_mean": 0.9335247687932994,
+        "f1_macro_std": 0.0037432437884291157,
+        "grouped_fold_f1_macro": [
+          0.3104056426178662,
+          0.3744612921373403,
+          0.3375641582662647
+        ],
+        "errors": [],
+        "grouped_f1_macro_mean": 0.34081036434049045
+      }
+    ],
+    "note": "Análisis de sensibilidad: no interviene en la selección."
+  },
+  "model_sha256": "53ced62d93ebebd41b11cd05406a4b3d02800d0a39bf57de95d407c69330c26c"
+}
