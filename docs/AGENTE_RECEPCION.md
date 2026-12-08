@@ -37,10 +37,12 @@ Desde la raíz, instala dependencias una vez con `python -m pip install -r requi
 
 | Caso | Entrada/condición | Resultado esperado | Evidencia en ejecución |
 |---|---|---|---|
-| Solicitud válida con clasificador | “No puedo ingresar a mi cuenta” y LLM elige `classify` | Se ejecuta `classify_ticket`; se muestra el área y queda pendiente de revisión humana | `route=handoff`, herramienta ejecutada y etiqueta real en `tools.result` |
+| Solicitud válida con clasificador | “No puedo ingresar a mi cuenta”; tras pedir detalles, el cliente amplía el problema y el LLM elige `classify` | El agente puede pedir aclaración; luego ejecuta `classify_ticket`, muestra el área y deja el caso pendiente de revisión humana | Secuencia `route=ask` sin herramienta, luego `route=handoff` con herramienta ejecutada y etiqueta real en `tools.result` |
 | Ruta y patrón alternativos | “Quiero hablar con una persona” y LLM elige `handoff` | No se llama al clasificador; sesión queda `handoff` | `route=handoff`, herramienta no ejecutada |
 | Solicitud incompleta | “No funciona” y LLM elige `ask` | Solicita producto/servicio y síntoma; sesión sigue activa | `route=ask`, herramienta no ejecutada |
 | Fuera de alcance | “¿Cuál es la capital de Bolivia?” y LLM elige `out_of_scope` | Explica brevemente el alcance del agente | `route=out_of_scope`, sesión completada, herramienta no ejecutada |
 | Fallo del servicio | LLM elige `classify` y el pipeline lanza una excepción | Mensaje claro de revisión manual; sin detalles internos al usuario | `route=handoff`, `reason=fallo_modelo_o_herramienta`, `error` con tipo |
 
 Las entradas del LLM pueden cambiar una ruta; para reproducir, registrar junto a la entrega el proveedor/modelo, versión del pipeline y el evento JSONL. No registrar conversaciones privadas sin autorización. Los casos también pueden ejecutarse con un doble determinista de `decision_model` y un pipeline simulado.
+
+Los resultados observados de los cinco escenarios, la verificación automatizada y el estado de las capturas están en [Evidencias de ejecución del agente](EVIDENCIAS_AGENTE.md).
