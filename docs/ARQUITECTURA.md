@@ -21,11 +21,11 @@ El entrenamiento guarda un **pipeline completo de transformación y clasificaci�
 
 ## Organización en GitHub
 
-El workspace local separa tres repositorios Git: `clasificador-tickets-nlp` (datos y modelos), `clasificador-backend` (API) y `clasificador-frontend` (interfaz). El backend importa el código NLP y carga sus artefactos desde `clasificador-tickets-nlp`, sin duplicar el pipeline.
+Este proyecto individual se versiona como un único repositorio Git: `clasificador-tickets-nlp-agente`. Dentro de él, `clasificador-backend/` y `clasificador-frontend/` son copias de los componentes compartidos; no tienen un historial Git independiente en esta copia. Por eso, los cambios en esas carpetas se registran en el Git de la raíz y no actualizan automáticamente los repositorios originales del equipo.
 
-Los tres repositorios pertenecen a `topicos-proyecto`. Los aportes por integrante y sus enlaces verificables están en [CONTRIBUCIONES.md](../CONTRIBUCIONES.md). Las capas del diagrama representan rutas y responsabilidades lógicas, y no repositorios adicionales.
+Los repositorios originales compartidos de backend y frontend pertenecen a `topicos-proyecto` y conservan su propio historial en GitHub. La procedencia y los commits base de las copias están en [COMPONENTES_BASE.md](COMPONENTES_BASE.md). Los aportes por integrante y sus enlaces verificables están en [CONTRIBUCIONES.md](../CONTRIBUCIONES.md). Las capas del diagrama representan responsabilidades lógicas, no repositorios adicionales.
 
-**Organización aprobada:** aunque la consigna propone un solo repositorio, el equipo confirmó la aprobación del docente para usar varios. [ENTREGA.md](ENTREGA.md) documenta cómo identificar las versiones coordinadas.
+La consigna propone un solo repositorio; la entrega individual reúne el código NLP, la API, la interfaz y el agente en ese repositorio. [ENTREGA.md](ENTREGA.md) documenta cómo identificar las versiones coordinadas de los componentes originales.
 
 ## Estructura lógica
 ```text
@@ -37,8 +37,8 @@ src/nlp/
 src/models/
 artifacts/
 tests/
-../clasificador-backend/api/
-../clasificador-frontend/
+clasificador-backend/api/
+clasificador-frontend/
 docs/
 README.md
 CONTRIBUCIONES.md
