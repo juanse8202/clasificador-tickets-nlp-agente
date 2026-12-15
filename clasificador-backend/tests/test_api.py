@@ -3,6 +3,7 @@ import shutil
 
 from api.config import settings
 from api.model import model_or_503
+from src.nlp.features import feature_trace
 
 
 def test_prediction_matches_saved_pipeline_and_shows_trace(client, auth):
@@ -14,7 +15,7 @@ def test_prediction_matches_saved_pipeline_and_shows_trace(client, auth):
     assert payload['label'] == model.predict([text])[0]
     assert abs(sum(payload['probabilities'].values()) - 1) < 1e-8
     assert payload['requires_clarification'] is False
-    assert payload['preprocessing'] == model.named_steps['tfidf'].tokenizer.trace(text)
+    assert payload['preprocessing'] == feature_trace(model.named_steps['tfidf'], text)
 
 
 def test_predict_and_metrics_require_admin(client):

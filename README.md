@@ -65,6 +65,10 @@ El módulo `src/agent/` implementa un agente conversacional que usa el pipeline 
 
 ### Aplicación web integrada
 
+El backend usa **Regresión Logística v5 con TF-IDF de palabras y caracteres**, en `artifacts/comparison_customers_v5/`. Conserva la configuración v4 y añade nueve correcciones humanas auditadas al entrenamiento. Véase [Aprendizaje con correcciones humanas v5](docs/MEJORA_FEEDBACK_V5.md) para resultados, límites y ejecución, y [Mejora del agente v4](docs/MEJORA_AGENTE_V4.md) para la selección original. El agente comprueba la coherencia del área antes de crear un ticket; una discrepancia pasa a revisión humana. Los artefactos v3 y v4 se conservan como referencia histórica.
+
+El [diagrama actualizado del agente](docs/diagrama_recorrido_agente.png) muestra el recorrido completo; su fuente reproducible está en [generar_diagrama.ps1](docs/generar_diagrama.ps1).
+
 El backend FastAPI y el frontend React están copiados en `clasificador-backend/` y `clasificador-frontend/`, con procedencia registrada en [COMPONENTES_BASE.md](docs/COMPONENTES_BASE.md). Para ejecutarlos, consulta las instrucciones de [`clasificador-backend/README.md`](clasificador-backend/README.md) y [`Agente de recepción`](docs/AGENTE_RECEPCION.md). La [guía de prueba integral](docs/PRUEBA_INTEGRAL.md) contiene comandos de PowerShell y ejemplos para recorrer la aplicación completa; el [guion de defensa](docs/DEFENSA_PROYECTO.md) resume el flujo, los patrones y sus límites. El entorno Python y los artefactos del modelo se preparan desde la raíz.
 
 Ejemplo con «No puedo aplicar el cupón de descuento 😊»:
@@ -198,7 +202,7 @@ Genera `error_analysis.json`, `error_analysis.md` y `error_review.csv` (para ano
 
 ## Evaluación y resultados actuales
 
-**Comparación de tres modelos (v3, `artifacts/comparison_customers_v3/`, modelo que usa el backend).** La regla de una desviación estándar elige **Naive Bayes con lematización, unigramas y `alpha=0,1`**:
+**Comparación histórica de tres modelos (v3, `artifacts/comparison_customers_v3/`).** La regla de una desviación estándar eligió **Naive Bayes con lematización, unigramas y `alpha=0,1`**. El backend actual usa v5, descrito arriba:
 
 - **Naive Bayes:** F1 macro CV 0,9689 ± 0,0033; validación SID 0,9572.
 - **Regresión Logística** (stemming, `C=30`, `balanced`): obtiene la mejor media, 0,9715. La diferencia con NB es menor que una desviación estándar.

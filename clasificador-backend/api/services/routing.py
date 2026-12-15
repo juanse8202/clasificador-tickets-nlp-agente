@@ -112,10 +112,10 @@ def create_agent_ticket(conn: sqlite3.Connection, message: str, prediction: dict
     stamp = now()
     ticket_id = conn.execute(
         'INSERT INTO tickets (cliente_nombre, cliente_email, mensaje, etiqueta_predicha, confianza, '
-        'probabilidades, area_id, estado, requiere_revision, corregido, creado_en, actualizado_en) '
-        "VALUES (?, NULL, ?, ?, ?, ?, ?, 'nuevo', 0, ?, ?, ?)",
+        'probabilidades, area_id, estado, requiere_revision, corregido, creado_en, actualizado_en, modelo_sha256) '
+        "VALUES (?, NULL, ?, ?, ?, ?, ?, 'nuevo', 0, ?, ?, ?, ?)",
         ('Cliente del asistente', message, label, confidence, json.dumps(probabilities), area['id'],
-         int(label != area_label), stamp, stamp)).lastrowid
+         int(label != area_label), stamp, stamp, prediction.get('model_sha256'))).lastrowid
     code = f'TK-{stamp[:4]}-{ticket_id:06d}'
     conn.execute('UPDATE tickets SET codigo = ? WHERE id = ?', (code, ticket_id))
     log_event(conn, ticket_id, 'creado', {'canal': 'asistente'}, 'cliente')

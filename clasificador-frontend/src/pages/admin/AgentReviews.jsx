@@ -38,6 +38,7 @@ export default function AgentReviews() {
         return <article className="card agent-review-card" key={item.session_id}>
           <div className="agent-review-heading"><div><span className="overline">REVISIÓN PENDIENTE</span><h3>Solicitud del cliente</h3></div><span className="agent-area-chip">{item.prediction?.label || 'Sin sugerencia automática'}</span></div>
           <p className="agent-review-text">{original}</p>
+          {item.prediction?.semantic_review?.consistent === false && <p className="alert error" role="status">El área sugerida no superó la comprobación de coherencia: {item.prediction.semantic_review.reason}</p>}
           <div className="agent-review-actions">
             {item.prediction?.label && <button className="primary-button" disabled={busy} onClick={() => resolve(item.session_id, 'approve')}>Aprobar sugerencia</button>}
             <div className="agent-correction"><label className="sr-only" htmlFor={`area-${item.session_id}`}>Área corregida</label><select id={`area-${item.session_id}`} value={corrections[item.session_id] || ''} onChange={(event) => setCorrections({ ...corrections, [item.session_id]: event.target.value })}><option value="">Selecciona área corregida</option>{AREAS.map((area) => <option key={area}>{area}</option>)}</select><button className="secondary-button" disabled={busy || !corrections[item.session_id]} onClick={() => resolve(item.session_id, 'correct')}>Corregir</button></div>

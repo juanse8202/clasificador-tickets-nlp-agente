@@ -37,6 +37,12 @@ export default function Asistente() {
 
   const restart = () => { setMessages([{ role: 'assistant', content: WELCOME }]); setSessionId(null); setClosed(false); setError('') }
 
+  function handleMessageKeyDown(event) {
+    if (event.key !== 'Enter' || event.shiftKey || event.nativeEvent.isComposing) return
+    event.preventDefault()
+    if (!event.repeat) event.currentTarget.form?.requestSubmit()
+  }
+
   return <div className="public-shell">
     <header className="public-header"><a className="brand" href="/soporte"><span className="brand-mark">e<span>.</span></span><span><strong>enlace</strong><small>CENTRO DE AYUDA</small></span></a><Link className="assistant-back" to="/soporte">Volver al formulario</Link></header>
     <main className="assistant-main">
@@ -52,7 +58,7 @@ export default function Asistente() {
         </div>
         {error && <div className="alert error" role="alert">{error}</div>}
         {closed ? <div className="assistant-closed"><p>{messages.at(-1)?.action === 'handoff' ? 'La conversación quedó pendiente de revisión humana.' : 'La conversación terminó.'}</p><button className="primary-button" type="button" onClick={restart}>Iniciar otra conversación <Icon name="arrow" size={16}/></button></div>
-          : <form className="assistant-form" onSubmit={submit}><label className="sr-only" htmlFor="assistant-message">Tu mensaje</label><textarea id="assistant-message" value={draft} onChange={(event) => setDraft(event.target.value)} maxLength={2000} placeholder="Escribe tu solicitud…"/><div className="assistant-form-bottom"><small>{draft.length} / 2000</small><button className="primary-button" disabled={busy || !draft.trim()} type="submit">Enviar <Icon name="send" size={16}/></button></div></form>}
+          : <form className="assistant-form" onSubmit={submit}><label className="sr-only" htmlFor="assistant-message">Tu mensaje</label><textarea id="assistant-message" value={draft} onChange={(event) => setDraft(event.target.value)} onKeyDown={handleMessageKeyDown} aria-describedby="assistant-keyboard-help" maxLength={2000} placeholder="Escribe tu solicitud…"/><small id="assistant-keyboard-help" className="muted">Enter para enviar · Shift+Enter para una nueva línea</small><div className="assistant-form-bottom"><small>{draft.length} / 2000</small><button className="primary-button" disabled={busy || !draft.trim()} type="submit">Enviar <Icon name="send" size={16}/></button></div></form>}
       </section>
       <p className="assistant-privacy">Evita incluir contraseñas, datos bancarios u otra información sensible en la conversación.</p>
     </main>

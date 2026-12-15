@@ -9,6 +9,7 @@ import joblib
 from fastapi import HTTPException
 
 from api.config import settings
+from src.nlp.features import feature_trace
 
 GREETINGS = {'hola', 'buenos días', 'buenas tardes', 'buenas noches', 'ayuda'}
 MODEL_NAMES = {'MultinomialNB': 'naive_bayes', 'LogisticRegression': 'logistic_regression',
@@ -65,7 +66,7 @@ def classifier_identity(model) -> tuple[str, float]:
 def classify(model, text: str) -> dict:
     """Misma lógica que /predict: saludo o sin términos conocidos → aclaración; si no, etiqueta."""
     tfidf = model.named_steps['tfidf']
-    trace = tfidf.tokenizer.trace(text)
+    trace = feature_trace(tfidf, text)
     if trace['normalized'] in GREETINGS:
         return {'label': None, 'probabilities': {}, 'requires_clarification': True,
                 'reason': 'Describe tu solicitud con más detalle.', 'preprocessing': trace}

@@ -38,8 +38,10 @@ def models():
                 'cost': f['cost'], 'vocabulary_size': f['vocabulary_size']}
         grouped = report.get('grouped_sensitivity') or {}
         return {'model_sha256': current, 'selection_rule': report['selection'],
+                'selection_source': report.get('selection_source', 'cross_validation'),
+                'evaluation_note': report.get('limitations'),
                 'selected': {k: report['selected'].get(k) for k in SUMMARY_KEYS},
-                'best_by_mean': report['best_by_mean'], 'threshold': report['threshold'],
+                'best_by_mean': {k: report['best_by_mean'].get(k) for k in SUMMARY_KEYS}, 'threshold': report['threshold'],
                 'finalists': finalists, 'variants': report.get('variants', []),
                 'paired': [{k: p[k] for k in ('a', 'b', 'fold_differences_a_minus_b', 'mean_difference', 'std_difference')}
                            for p in report.get('pairwise_comparisons', [])],

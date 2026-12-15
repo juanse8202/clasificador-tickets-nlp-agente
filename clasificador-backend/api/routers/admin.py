@@ -19,7 +19,7 @@ OPEN = ','.join(f"'{s}'" for s in OPEN_STATES)
 TICKET_SELECT = """
 SELECT t.id, t.codigo, t.cliente_nombre, t.cliente_email, t.mensaje, t.etiqueta_predicha, t.confianza,
        t.probabilidades, t.area_id, a.nombre AS area_nombre, t.empleado_id, e.nombre AS empleado_nombre,
-       t.estado, t.requiere_revision, t.motivo_revision, t.corregido, t.creado_en, t.actualizado_en
+       t.estado, t.requiere_revision, t.motivo_revision, t.corregido, t.creado_en, t.actualizado_en, t.modelo_sha256
 FROM tickets t LEFT JOIN areas a ON a.id = t.area_id LEFT JOIN empleados e ON e.id = t.empleado_id
 """
 

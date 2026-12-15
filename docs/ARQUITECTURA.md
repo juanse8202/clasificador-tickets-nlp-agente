@@ -55,7 +55,7 @@ Los datos crudos, procesados y artefactos son locales y están excluidos de Git;
 
 ## API implementada
 
-El backend (`clasificador-backend`) carga el pipeline de `MODEL_DIR` (por defecto `artifacts/comparison_customers_v3`) y verifica su huella SHA-256 en cada solicitud; si falta o cambió, responde 503.
+El backend (`clasificador-backend`) carga el pipeline de `MODEL_DIR` (por defecto `artifacts/comparison_customers_v5`, Regresión Logística híbrida) y verifica su huella SHA-256 en cada solicitud; si falta o cambió, responde 503. El [recorrido del agente](AGENTE_RECEPCION.md#diagrama-del-flujo-actual) muestra las aclaraciones, prioridades y revisión humana antes de registrar tickets desde `/asistente`; el flujo de `/soporte` descrito abajo corresponde al formulario directo.
 
 - `GET /health`, `POST /public/tickets` (públicos).
 - `POST /predict`, `GET /metrics`, `GET /metrics/models`, `GET /metrics/dataset`, `GET /metrics/test` (administrador).

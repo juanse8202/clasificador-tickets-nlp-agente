@@ -1,8 +1,8 @@
 """Configuración por variables de entorno.
 
 - MODEL_DIR: directorio del modelo dentro de la raíz del monorepo (o ruta absoluta).
-  Por defecto `artifacts/comparison_customers_v3`, la comparación de tres modelos. Para volver al
-  modelo anterior: `MODEL_DIR=artifacts/comparison_customers`.
+  Por defecto `artifacts/comparison_customers_v5`, LR con correcciones humanas auditadas.
+  Para volver al modelo v3: `MODEL_DIR=artifacts/comparison_customers_v3`.
 - DB_PATH: base SQLite de tickets (por defecto `data/tickets.db` en este repositorio).
 - ADMIN_PASSWORD: contraseña del administrador. Sin ella el inicio de sesión responde 503.
 - SECRET_KEY: clave para firmar los tokens. Sin ella se genera una al iniciar (los tokens
@@ -64,7 +64,7 @@ def _threshold() -> float | None:
 @dataclass
 class Settings:
     model_dir: Path = field(default_factory=lambda: _resolve(
-        os.environ.get('MODEL_DIR', 'artifacts/comparison_customers_v3'), ROOT))
+        os.environ.get('MODEL_DIR', 'artifacts/comparison_customers_v5'), ROOT))
     db_path: Path = field(default_factory=lambda: _resolve(os.environ.get('DB_PATH', 'data/tickets.db'), BACKEND_ROOT))
     admin_password: str | None = field(default_factory=lambda: os.environ.get('ADMIN_PASSWORD') or None)
     secret_key: str = field(default_factory=lambda: os.environ.get('SECRET_KEY') or secrets.token_hex(32))

@@ -1,0 +1,45 @@
+{
+  "accepted": 9,
+  "excluded_for_evaluation_overlap": 0,
+  "base_train_sha256": "3cb2d9be83d907b2d5860f4832647948d2e574768a439eb08a438d27da22f650",
+  "combined_train_sha256": "ae859d9d42ab4b0d058a86ec0fee60fe4ccad9e9e0b4884bbcb527c1945a14f8",
+  "records": [
+    {
+      "input_sha256": "2dbc4295f0a897bdbcdbbf0afa04a89256f51458ba6abb0146240419dd389712",
+      "area": "Finanzas"
+    },
+    {
+      "input_sha256": "69ba63c30268d205bbd7d33e9a32e2b67e5333aacb3d05335db8702ab595d06e",
+      "area": "Logística"
+    },
+    {
+      "input_sha256": "245864b7d0682c6167af8caa24a08d2989a2c37bf5152790b044c5d8f2ccc489",
+      "area": "Logística"
+    },
+    {
+      "input_sha256": "1ba4e57bdaaf51e202bf74927e15aaaf2ca4ce60adc57e7092da7ce7b0725fed",
+      "area": "Soporte TI"
+    },
+    {
+      "input_sha256": "6867203b6cda6480ca0726dd9bcda3141d3cd2075ff74cab6cefd36d79b4841f",
+      "area": "Soporte TI"
+    },
+    {
+      "input_sha256": "1a75a615e4ae6f3e4a447e567b68efa8185f2cc50482652e29f0c4ce923b76b8",
+      "area": "Soporte TI"
+    },
+    {
+      "input_sha256": "5d6cfa131e607961b480398f865de416014752f551f582e9790abc8cc1946f5c",
+      "area": "Soporte TI"
+    },
+    {
+      "input_sha256": "0cc11da97ad65e43f33125def1da84871f3bf1bc3f039804840786deff872d85",
+      "area": "Soporte TI"
+    },
+    {
+      "input_sha256": "e5c40eab369526515137178bf0685c745051d3639720d66b615ce16539a3a8a0",
+      "area": "Soporte TI"
+    }
+  ],
+  "note": "Etiquetas de correcciones humanas auditadas. Sus textos no se publican en el informe."
+}

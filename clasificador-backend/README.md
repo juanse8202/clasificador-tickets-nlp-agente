@@ -10,7 +10,7 @@ Este backend está en `clasificador-backend/`; el pipeline, el agente y sus depe
 
 ## Preparación
 
-Usar el entorno `.venv312` creado desde la raíz (Python 3.12, dependencias y modelo `es_core_news_sm`; ver el README principal). El modelo por defecto es `../artifacts/comparison_customers_v3/`, generado con la comparación de tres modelos (`src.models.compare`, `src.data.dataset_stats` y `src.models.evaluate_test`).
+Usar el entorno `.venv312` creado desde la raíz (Python 3.12 y dependencias; ver el README principal). El modelo por defecto es `artifacts/comparison_customers_v5/`, Regresión Logística con palabras y caracteres y nueve correcciones humanas auditadas. Véase [Aprendizaje con correcciones humanas v5](../docs/MEJORA_FEEDBACK_V5.md) para entrenamiento, evidencia, límites y reinicio. v3 y v4 se conservan sin cambios.
 
 Configura las variables copiando `.env.example` a `.env` en esta carpeta. Edita al menos `ADMIN_PASSWORD`, `SECRET_KEY` y `ANTHROPIC_API_KEY`; nunca subas `.env` a GitHub. Las variables que ya estén definidas en la terminal tienen prioridad sobre el archivo.
 
@@ -25,7 +25,7 @@ $env:PYTHONPATH = ".."
 |---|---|
 | `ADMIN_PASSWORD` | Contraseña del panel. Defínela en `.env`; sin ella, `/admin/login` responde 503. |
 | `SECRET_KEY` | Firma de tokens. Defínela en `.env` para mantenerlos válidos entre reinicios. |
-| `MODEL_DIR` | Directorio del modelo, relativo a la raíz del monorepo. Por defecto `artifacts/comparison_customers_v3`. Para usar el anterior: `artifacts/comparison_customers`. |
+| `MODEL_DIR` | Directorio del modelo, relativo a la raíz del monorepo. Por defecto `artifacts/comparison_customers_v5`. Para volver a LR v4: `artifacts/comparison_customers_v4`. Para NB v3: `artifacts/comparison_customers_v3`. |
 | `DB_PATH` | Base SQLite. Por defecto `data/tickets.db` (no versionada). Se crea con seis áreas y empleados ficticios. |
 | `UMBRAL_REVISION` | Opcional, entre 0 y 1: los tickets con menor confianza van a revisión manual. Es provisional porque las probabilidades no están calibradas. |
 | `ANTHROPIC_API_KEY` | Necesaria para habilitar `/agent/chat`; se configura en `.env` del backend. El historial de la conversación se envía al proveedor para decidir las rutas. |

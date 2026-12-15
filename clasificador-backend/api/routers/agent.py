@@ -8,7 +8,7 @@ import sqlite3
 
 from api.auth import require_admin
 from api.db import get_db
-from api.model import model_or_503
+from api.model import model_or_503, model_sha256
 from api.routers.public import RateLimiter
 from api.schemas import AgentChatInput, AgentReviewInput
 from api.services.routing import RoutingError, create_agent_ticket
@@ -48,7 +48,7 @@ def _agent():
         raise HTTPException(status_code=503,
                             detail='El asistente no está configurado. El administrador debe definir ANTHROPIC_API_KEY.') from exc
     logger = JsonlEventLogger(ROOT / 'artifacts/agent/events.jsonl')
-    return ReceptionAgent(model_or_503(), decision_model, logger)
+    return ReceptionAgent(model_or_503(), decision_model, logger, model_sha256=model_sha256())
 
 
 def _review_agent():

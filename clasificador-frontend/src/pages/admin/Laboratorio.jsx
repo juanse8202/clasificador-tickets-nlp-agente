@@ -58,7 +58,7 @@ export default function Laboratorio() {
         <div><span className="step-number">02</span><h4>Tokens</h4><Tokens items={trace.tokens} empty="Sin tokens"/></div>
         <div><span className="step-number">03</span><h4>Palabras retiradas</h4><Tokens items={trace.stopwords_removed} empty="No se retiraron palabras"/></div>
         <div><span className="step-number">04</span><h4>Raíces o lemas</h4><Tokens items={trace.tokens_transformed} empty="Sin términos finales"/></div>
-      </div></div>
+      </div>{trace.feature_extraction && <p className="muted small">TF-IDF combina las palabras anteriores con fragmentos de {trace.feature_extraction.char_ngrams.join(' a ')} caracteres de las palabras normalizadas. La rama de caracteres conserva la forma escrita y no aplica stemming.</p>}</div>
       : <div className="process-placeholder"><Icon name="spark" size={17}/><span>Después de clasificar, podrás explorar el procesamiento del mensaje.</span></div>}
   </section>
 }

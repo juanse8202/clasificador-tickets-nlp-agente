@@ -72,30 +72,12 @@ El agente de recepción implementa **tool use** y **human in the loop** en un mi
 
 ### Flujo del agente
 
-```mermaid
-flowchart TD
-    A[Cliente envía una solicitud en /asistente] --> B[Backend valida la entrada]
-    B --> C[LLM decide la siguiente acción]
-    C -->|Falta información o varios problemas| D[Solicita detalles o prioridad]
-    D --> A
-    C -->|Fuera de alcance| E[Explica el alcance y finaliza]
-    C -->|Derivación explícita| H[Cola de revisión humana]
-    C -->|Clasificar| F[Tool use: predict_message sobre el pipeline real]
-    F -->|Error del servicio| G[Respuesta segura y derivación]
-    G --> H
-    F -->|Predicción real| I[LLM considera la solicitud y el resultado]
-    I -->|Respuesta y margen suficiente| M[Crea ticket y notifica al área]
-    I -->|Margen menor que 0,10 y aún no preguntó prioridad| D
-    I -->|Deriva o ambigüedad persistente| H
-    H --> J{Decisión de la persona}
-    J -->|Aprueba o corrige| K[Crea ticket y notifica al área]
-    J -->|Rechaza| L[Cierra la solicitud sin crear ticket]
-```
+![Recorrido vigente del agente con Regresión Logística v5](diagrama_recorrido_agente.png)
 
 **Figura 1.** Flujo del agente de recepción. El clasificador interviene como herramienta; las sugerencias claras crean un ticket y las ambiguas quedan para revisión humana.
 
-1. **Tool use:** ante una solicitud concreta, el modelo de lenguaje elige una ruta dentro de un conjunto cerrado de acciones. Si elige `classify`, la aplicación invoca `predict_message` con el pipeline serializado del proyecto, con un máximo de una clasificación por turno. El resultado real —el área sugerida y los datos de predicción permitidos— se incorpora a la siguiente decisión del modelo y se conserva en la respuesta y el registro. El LLM no ejecuta código ni puede llamar herramientas arbitrarias.
-2. **Human in the loop:** cuando el LLM detecta problemas de varias áreas pregunta cuál debe atenderse primero. Si la diferencia entre las dos probabilidades mayores es menor que 0,10, el agente también pregunta una vez por la prioridad y clasifica de nuevo con la aclaración. Si persiste la ambigüedad, el LLM deriva el caso o falla el servicio, queda en `handoff`; una persona puede aprobar, corregir o rechazarlo. Si la clasificación queda clara y el LLM responde, la API crea el ticket y notifica al área automáticamente.
+1. **Tool use:** ante una solicitud concreta, el modelo de lenguaje evalúa el contexto y la aplicación valida una ruta dentro de un conjunto cerrado de acciones. Invoca `predict_message` con el pipeline serializado, como máximo una vez por turno; también permite un intento provisional cuando una pregunta secundaria no es necesaria para enrutar. El pipeline activo es Regresión Logística v5 con TF-IDF de palabras y caracteres. Tras superar el margen, el LLM revisa la coherencia del área sin cambiar la etiqueta. El LLM no ejecuta código ni puede llamar herramientas arbitrarias.
+2. **Human in the loop:** cuando hay problemas de varias áreas, se pregunta cuál atender primero. La incertidumbre numérica se trata por separado: un margen menor que 0,10 permite como máximo dos aclaraciones, conservando el contexto. Si persiste, no se resuelve la prioridad, la revisión semántica rechaza el área, se solicita una persona o falla el servicio, el caso queda en `handoff`. Una persona puede aprobar, corregir o rechazarlo. Si la clasificación está clara, el área es coherente y está disponible, la API crea el ticket y notifica al área automáticamente.
 
 La matriz de escenarios, el contrato, los límites y los pasos para ejecutar este flujo están en [Agente de recepción y clasificación](AGENTE_RECEPCION.md). Incluye rutas de clasificación, derivación, solicitud incompleta, fuera de alcance y fallo del servicio. Los resultados observados, registros resumidos y estado de las capturas se recogen en [Evidencias de ejecución del agente](EVIDENCIAS_AGENTE.md).
 

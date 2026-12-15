@@ -32,10 +32,14 @@ function Decision({ models }) {
       <span className="overline">DECISIÓN</span>
       <h3>Se eligió {MODEL_NAMES[sel.model]} <small>({configText(sel)})</small></h3>
       <p>
-        {best.model === sel.model && best.parameter_value === sel.parameter_value && best.method === sel.method
+        {models.selection_source === 'human_feedback'
+          ? <>Se reentrenó la configuración anterior con correcciones confirmadas por una persona y se conservaron las validaciones y comprobaciones existentes. F1 macro CV de diagnóstico: <b>{decimal(sel.f1_macro_mean)}</b> ± {decimal(sel.f1_macro_std)}. Los casos incorporados al entrenamiento no son una evaluación independiente.</>
+          : models.selection_source === 'development_validation'
+          ? <>Superó las comprobaciones de acceso, entrega y pago, y se eligió con las validaciones de desarrollo. Su F1 macro en CV de diagnóstico es <b>{decimal(sel.f1_macro_mean)}</b> ± {decimal(sel.f1_macro_std)}. Las validaciones se usaron para elegirlo; estas cifras no demuestran exactitud con clientes reales.</>
+          : best.model === sel.model && best.parameter_value === sel.parameter_value && best.method === sel.method
           ? <>Tiene la mayor media de F1 macro en validación cruzada: <b>{decimal(sel.f1_macro_mean)}</b> ± {decimal(sel.f1_macro_std)}.</>
           : <>La mejor media la obtuvo {MODEL_NAMES[best.model]} ({decimal(best.f1_macro_mean)}), pero la diferencia con {MODEL_NAMES[sel.model]} ({decimal(sel.f1_macro_mean)}) es de {decimal(gap)}, menor que una desviación estándar entre particiones ({decimal(best.f1_macro_std)}). Ambos son estadísticamente equivalentes y la regla fijada de antemano elige el más simple.</>}
-        {outside.length > 0 && <> {outside.map((m) => MODEL_NAMES[m]).join(' y ')} queda{outside.length > 1 ? 'n' : ''} por debajo del umbral ({decimal(models.threshold)}).</>}
+        {models.selection_source === 'cross_validation' && outside.length > 0 && <> {outside.map((m) => MODEL_NAMES[m]).join(' y ')} queda{outside.length > 1 ? 'n' : ''} por debajo del umbral ({decimal(models.threshold)}).</>}
       </p>
       <details><summary>Regla de selección completa</summary><p className="muted small">{models.selection_rule}</p></details>
     </div>

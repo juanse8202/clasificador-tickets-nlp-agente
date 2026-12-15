@@ -15,7 +15,8 @@ export function configText(c) {
   const method = c.method === 'lemmatization' ? 'Lematización' : 'Stemming'
   const grams = c.ngrams === 1 ? 'unigramas' : 'uni + bigramas'
   const value = c.parameter_name === 'n_neighbors' ? Math.round(c.parameter_value) : c.parameter_value
-  const extra = [c.class_weight && `class_weight=${c.class_weight}`, c.weights && `weights=${c.weights}`].filter(Boolean)
+  const extra = [c.class_weight && `class_weight=${c.class_weight}`, c.weights && `weights=${c.weights}`,
+    c.representation === 'word_char' && `caracteres ${c.char_range?.join('–') || '3–5'}`].filter(Boolean)
   return `${method} · ${grams} · ${[`${c.parameter_name}=${value}`, ...extra].join(', ')}`
 }
 

@@ -14,7 +14,7 @@ from api.schemas import PredictionInput
 
 router = APIRouter()
 SUMMARY_KEYS = ('model', 'method', 'ngrams', 'parameter_name', 'parameter_value', 'class_weight', 'weights',
-                'f1_macro_mean', 'f1_macro_std')
+                'f1_macro_mean', 'f1_macro_std', 'representation', 'char_weight', 'char_range', 'min_df')
 
 
 def read_json(path: Path) -> dict:
@@ -54,8 +54,10 @@ def verified_report(model) -> tuple[dict, str]:
 
 @router.get('/health')
 def health():
-    model_or_503()
-    return {'status': 'ok', 'model': settings.model_dir.name, 'model_sha256': model_sha256()}
+    model = model_or_503()
+    return {'status': 'ok', 'model': settings.model_dir.name, 'model_sha256': model_sha256(),
+            'classifier': classifier_identity(model)[0],
+            'representation': 'word_char' if hasattr(model.named_steps['tfidf'], 'char_range') else 'word'}
 
 
 @router.post('/predict', dependencies=[Depends(require_admin)])

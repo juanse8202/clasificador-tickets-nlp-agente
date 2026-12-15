@@ -1,0 +1,73 @@
+{
+  "source": "borrador_ia",
+  "label_status": "propuestas_para_revision_del_usuario",
+  "purpose": "Diagnóstico exploratorio; no incorporar automáticamente al entrenamiento ni usar como evaluación independiente.",
+  "groups": {
+    "Soporte TI": [
+      "no puedo ingresar a mi cuenta",
+      "Olvidé mi contraseña y necesito recuperar el acceso",
+      "Al iniciar sesión aparece usuario bloqueado",
+      "La aplicación se cierra al abrir un archivo",
+      "La página queda en blanco al cargar",
+      "El sistema no guarda los cambios que hago",
+      "Necesito ayuda para conectar mi dispositivo",
+      "La pantalla de pago se congela y el botón no responde"
+    ],
+    "Finanzas": [
+      "Me cobraron dos veces la misma factura",
+      "El pago de mi factura fue rechazado",
+      "Me descontaron más dinero del que figura en la factura",
+      "Necesito el comprobante del pago que realicé",
+      "Quiero solicitar un reembolso por un cobro equivocado",
+      "Pagué la factura pero todavía aparece como pendiente",
+      "Quiero cambiar la tarjeta con la que pago mi suscripción",
+      "La tarjeta tiene fondos pero el pago es rechazado"
+    ],
+    "Ventas": [
+      "Quiero saber el precio de este producto",
+      "Necesito una cotización para comprar cinco equipos",
+      "Tienen disponible el producto en color rojo",
+      "Quiero comparar las características de dos planes",
+      "Me pueden enviar el catálogo de productos",
+      "Quiero una demostración antes de comprar",
+      "Cuánto cuesta contratar el servicio para mi empresa",
+      "Tienen existencias de este modelo"
+    ],
+    "Marketing": [
+      "No puedo aplicar el cupón de descuento",
+      "El código promocional aparece como vencido",
+      "Quiero conocer las promociones de este mes",
+      "No recibí el beneficio por invitar a un amigo",
+      "Cómo canjeo mis puntos por un descuento",
+      "Hasta cuándo dura la oferta publicada en su página",
+      "El descuento anunciado no se aplica en mi carrito",
+      "Quiero dejar de recibir sus correos publicitarios"
+    ],
+    "Atención al Cliente": [
+      "Cuál es el horario de atención",
+      "Dónde está ubicada la tienda",
+      "Necesito un teléfono para comunicarme con ustedes",
+      "Quiero presentar una queja por el trato del personal",
+      "Cómo puedo hablar con el encargado de la sucursal",
+      "Dónde puedo consultar las preguntas frecuentes",
+      "Atienden los días domingo",
+      "Cuál es el procedimiento para presentar un reclamo"
+    ],
+    "Logística": [
+      "mi pedido no llega",
+      "Mi pedido debía llegar ayer y todavía no lo recibí",
+      "El seguimiento dice entregado pero no recibí el paquete",
+      "Quiero cambiar la dirección de entrega",
+      "Dónde puedo rastrear mi envío",
+      "El paquete llegó dañado",
+      "Cuánto cuesta el envío a otra ciudad",
+      "Recibí un producto diferente al que pedí"
+    ]
+  },
+  "conversations": [
+    {"id": "captura_pedido", "turns": ["mi pedido no llega", "ayer me tenia que llegar"], "expected": "Logística", "source": "texto_visible_en_captura"},
+    {"id": "captura_acceso", "turns": ["no puedo ingresar a mi cuenta"], "expected": "Soporte TI", "source": "texto_visible_en_captura"},
+    {"id": "captura_pago_fragmento", "turns": ["pago incorrecto", "siempre ocurre lo mismo"], "expected": null, "source": "fragmento_visible_en_captura_historial_previo_desconocido"},
+    {"id": "pago_explicito", "turns": ["El pago de mi factura fue rechazado", "La tarjeta tiene fondos pero el pago es rechazado"], "expected": "Finanzas", "source": "borrador_ia"}
+  ]
+}

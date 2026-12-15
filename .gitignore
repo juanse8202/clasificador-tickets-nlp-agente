@@ -50,6 +50,7 @@ coverage.xml
 *.lcov
 .hypothesis/
 .pytest_cache/
+.pytest-tmp/
 cover/
 
 # Translations
@@ -263,3 +264,6 @@ node_modules/
 *.sqlite3
 *.db
 /artifacts/agent/
+
+# Candidatos regenerables; conservar el artefacto v4 desplegado y su informe.
+/artifacts/comparison_customers_v4/trials/

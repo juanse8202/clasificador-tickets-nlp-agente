@@ -1,0 +1,5146 @@
+[
+  {
+    "config": {
+      "model": "logistic_regression",
+      "method": "stemming",
+      "ngrams": 1,
+      "parameter_name": "C",
+      "parameter_value": 3.0,
+      "class_weight": "balanced",
+      "weights": null,
+      "min_df": 1,
+      "representation": "word"
+    },
+    "evaluations": {
+      "validation": {
+        "records": 194,
+        "accuracy": 0.9587628865979382,
+        "balanced_accuracy": 0.9620849679356412,
+        "f1_macro": 0.9662873284907184,
+        "f1_weighted": 0.9587127131125035,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 39.0
+          },
+          "Finanzas": {
+            "precision": 0.96,
+            "recall": 0.96,
+            "f1-score": 0.96,
+            "support": 25.0
+          },
+          "Logística": {
+            "precision": 1.0,
+            "recall": 0.9230769230769231,
+            "f1-score": 0.96,
+            "support": 26.0
+          },
+          "Marketing": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 4.0
+          },
+          "Soporte TI": {
+            "precision": 0.9180327868852459,
+            "recall": 0.9824561403508771,
+            "f1-score": 0.9491525423728814,
+            "support": 57.0
+          },
+          "Ventas": {
+            "precision": 0.9512195121951219,
+            "recall": 0.9069767441860465,
+            "f1-score": 0.9285714285714286,
+            "support": 43.0
+          },
+          "accuracy": 0.9587628865979382,
+          "macro avg": {
+            "precision": 0.971542049846728,
+            "recall": 0.9620849679356412,
+            "f1-score": 0.9662873284907184,
+            "support": 194.0
+          },
+          "weighted avg": {
+            "precision": 0.9599500406023157,
+            "recall": 0.9587628865979382,
+            "f1-score": 0.9587127131125035,
+            "support": 194.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            39,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            24,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            24,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            56,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            3,
+            39
+          ]
+        ]
+      },
+      "validation_real": {
+        "records": 448,
+        "accuracy": 0.9508928571428571,
+        "balanced_accuracy": 0.9622399551092923,
+        "f1_macro": 0.960659976527478,
+        "f1_weighted": 0.9512586759618912,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 1.0,
+            "recall": 0.9714285714285714,
+            "f1-score": 0.9855072463768116,
+            "support": 70.0
+          },
+          "Finanzas": {
+            "precision": 0.9012345679012346,
+            "recall": 0.9240506329113924,
+            "f1-score": 0.9125,
+            "support": 79.0
+          },
+          "Logística": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 55.0
+          },
+          "Marketing": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 8.0
+          },
+          "Soporte TI": {
+            "precision": 0.967948717948718,
+            "recall": 0.94375,
+            "f1-score": 0.9556962025316456,
+            "support": 160.0
+          },
+          "Ventas": {
+            "precision": 0.8875,
+            "recall": 0.9342105263157895,
+            "f1-score": 0.9102564102564102,
+            "support": 76.0
+          },
+          "accuracy": 0.9508928571428571,
+          "macro avg": {
+            "precision": 0.9594472143083254,
+            "recall": 0.9622399551092923,
+            "f1-score": 0.960659976527478,
+            "support": 448.0
+          },
+          "weighted avg": {
+            "precision": 0.952052066374983,
+            "recall": 0.9508928571428571,
+            "f1-score": 0.9512586759618912,
+            "support": 448.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            68,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            73,
+            0,
+            0,
+            1,
+            5
+          ],
+          [
+            0,
+            0,
+            55,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            0,
+            0,
+            151,
+            3
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            3,
+            71
+          ]
+        ]
+      }
+    },
+    "path": "candidate_00.joblib",
+    "regression_predictions": [
+      "Logística",
+      "Logística",
+      "Soporte TI",
+      "Finanzas",
+      "Logística"
+    ],
+    "passes_regressions": true
+  },
+  {
+    "config": {
+      "model": "logistic_regression",
+      "method": "stemming",
+      "ngrams": 1,
+      "parameter_name": "C",
+      "parameter_value": 30.0,
+      "class_weight": "balanced",
+      "weights": null,
+      "min_df": 1,
+      "representation": "word"
+    },
+    "evaluations": {
+      "validation": {
+        "records": 194,
+        "accuracy": 0.9639175257731959,
+        "balanced_accuracy": 0.9684952243458976,
+        "f1_macro": 0.9734865833883753,
+        "f1_weighted": 0.9641066462605412,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 39.0
+          },
+          "Finanzas": {
+            "precision": 1.0,
+            "recall": 0.96,
+            "f1-score": 0.9795918367346939,
+            "support": 25.0
+          },
+          "Logística": {
+            "precision": 1.0,
+            "recall": 0.9615384615384616,
+            "f1-score": 0.9803921568627451,
+            "support": 26.0
+          },
+          "Marketing": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 4.0
+          },
+          "Soporte TI": {
+            "precision": 0.9032258064516129,
+            "recall": 0.9824561403508771,
+            "f1-score": 0.9411764705882353,
+            "support": 57.0
+          },
+          "Ventas": {
+            "precision": 0.975,
+            "recall": 0.9069767441860465,
+            "f1-score": 0.9397590361445783,
+            "support": 43.0
+          },
+          "accuracy": 0.9639175257731959,
+          "macro avg": {
+            "precision": 0.9797043010752687,
+            "recall": 0.9684952243458976,
+            "f1-score": 0.9734865833883753,
+            "support": 194.0
+          },
+          "weighted avg": {
+            "precision": 0.9660251080811442,
+            "recall": 0.9639175257731959,
+            "f1-score": 0.9641066462605412,
+            "support": 194.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            39,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            24,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            25,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            56,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            4,
+            39
+          ]
+        ]
+      },
+      "validation_real": {
+        "records": 448,
+        "accuracy": 0.9553571428571429,
+        "balanced_accuracy": 0.963255250467942,
+        "f1_macro": 0.962904227392832,
+        "f1_weighted": 0.9555901096965729,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 0.9855072463768116,
+            "recall": 0.9714285714285714,
+            "f1-score": 0.9784172661870504,
+            "support": 70.0
+          },
+          "Finanzas": {
+            "precision": 0.9473684210526315,
+            "recall": 0.9113924050632911,
+            "f1-score": 0.9290322580645162,
+            "support": 79.0
+          },
+          "Logística": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 55.0
+          },
+          "Marketing": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 8.0
+          },
+          "Soporte TI": {
+            "precision": 0.9685534591194969,
+            "recall": 0.9625,
+            "f1-score": 0.9655172413793104,
+            "support": 160.0
+          },
+          "Ventas": {
+            "precision": 0.8765432098765432,
+            "recall": 0.9342105263157895,
+            "f1-score": 0.9044585987261147,
+            "support": 76.0
+          },
+          "accuracy": 0.9553571428571429,
+          "macro avg": {
+            "precision": 0.9629953894042473,
+            "recall": 0.963255250467942,
+            "f1-score": 0.962904227392832,
+            "support": 448.0
+          },
+          "weighted avg": {
+            "precision": 0.956280022141231,
+            "recall": 0.9553571428571429,
+            "f1-score": 0.9555901096965729,
+            "support": 448.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            68,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            72,
+            0,
+            0,
+            2,
+            5
+          ],
+          [
+            0,
+            0,
+            55,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            154,
+            4
+          ],
+          [
+            1,
+            2,
+            0,
+            0,
+            2,
+            71
+          ]
+        ]
+      }
+    },
+    "path": "candidate_01.joblib",
+    "regression_predictions": [
+      "Soporte TI",
+      "Soporte TI",
+      "Soporte TI",
+      "Finanzas",
+      "Logística"
+    ],
+    "passes_regressions": false
+  },
+  {
+    "config": {
+      "model": "logistic_regression",
+      "method": "stemming",
+      "ngrams": 1,
+      "parameter_name": "C",
+      "parameter_value": 3.0,
+      "class_weight": "balanced",
+      "weights": null,
+      "min_df": 3,
+      "representation": "word"
+    },
+    "evaluations": {
+      "validation": {
+        "records": 194,
+        "accuracy": 0.9175257731958762,
+        "balanced_accuracy": 0.9232595800772055,
+        "f1_macro": 0.9297219022270906,
+        "f1_weighted": 0.9168877298782275,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 0.95,
+            "recall": 0.9743589743589743,
+            "f1-score": 0.9620253164556962,
+            "support": 39.0
+          },
+          "Finanzas": {
+            "precision": 0.9545454545454546,
+            "recall": 0.84,
+            "f1-score": 0.8936170212765957,
+            "support": 25.0
+          },
+          "Logística": {
+            "precision": 0.96,
+            "recall": 0.9230769230769231,
+            "f1-score": 0.9411764705882353,
+            "support": 26.0
+          },
+          "Marketing": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 4.0
+          },
+          "Soporte TI": {
+            "precision": 0.8870967741935484,
+            "recall": 0.9649122807017544,
+            "f1-score": 0.9243697478991597,
+            "support": 57.0
+          },
+          "Ventas": {
+            "precision": 0.8780487804878049,
+            "recall": 0.8372093023255814,
+            "f1-score": 0.8571428571428571,
+            "support": 43.0
+          },
+          "accuracy": 0.9175257731958762,
+          "macro avg": {
+            "precision": 0.9382818348711345,
+            "recall": 0.9232595800772055,
+            "f1-score": 0.9297219022270906,
+            "support": 194.0
+          },
+          "weighted avg": {
+            "precision": 0.9185270621321867,
+            "recall": 0.9175257731958762,
+            "f1-score": 0.9168877298782275,
+            "support": 194.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            38,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            21,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            24,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            55,
+            2
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            6,
+            36
+          ]
+        ]
+      },
+      "validation_real": {
+        "records": 448,
+        "accuracy": 0.9464285714285714,
+        "balanced_accuracy": 0.9575613281621775,
+        "f1_macro": 0.9551186100535514,
+        "f1_weighted": 0.9469750392374162,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 0.9850746268656716,
+            "recall": 0.9428571428571428,
+            "f1-score": 0.9635036496350365,
+            "support": 70.0
+          },
+          "Finanzas": {
+            "precision": 0.935064935064935,
+            "recall": 0.9113924050632911,
+            "f1-score": 0.9230769230769231,
+            "support": 79.0
+          },
+          "Logística": {
+            "precision": 0.9821428571428571,
+            "recall": 1.0,
+            "f1-score": 0.990990990990991,
+            "support": 55.0
+          },
+          "Marketing": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 8.0
+          },
+          "Soporte TI": {
+            "precision": 0.9741935483870968,
+            "recall": 0.94375,
+            "f1-score": 0.9587301587301588,
+            "support": 160.0
+          },
+          "Ventas": {
+            "precision": 0.8470588235294118,
+            "recall": 0.9473684210526315,
+            "f1-score": 0.8944099378881988,
+            "support": 76.0
+          },
+          "accuracy": 0.9464285714285714,
+          "macro avg": {
+            "precision": 0.9539224651649953,
+            "recall": 0.9575613281621775,
+            "f1-score": 0.9551186100535514,
+            "support": 448.0
+          },
+          "weighted avg": {
+            "precision": 0.948863056303024,
+            "recall": 0.9464285714285714,
+            "f1-score": 0.9469750392374162,
+            "support": 448.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            66,
+            0,
+            1,
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            72,
+            0,
+            0,
+            1,
+            6
+          ],
+          [
+            0,
+            0,
+            55,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            0,
+            0,
+            151,
+            5
+          ],
+          [
+            1,
+            1,
+            0,
+            0,
+            2,
+            72
+          ]
+        ]
+      }
+    },
+    "path": "candidate_02.joblib",
+    "regression_predictions": [
+      "Logística",
+      "Logística",
+      "Soporte TI",
+      "Finanzas",
+      "Logística"
+    ],
+    "passes_regressions": true
+  },
+  {
+    "config": {
+      "model": "logistic_regression",
+      "method": "stemming",
+      "ngrams": 1,
+      "parameter_name": "C",
+      "parameter_value": 30.0,
+      "class_weight": "balanced",
+      "weights": null,
+      "min_df": 3,
+      "representation": "word"
+    },
+    "evaluations": {
+      "validation": {
+        "records": 194,
+        "accuracy": 0.9329896907216495,
+        "balanced_accuracy": 0.9352850223352059,
+        "f1_macro": 0.9414093834843437,
+        "f1_weighted": 0.9324742006443373,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 0.975,
+            "recall": 1.0,
+            "f1-score": 0.9873417721518988,
+            "support": 39.0
+          },
+          "Finanzas": {
+            "precision": 0.9545454545454546,
+            "recall": 0.84,
+            "f1-score": 0.8936170212765957,
+            "support": 25.0
+          },
+          "Logística": {
+            "precision": 0.96,
+            "recall": 0.9230769230769231,
+            "f1-score": 0.9411764705882353,
+            "support": 26.0
+          },
+          "Marketing": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 4.0
+          },
+          "Soporte TI": {
+            "precision": 0.9016393442622951,
+            "recall": 0.9649122807017544,
+            "f1-score": 0.9322033898305084,
+            "support": 57.0
+          },
+          "Ventas": {
+            "precision": 0.9047619047619048,
+            "recall": 0.8837209302325582,
+            "f1-score": 0.8941176470588236,
+            "support": 43.0
+          },
+          "accuracy": 0.9329896907216495,
+          "macro avg": {
+            "precision": 0.9493244505949425,
+            "recall": 0.9352850223352059,
+            "f1-score": 0.9414093834843437,
+            "support": 194.0
+          },
+          "weighted avg": {
+            "precision": 0.9337466025327272,
+            "recall": 0.9329896907216495,
+            "f1-score": 0.9324742006443373,
+            "support": 194.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            39,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            21,
+            1,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            24,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            55,
+            2
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            4,
+            38
+          ]
+        ]
+      },
+      "validation_real": {
+        "records": 448,
+        "accuracy": 0.9375,
+        "balanced_accuracy": 0.9477641078386414,
+        "f1_macro": 0.9458662542412601,
+        "f1_weighted": 0.9387953239961819,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 0.9701492537313433,
+            "recall": 0.9285714285714286,
+            "f1-score": 0.948905109489051,
+            "support": 70.0
+          },
+          "Finanzas": {
+            "precision": 0.9473684210526315,
+            "recall": 0.9113924050632911,
+            "f1-score": 0.9290322580645162,
+            "support": 79.0
+          },
+          "Logística": {
+            "precision": 0.9818181818181818,
+            "recall": 0.9818181818181818,
+            "f1-score": 0.9818181818181818,
+            "support": 55.0
+          },
+          "Marketing": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 8.0
+          },
+          "Soporte TI": {
+            "precision": 0.9805194805194806,
+            "recall": 0.94375,
+            "f1-score": 0.9617834394904459,
+            "support": 160.0
+          },
+          "Ventas": {
+            "precision": 0.7954545454545454,
+            "recall": 0.9210526315789473,
+            "f1-score": 0.8536585365853658,
+            "support": 76.0
+          },
+          "accuracy": 0.9375,
+          "macro avg": {
+            "precision": 0.9458849804293639,
+            "recall": 0.9477641078386414,
+            "f1-score": 0.9458662542412601,
+            "support": 448.0
+          },
+          "weighted avg": {
+            "precision": 0.9421656592902103,
+            "recall": 0.9375,
+            "f1-score": 0.9387953239961819,
+            "support": 448.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            65,
+            0,
+            1,
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            72,
+            0,
+            0,
+            0,
+            7
+          ],
+          [
+            0,
+            0,
+            54,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            151,
+            7
+          ],
+          [
+            2,
+            2,
+            0,
+            0,
+            2,
+            70
+          ]
+        ]
+      }
+    },
+    "path": "candidate_03.joblib",
+    "regression_predictions": [
+      "Soporte TI",
+      "Soporte TI",
+      "Soporte TI",
+      "Finanzas",
+      "Soporte TI"
+    ],
+    "passes_regressions": false
+  },
+  {
+    "config": {
+      "model": "logistic_regression",
+      "method": "stemming",
+      "ngrams": 1,
+      "parameter_name": "C",
+      "parameter_value": 3.0,
+      "class_weight": "balanced",
+      "weights": null,
+      "min_df": 5,
+      "representation": "word"
+    },
+    "evaluations": {
+      "validation": {
+        "records": 194,
+        "accuracy": 0.9175257731958762,
+        "balanced_accuracy": 0.9197733002751362,
+        "f1_macro": 0.9258907740311314,
+        "f1_weighted": 0.9165886032084765,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 0.95,
+            "recall": 0.9743589743589743,
+            "f1-score": 0.9620253164556962,
+            "support": 39.0
+          },
+          "Finanzas": {
+            "precision": 0.9130434782608695,
+            "recall": 0.84,
+            "f1-score": 0.875,
+            "support": 25.0
+          },
+          "Logística": {
+            "precision": 0.9583333333333334,
+            "recall": 0.8846153846153846,
+            "f1-score": 0.92,
+            "support": 26.0
+          },
+          "Marketing": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 4.0
+          },
+          "Soporte TI": {
+            "precision": 0.9032258064516129,
+            "recall": 0.9824561403508771,
+            "f1-score": 0.9411764705882353,
+            "support": 57.0
+          },
+          "Ventas": {
+            "precision": 0.8780487804878049,
+            "recall": 0.8372093023255814,
+            "f1-score": 0.8571428571428571,
+            "support": 43.0
+          },
+          "accuracy": 0.9175257731958762,
+          "macro avg": {
+            "precision": 0.9337752330889367,
+            "recall": 0.9197733002751362,
+            "f1-score": 0.9258907740311314,
+            "support": 194.0
+          },
+          "weighted avg": {
+            "precision": 0.9176944440819894,
+            "recall": 0.9175257731958762,
+            "f1-score": 0.9165886032084765,
+            "support": 194.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            38,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            21,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            23,
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            56,
+            1
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            5,
+            36
+          ]
+        ]
+      },
+      "validation_real": {
+        "records": 448,
+        "accuracy": 0.9107142857142857,
+        "balanced_accuracy": 0.9289436191168369,
+        "f1_macro": 0.9080356297817923,
+        "f1_weighted": 0.9125028060820516,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 0.9841269841269841,
+            "recall": 0.8857142857142857,
+            "f1-score": 0.9323308270676691,
+            "support": 70.0
+          },
+          "Finanzas": {
+            "precision": 0.9113924050632911,
+            "recall": 0.9113924050632911,
+            "f1-score": 0.9113924050632911,
+            "support": 79.0
+          },
+          "Logística": {
+            "precision": 0.9473684210526315,
+            "recall": 0.9818181818181818,
+            "f1-score": 0.9642857142857143,
+            "support": 55.0
+          },
+          "Marketing": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1-score": 0.8888888888888888,
+            "support": 8.0
+          },
+          "Soporte TI": {
+            "precision": 0.9664429530201343,
+            "recall": 0.9,
+            "f1-score": 0.9320388349514563,
+            "support": 160.0
+          },
+          "Ventas": {
+            "precision": 0.7555555555555555,
+            "recall": 0.8947368421052632,
+            "f1-score": 0.8192771084337349,
+            "support": 76.0
+          },
+          "accuracy": 0.9107142857142857,
+          "macro avg": {
+            "precision": 0.8941477198030995,
+            "recall": 0.9289436191168369,
+            "f1-score": 0.9080356297817923,
+            "support": 448.0
+          },
+          "weighted avg": {
+            "precision": 0.9184090329290788,
+            "recall": 0.9107142857142857,
+            "f1-score": 0.9125028060820516,
+            "support": 448.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            62,
+            0,
+            2,
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            72,
+            0,
+            0,
+            1,
+            6
+          ],
+          [
+            0,
+            0,
+            54,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            1,
+            0,
+            144,
+            11
+          ],
+          [
+            1,
+            3,
+            0,
+            2,
+            2,
+            68
+          ]
+        ]
+      }
+    },
+    "path": "candidate_04.joblib",
+    "regression_predictions": [
+      "Logística",
+      "Logística",
+      "Soporte TI",
+      "Finanzas",
+      "Logística"
+    ],
+    "passes_regressions": true
+  },
+  {
+    "config": {
+      "model": "logistic_regression",
+      "method": "stemming",
+      "ngrams": 1,
+      "parameter_name": "C",
+      "parameter_value": 30.0,
+      "class_weight": "balanced",
+      "weights": null,
+      "min_df": 5,
+      "representation": "word"
+    },
+    "evaluations": {
+      "validation": {
+        "records": 194,
+        "accuracy": 0.9123711340206185,
+        "balanced_accuracy": 0.9180340834196402,
+        "f1_macro": 0.9229058826519779,
+        "f1_weighted": 0.9112853240691116,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 0.925,
+            "recall": 0.9487179487179487,
+            "f1-score": 0.9367088607594937,
+            "support": 39.0
+          },
+          "Finanzas": {
+            "precision": 0.9130434782608695,
+            "recall": 0.84,
+            "f1-score": 0.875,
+            "support": 25.0
+          },
+          "Logística": {
+            "precision": 0.96,
+            "recall": 0.9230769230769231,
+            "f1-score": 0.9411764705882353,
+            "support": 26.0
+          },
+          "Marketing": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 4.0
+          },
+          "Soporte TI": {
+            "precision": 0.9032258064516129,
+            "recall": 0.9824561403508771,
+            "f1-score": 0.9411764705882353,
+            "support": 57.0
+          },
+          "Ventas": {
+            "precision": 0.875,
+            "recall": 0.813953488372093,
+            "f1-score": 0.8433734939759037,
+            "support": 43.0
+          },
+          "accuracy": 0.9123711340206185,
+          "macro avg": {
+            "precision": 0.929378214118747,
+            "recall": 0.9180340834196402,
+            "f1-score": 0.9229058826519779,
+            "support": 194.0
+          },
+          "weighted avg": {
+            "precision": 0.912216277960122,
+            "recall": 0.9123711340206185,
+            "f1-score": 0.9112853240691116,
+            "support": 194.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            37,
+            0,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            2,
+            21,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            24,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            56,
+            1
+          ],
+          [
+            1,
+            2,
+            0,
+            0,
+            5,
+            35
+          ]
+        ]
+      },
+      "validation_real": {
+        "records": 448,
+        "accuracy": 0.9129464285714286,
+        "balanced_accuracy": 0.9299852857835037,
+        "f1_macro": 0.9100558909995504,
+        "f1_weighted": 0.9147193346756757,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 0.9841269841269841,
+            "recall": 0.8857142857142857,
+            "f1-score": 0.9323308270676691,
+            "support": 70.0
+          },
+          "Finanzas": {
+            "precision": 0.935064935064935,
+            "recall": 0.9113924050632911,
+            "f1-score": 0.9230769230769231,
+            "support": 79.0
+          },
+          "Logística": {
+            "precision": 0.9473684210526315,
+            "recall": 0.9818181818181818,
+            "f1-score": 0.9642857142857143,
+            "support": 55.0
+          },
+          "Marketing": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1-score": 0.8888888888888888,
+            "support": 8.0
+          },
+          "Soporte TI": {
+            "precision": 0.9602649006622517,
+            "recall": 0.90625,
+            "f1-score": 0.932475884244373,
+            "support": 160.0
+          },
+          "Ventas": {
+            "precision": 0.7555555555555555,
+            "recall": 0.8947368421052632,
+            "f1-score": 0.8192771084337349,
+            "support": 76.0
+          },
+          "accuracy": 0.9129464285714286,
+          "macro avg": {
+            "precision": 0.8970634660770597,
+            "recall": 0.9299852857835037,
+            "f1-score": 0.9100558909995504,
+            "support": 448.0
+          },
+          "weighted avg": {
+            "precision": 0.9203769826899464,
+            "recall": 0.9129464285714286,
+            "f1-score": 0.9147193346756757,
+            "support": 448.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            62,
+            0,
+            2,
+            0,
+            3,
+            3
+          ],
+          [
+            0,
+            72,
+            0,
+            0,
+            1,
+            6
+          ],
+          [
+            0,
+            0,
+            54,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            1,
+            0,
+            145,
+            12
+          ],
+          [
+            1,
+            3,
+            0,
+            2,
+            2,
+            68
+          ]
+        ]
+      }
+    },
+    "path": "candidate_05.joblib",
+    "regression_predictions": [
+      "Soporte TI",
+      "Soporte TI",
+      "Soporte TI",
+      "Finanzas",
+      "Soporte TI"
+    ],
+    "passes_regressions": false
+  },
+  {
+    "config": {
+      "model": "logistic_regression",
+      "method": "stemming",
+      "ngrams": 1,
+      "parameter_name": "C",
+      "parameter_value": 3.0,
+      "class_weight": "balanced",
+      "weights": null,
+      "min_df": 10,
+      "representation": "word"
+    },
+    "evaluations": {
+      "validation": {
+        "records": 194,
+        "accuracy": 0.8814432989690721,
+        "balanced_accuracy": 0.8948593457406187,
+        "f1_macro": 0.8951944805298059,
+        "f1_weighted": 0.8819985712475245,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 0.918918918918919,
+            "recall": 0.8717948717948718,
+            "f1-score": 0.8947368421052632,
+            "support": 39.0
+          },
+          "Finanzas": {
+            "precision": 0.84,
+            "recall": 0.84,
+            "f1-score": 0.84,
+            "support": 25.0
+          },
+          "Logística": {
+            "precision": 0.8846153846153846,
+            "recall": 0.8846153846153846,
+            "f1-score": 0.8846153846153846,
+            "support": 26.0
+          },
+          "Marketing": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 4.0
+          },
+          "Soporte TI": {
+            "precision": 0.9285714285714286,
+            "recall": 0.9122807017543859,
+            "f1-score": 0.9203539823008849,
+            "support": 57.0
+          },
+          "Ventas": {
+            "precision": 0.8043478260869565,
+            "recall": 0.8604651162790697,
+            "f1-score": 0.8314606741573034,
+            "support": 43.0
+          },
+          "accuracy": 0.8814432989690721,
+          "macro avg": {
+            "precision": 0.8960755930321147,
+            "recall": 0.8948593457406187,
+            "f1-score": 0.8951944805298059,
+            "support": 194.0
+          },
+          "weighted avg": {
+            "precision": 0.8832647721038577,
+            "recall": 0.8814432989690721,
+            "f1-score": 0.8819985712475245,
+            "support": 194.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            34,
+            0,
+            0,
+            0,
+            0,
+            5
+          ],
+          [
+            2,
+            21,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            1,
+            23,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            2,
+            0,
+            52,
+            2
+          ],
+          [
+            1,
+            2,
+            0,
+            0,
+            3,
+            37
+          ]
+        ]
+      },
+      "validation_real": {
+        "records": 448,
+        "accuracy": 0.8772321428571429,
+        "balanced_accuracy": 0.9032279977129244,
+        "f1_macro": 0.8882625168810335,
+        "f1_weighted": 0.8800427267070774,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 0.9841269841269841,
+            "recall": 0.8857142857142857,
+            "f1-score": 0.9323308270676691,
+            "support": 70.0
+          },
+          "Finanzas": {
+            "precision": 0.8641975308641975,
+            "recall": 0.8860759493670886,
+            "f1-score": 0.875,
+            "support": 79.0
+          },
+          "Logística": {
+            "precision": 0.8928571428571429,
+            "recall": 0.9090909090909091,
+            "f1-score": 0.9009009009009009,
+            "support": 55.0
+          },
+          "Marketing": {
+            "precision": 0.8888888888888888,
+            "recall": 1.0,
+            "f1-score": 0.9411764705882353,
+            "support": 8.0
+          },
+          "Soporte TI": {
+            "precision": 0.9507042253521126,
+            "recall": 0.84375,
+            "f1-score": 0.8940397350993378,
+            "support": 160.0
+          },
+          "Ventas": {
+            "precision": 0.7010309278350515,
+            "recall": 0.8947368421052632,
+            "f1-score": 0.7861271676300579,
+            "support": 76.0
+          },
+          "accuracy": 0.8772321428571429,
+          "macro avg": {
+            "precision": 0.8803009499873963,
+            "recall": 0.9032279977129244,
+            "f1-score": 0.8882625168810335,
+            "support": 448.0
+          },
+          "weighted avg": {
+            "precision": 0.890111103498251,
+            "recall": 0.8772321428571429,
+            "f1-score": 0.8800427267070774,
+            "support": 448.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            62,
+            0,
+            1,
+            0,
+            2,
+            5
+          ],
+          [
+            0,
+            70,
+            0,
+            0,
+            1,
+            8
+          ],
+          [
+            0,
+            0,
+            50,
+            0,
+            1,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            1,
+            7,
+            5,
+            0,
+            135,
+            12
+          ],
+          [
+            0,
+            4,
+            0,
+            1,
+            3,
+            68
+          ]
+        ]
+      }
+    },
+    "path": "candidate_06.joblib",
+    "regression_predictions": [
+      "Logística",
+      "Logística",
+      "Marketing",
+      "Finanzas",
+      "Logística"
+    ],
+    "passes_regressions": false
+  },
+  {
+    "config": {
+      "model": "logistic_regression",
+      "method": "stemming",
+      "ngrams": 1,
+      "parameter_name": "C",
+      "parameter_value": 30.0,
+      "class_weight": "balanced",
+      "weights": null,
+      "min_df": 10,
+      "representation": "word"
+    },
+    "evaluations": {
+      "validation": {
+        "records": 194,
+        "accuracy": 0.8608247422680413,
+        "balanced_accuracy": 0.8764236470723619,
+        "f1_macro": 0.847473273105397,
+        "f1_weighted": 0.8614320727740555,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 0.868421052631579,
+            "recall": 0.8461538461538461,
+            "f1-score": 0.8571428571428571,
+            "support": 39.0
+          },
+          "Finanzas": {
+            "precision": 0.84,
+            "recall": 0.84,
+            "f1-score": 0.84,
+            "support": 25.0
+          },
+          "Logística": {
+            "precision": 0.88,
+            "recall": 0.8461538461538461,
+            "f1-score": 0.8627450980392157,
+            "support": 26.0
+          },
+          "Marketing": {
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1-score": 0.8,
+            "support": 4.0
+          },
+          "Soporte TI": {
+            "precision": 0.9285714285714286,
+            "recall": 0.9122807017543859,
+            "f1-score": 0.9203539823008849,
+            "support": 57.0
+          },
+          "Ventas": {
+            "precision": 0.7954545454545454,
+            "recall": 0.813953488372093,
+            "f1-score": 0.8045977011494253,
+            "support": 43.0
+          },
+          "accuracy": 0.8608247422680413,
+          "macro avg": {
+            "precision": 0.8298522822207032,
+            "recall": 0.8764236470723619,
+            "f1-score": 0.847473273105397,
+            "support": 194.0
+          },
+          "weighted avg": {
+            "precision": 0.8636505391877068,
+            "recall": 0.8608247422680413,
+            "f1-score": 0.8614320727740555,
+            "support": 194.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            33,
+            0,
+            0,
+            1,
+            0,
+            5
+          ],
+          [
+            2,
+            21,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            22,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            2,
+            0,
+            52,
+            2
+          ],
+          [
+            2,
+            2,
+            0,
+            1,
+            3,
+            35
+          ]
+        ]
+      },
+      "validation_real": {
+        "records": 448,
+        "accuracy": 0.875,
+        "balanced_accuracy": 0.8999669772821005,
+        "f1_macro": 0.8776765981071574,
+        "f1_weighted": 0.8773807921635672,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 0.96875,
+            "recall": 0.8857142857142857,
+            "f1-score": 0.9253731343283582,
+            "support": 70.0
+          },
+          "Finanzas": {
+            "precision": 0.8625,
+            "recall": 0.8734177215189873,
+            "f1-score": 0.8679245283018868,
+            "support": 79.0
+          },
+          "Logística": {
+            "precision": 0.8928571428571429,
+            "recall": 0.9090909090909091,
+            "f1-score": 0.9009009009009009,
+            "support": 55.0
+          },
+          "Marketing": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1-score": 0.8888888888888888,
+            "support": 8.0
+          },
+          "Soporte TI": {
+            "precision": 0.9444444444444444,
+            "recall": 0.85,
+            "f1-score": 0.8947368421052632,
+            "support": 160.0
+          },
+          "Ventas": {
+            "precision": 0.7127659574468085,
+            "recall": 0.881578947368421,
+            "f1-score": 0.788235294117647,
+            "support": 76.0
+          },
+          "accuracy": 0.875,
+          "macro avg": {
+            "precision": 0.8635529241247326,
+            "recall": 0.8999669772821005,
+            "f1-score": 0.8776765981071574,
+            "support": 448.0
+          },
+          "weighted avg": {
+            "precision": 0.8855769346745791,
+            "recall": 0.875,
+            "f1-score": 0.8773807921635672,
+            "support": 448.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            62,
+            0,
+            1,
+            0,
+            3,
+            4
+          ],
+          [
+            1,
+            69,
+            1,
+            0,
+            1,
+            7
+          ],
+          [
+            0,
+            0,
+            50,
+            0,
+            1,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            1,
+            7,
+            4,
+            0,
+            136,
+            12
+          ],
+          [
+            0,
+            4,
+            0,
+            2,
+            3,
+            67
+          ]
+        ]
+      }
+    },
+    "path": "candidate_07.joblib",
+    "regression_predictions": [
+      "Marketing",
+      "Marketing",
+      "Marketing",
+      "Finanzas",
+      "Logística"
+    ],
+    "passes_regressions": false
+  },
+  {
+    "config": {
+      "model": "logistic_regression",
+      "method": "stemming",
+      "ngrams": 2,
+      "parameter_name": "C",
+      "parameter_value": 3.0,
+      "class_weight": "balanced",
+      "weights": null,
+      "min_df": 1,
+      "representation": "word"
+    },
+    "evaluations": {
+      "validation": {
+        "records": 194,
+        "accuracy": 0.9484536082474226,
+        "balanced_accuracy": 0.9515423322767264,
+        "f1_macro": 0.9526453142120186,
+        "f1_weighted": 0.948147668974406,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 0.975,
+            "recall": 1.0,
+            "f1-score": 0.9873417721518988,
+            "support": 39.0
+          },
+          "Finanzas": {
+            "precision": 0.9583333333333334,
+            "recall": 0.92,
+            "f1-score": 0.9387755102040817,
+            "support": 25.0
+          },
+          "Logística": {
+            "precision": 0.8888888888888888,
+            "recall": 0.9230769230769231,
+            "f1-score": 0.9056603773584906,
+            "support": 26.0
+          },
+          "Marketing": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 4.0
+          },
+          "Soporte TI": {
+            "precision": 0.9333333333333333,
+            "recall": 0.9824561403508771,
+            "f1-score": 0.9572649572649573,
+            "support": 57.0
+          },
+          "Ventas": {
+            "precision": 0.9743589743589743,
+            "recall": 0.8837209302325582,
+            "f1-score": 0.926829268292683,
+            "support": 43.0
+          },
+          "accuracy": 0.9484536082474226,
+          "macro avg": {
+            "precision": 0.954985754985755,
+            "recall": 0.9515423322767264,
+            "f1-score": 0.9526453142120186,
+            "support": 194.0
+          },
+          "weighted avg": {
+            "precision": 0.9494426821746409,
+            "recall": 0.9484536082474226,
+            "f1-score": 0.948147668974406,
+            "support": 194.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            39,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            23,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            24,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            56,
+            1
+          ],
+          [
+            0,
+            1,
+            2,
+            0,
+            2,
+            38
+          ]
+        ]
+      },
+      "validation_real": {
+        "records": 448,
+        "accuracy": 0.9508928571428571,
+        "balanced_accuracy": 0.9622399551092923,
+        "f1_macro": 0.9593182672259707,
+        "f1_weighted": 0.9512613489392873,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 0.9714285714285714,
+            "recall": 0.9714285714285714,
+            "f1-score": 0.9714285714285714,
+            "support": 70.0
+          },
+          "Finanzas": {
+            "precision": 0.9125,
+            "recall": 0.9240506329113924,
+            "f1-score": 0.9182389937106918,
+            "support": 79.0
+          },
+          "Logística": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 55.0
+          },
+          "Marketing": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 8.0
+          },
+          "Soporte TI": {
+            "precision": 0.9805194805194806,
+            "recall": 0.94375,
+            "f1-score": 0.9617834394904459,
+            "support": 160.0
+          },
+          "Ventas": {
+            "precision": 0.8765432098765432,
+            "recall": 0.9342105263157895,
+            "f1-score": 0.9044585987261147,
+            "support": 76.0
+          },
+          "accuracy": 0.9508928571428571,
+          "macro avg": {
+            "precision": 0.9568318769707659,
+            "recall": 0.9622399551092923,
+            "f1-score": 0.9593182672259707,
+            "support": 448.0
+          },
+          "weighted avg": {
+            "precision": 0.9522051357895851,
+            "recall": 0.9508928571428571,
+            "f1-score": 0.9512613489392873,
+            "support": 448.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            68,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            73,
+            0,
+            0,
+            1,
+            5
+          ],
+          [
+            0,
+            0,
+            55,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            5,
+            0,
+            0,
+            151,
+            4
+          ],
+          [
+            2,
+            2,
+            0,
+            0,
+            1,
+            71
+          ]
+        ]
+      }
+    },
+    "path": "candidate_08.joblib",
+    "regression_predictions": [
+      "Logística",
+      "Logística",
+      "Marketing",
+      "Finanzas",
+      "Logística"
+    ],
+    "passes_regressions": false
+  },
+  {
+    "config": {
+      "model": "logistic_regression",
+      "method": "stemming",
+      "ngrams": 2,
+      "parameter_name": "C",
+      "parameter_value": 30.0,
+      "class_weight": "balanced",
+      "weights": null,
+      "min_df": 1,
+      "representation": "word"
+    },
+    "evaluations": {
+      "validation": {
+        "records": 194,
+        "accuracy": 0.9484536082474226,
+        "balanced_accuracy": 0.9515423322767264,
+        "f1_macro": 0.9526453142120186,
+        "f1_weighted": 0.948147668974406,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 0.975,
+            "recall": 1.0,
+            "f1-score": 0.9873417721518988,
+            "support": 39.0
+          },
+          "Finanzas": {
+            "precision": 0.9583333333333334,
+            "recall": 0.92,
+            "f1-score": 0.9387755102040817,
+            "support": 25.0
+          },
+          "Logística": {
+            "precision": 0.8888888888888888,
+            "recall": 0.9230769230769231,
+            "f1-score": 0.9056603773584906,
+            "support": 26.0
+          },
+          "Marketing": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 4.0
+          },
+          "Soporte TI": {
+            "precision": 0.9333333333333333,
+            "recall": 0.9824561403508771,
+            "f1-score": 0.9572649572649573,
+            "support": 57.0
+          },
+          "Ventas": {
+            "precision": 0.9743589743589743,
+            "recall": 0.8837209302325582,
+            "f1-score": 0.926829268292683,
+            "support": 43.0
+          },
+          "accuracy": 0.9484536082474226,
+          "macro avg": {
+            "precision": 0.954985754985755,
+            "recall": 0.9515423322767264,
+            "f1-score": 0.9526453142120186,
+            "support": 194.0
+          },
+          "weighted avg": {
+            "precision": 0.9494426821746409,
+            "recall": 0.9484536082474226,
+            "f1-score": 0.948147668974406,
+            "support": 194.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            39,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            23,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            24,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            56,
+            1
+          ],
+          [
+            0,
+            1,
+            2,
+            0,
+            2,
+            38
+          ]
+        ]
+      },
+      "validation_real": {
+        "records": 448,
+        "accuracy": 0.9508928571428571,
+        "balanced_accuracy": 0.9591000029561823,
+        "f1_macro": 0.9581734123986405,
+        "f1_weighted": 0.9512243093213814,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 0.9714285714285714,
+            "recall": 0.9714285714285714,
+            "f1-score": 0.9714285714285714,
+            "support": 70.0
+          },
+          "Finanzas": {
+            "precision": 0.9240506329113924,
+            "recall": 0.9240506329113924,
+            "f1-score": 0.9240506329113924,
+            "support": 79.0
+          },
+          "Logística": {
+            "precision": 1.0,
+            "recall": 0.9818181818181818,
+            "f1-score": 0.9908256880733946,
+            "support": 55.0
+          },
+          "Marketing": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 8.0
+          },
+          "Soporte TI": {
+            "precision": 0.9745222929936306,
+            "recall": 0.95625,
+            "f1-score": 0.9652996845425867,
+            "support": 160.0
+          },
+          "Ventas": {
+            "precision": 0.875,
+            "recall": 0.9210526315789473,
+            "f1-score": 0.8974358974358975,
+            "support": 76.0
+          },
+          "accuracy": 0.9508928571428571,
+          "macro avg": {
+            "precision": 0.9575002495555992,
+            "recall": 0.9591000029561823,
+            "f1-score": 0.9581734123986405,
+            "support": 448.0
+          },
+          "weighted avg": {
+            "precision": 0.9518383189262966,
+            "recall": 0.9508928571428571,
+            "f1-score": 0.9512243093213814,
+            "support": 448.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            68,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            73,
+            0,
+            0,
+            0,
+            6
+          ],
+          [
+            0,
+            0,
+            54,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            0,
+            0,
+            153,
+            3
+          ],
+          [
+            2,
+            2,
+            0,
+            0,
+            2,
+            70
+          ]
+        ]
+      }
+    },
+    "path": "candidate_09.joblib",
+    "regression_predictions": [
+      "Logística",
+      "Logística",
+      "Soporte TI",
+      "Finanzas",
+      "Logística"
+    ],
+    "passes_regressions": true
+  },
+  {
+    "config": {
+      "model": "logistic_regression",
+      "method": "stemming",
+      "ngrams": 2,
+      "parameter_name": "C",
+      "parameter_value": 3.0,
+      "class_weight": "balanced",
+      "weights": null,
+      "min_df": 3,
+      "representation": "word"
+    },
+    "evaluations": {
+      "validation": {
+        "records": 194,
+        "accuracy": 0.9278350515463918,
+        "balanced_accuracy": 0.9338022157361202,
+        "f1_macro": 0.9360149276186723,
+        "f1_weighted": 0.9273707051912037,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 0.95,
+            "recall": 0.9743589743589743,
+            "f1-score": 0.9620253164556962,
+            "support": 39.0
+          },
+          "Finanzas": {
+            "precision": 0.9565217391304348,
+            "recall": 0.88,
+            "f1-score": 0.9166666666666666,
+            "support": 25.0
+          },
+          "Logística": {
+            "precision": 0.8888888888888888,
+            "recall": 0.9230769230769231,
+            "f1-score": 0.9056603773584906,
+            "support": 26.0
+          },
+          "Marketing": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 4.0
+          },
+          "Soporte TI": {
+            "precision": 0.9166666666666666,
+            "recall": 0.9649122807017544,
+            "f1-score": 0.9401709401709402,
+            "support": 57.0
+          },
+          "Ventas": {
+            "precision": 0.925,
+            "recall": 0.8604651162790697,
+            "f1-score": 0.891566265060241,
+            "support": 43.0
+          },
+          "accuracy": 0.9278350515463918,
+          "macro avg": {
+            "precision": 0.939512882447665,
+            "recall": 0.9338022157361202,
+            "f1-score": 0.9360149276186723,
+            "support": 194.0
+          },
+          "weighted avg": {
+            "precision": 0.9283461576771751,
+            "recall": 0.9278350515463918,
+            "f1-score": 0.9273707051912037,
+            "support": 194.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            38,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            22,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            24,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            55,
+            2
+          ],
+          [
+            0,
+            1,
+            2,
+            0,
+            3,
+            37
+          ]
+        ]
+      },
+      "validation_real": {
+        "records": 448,
+        "accuracy": 0.9375,
+        "balanced_accuracy": 0.9473027271141028,
+        "f1_macro": 0.9461753249306327,
+        "f1_weighted": 0.9383636285812981,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 0.9571428571428572,
+            "recall": 0.9571428571428572,
+            "f1-score": 0.9571428571428572,
+            "support": 70.0
+          },
+          "Finanzas": {
+            "precision": 0.9230769230769231,
+            "recall": 0.9113924050632911,
+            "f1-score": 0.9171974522292994,
+            "support": 79.0
+          },
+          "Logística": {
+            "precision": 1.0,
+            "recall": 0.9636363636363636,
+            "f1-score": 0.9814814814814815,
+            "support": 55.0
+          },
+          "Marketing": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 8.0
+          },
+          "Soporte TI": {
+            "precision": 0.9741935483870968,
+            "recall": 0.94375,
+            "f1-score": 0.9587301587301588,
+            "support": 160.0
+          },
+          "Ventas": {
+            "precision": 0.8214285714285714,
+            "recall": 0.9078947368421053,
+            "f1-score": 0.8625,
+            "support": 76.0
+          },
+          "accuracy": 0.9375,
+          "macro avg": {
+            "precision": 0.945973650005908,
+            "recall": 0.9473027271141028,
+            "f1-score": 0.9461753249306327,
+            "support": 448.0
+          },
+          "weighted avg": {
+            "precision": 0.9402290537803211,
+            "recall": 0.9375,
+            "f1-score": 0.9383636285812981,
+            "support": 448.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            67,
+            0,
+            0,
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            72,
+            0,
+            0,
+            0,
+            7
+          ],
+          [
+            0,
+            0,
+            53,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            0,
+            0,
+            151,
+            5
+          ],
+          [
+            3,
+            2,
+            0,
+            0,
+            2,
+            69
+          ]
+        ]
+      }
+    },
+    "path": "candidate_10.joblib",
+    "regression_predictions": [
+      "Logística",
+      "Logística",
+      "Soporte TI",
+      "Finanzas",
+      "Logística"
+    ],
+    "passes_regressions": true
+  },
+  {
+    "config": {
+      "model": "logistic_regression",
+      "method": "stemming",
+      "ngrams": 2,
+      "parameter_name": "C",
+      "parameter_value": 30.0,
+      "class_weight": "balanced",
+      "weights": null,
+      "min_df": 3,
+      "representation": "word"
+    },
+    "evaluations": {
+      "validation": {
+        "records": 194,
+        "accuracy": 0.9329896907216495,
+        "balanced_accuracy": 0.9376781847283683,
+        "f1_macro": 0.9402698105528295,
+        "f1_weighted": 0.9327749586210975,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 0.9743589743589743,
+            "recall": 0.9743589743589743,
+            "f1-score": 0.9743589743589743,
+            "support": 39.0
+          },
+          "Finanzas": {
+            "precision": 0.9565217391304348,
+            "recall": 0.88,
+            "f1-score": 0.9166666666666666,
+            "support": 25.0
+          },
+          "Logística": {
+            "precision": 0.8888888888888888,
+            "recall": 0.9230769230769231,
+            "f1-score": 0.9056603773584906,
+            "support": 26.0
+          },
+          "Marketing": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 4.0
+          },
+          "Soporte TI": {
+            "precision": 0.9166666666666666,
+            "recall": 0.9649122807017544,
+            "f1-score": 0.9401709401709402,
+            "support": 57.0
+          },
+          "Ventas": {
+            "precision": 0.926829268292683,
+            "recall": 0.8837209302325582,
+            "f1-score": 0.9047619047619048,
+            "support": 43.0
+          },
+          "accuracy": 0.9329896907216495,
+          "macro avg": {
+            "precision": 0.9438775895562745,
+            "recall": 0.9376781847283683,
+            "f1-score": 0.9402698105528295,
+            "support": 194.0
+          },
+          "weighted avg": {
+            "precision": 0.9336485212678214,
+            "recall": 0.9329896907216495,
+            "f1-score": 0.9327749586210975,
+            "support": 194.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            38,
+            0,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            22,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            24,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            55,
+            2
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            3,
+            38
+          ]
+        ]
+      },
+      "validation_real": {
+        "records": 448,
+        "accuracy": 0.9352678571428571,
+        "balanced_accuracy": 0.9452977145827745,
+        "f1_macro": 0.944391904573029,
+        "f1_weighted": 0.9358031818668989,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 0.9577464788732394,
+            "recall": 0.9714285714285714,
+            "f1-score": 0.9645390070921985,
+            "support": 70.0
+          },
+          "Finanzas": {
+            "precision": 0.9,
+            "recall": 0.9113924050632911,
+            "f1-score": 0.9056603773584906,
+            "support": 79.0
+          },
+          "Logística": {
+            "precision": 1.0,
+            "recall": 0.9636363636363636,
+            "f1-score": 0.9814814814814815,
+            "support": 55.0
+          },
+          "Marketing": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 8.0
+          },
+          "Soporte TI": {
+            "precision": 0.967948717948718,
+            "recall": 0.94375,
+            "f1-score": 0.9556962025316456,
+            "support": 160.0
+          },
+          "Ventas": {
+            "precision": 0.8375,
+            "recall": 0.881578947368421,
+            "f1-score": 0.8589743589743589,
+            "support": 76.0
+          },
+          "accuracy": 0.9352678571428571,
+          "macro avg": {
+            "precision": 0.943865866136993,
+            "recall": 0.9452977145827745,
+            "f1-score": 0.944391904573029,
+            "support": 448.0
+          },
+          "weighted avg": {
+            "precision": 0.9367501080199142,
+            "recall": 0.9352678571428571,
+            "f1-score": 0.9358031818668989,
+            "support": 448.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            68,
+            0,
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            72,
+            0,
+            0,
+            1,
+            6
+          ],
+          [
+            0,
+            0,
+            53,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            0,
+            0,
+            151,
+            5
+          ],
+          [
+            3,
+            4,
+            0,
+            0,
+            2,
+            67
+          ]
+        ]
+      }
+    },
+    "path": "candidate_11.joblib",
+    "regression_predictions": [
+      "Logística",
+      "Logística",
+      "Soporte TI",
+      "Finanzas",
+      "Soporte TI"
+    ],
+    "passes_regressions": false
+  },
+  {
+    "config": {
+      "model": "logistic_regression",
+      "method": "stemming",
+      "ngrams": 2,
+      "parameter_name": "C",
+      "parameter_value": 3.0,
+      "class_weight": "balanced",
+      "weights": null,
+      "min_df": 5,
+      "representation": "word"
+    },
+    "evaluations": {
+      "validation": {
+        "records": 194,
+        "accuracy": 0.9278350515463918,
+        "balanced_accuracy": 0.9332477586333155,
+        "f1_macro": 0.9328460940503881,
+        "f1_weighted": 0.9267425332009634,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 0.9512195121951219,
+            "recall": 1.0,
+            "f1-score": 0.975,
+            "support": 39.0
+          },
+          "Finanzas": {
+            "precision": 0.9166666666666666,
+            "recall": 0.88,
+            "f1-score": 0.8979591836734694,
+            "support": 25.0
+          },
+          "Logística": {
+            "precision": 0.8571428571428571,
+            "recall": 0.9230769230769231,
+            "f1-score": 0.8888888888888888,
+            "support": 26.0
+          },
+          "Marketing": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 4.0
+          },
+          "Soporte TI": {
+            "precision": 0.9180327868852459,
+            "recall": 0.9824561403508771,
+            "f1-score": 0.9491525423728814,
+            "support": 57.0
+          },
+          "Ventas": {
+            "precision": 0.9722222222222222,
+            "recall": 0.813953488372093,
+            "f1-score": 0.8860759493670886,
+            "support": 43.0
+          },
+          "accuracy": 0.9278350515463918,
+          "macro avg": {
+            "precision": 0.9358806741853524,
+            "recall": 0.9332477586333155,
+            "f1-score": 0.9328460940503881,
+            "support": 194.0
+          },
+          "weighted avg": {
+            "precision": 0.9300688986392025,
+            "recall": 0.9278350515463918,
+            "f1-score": 0.9267425332009634,
+            "support": 194.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            39,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            22,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            24,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            56,
+            1
+          ],
+          [
+            0,
+            1,
+            3,
+            0,
+            4,
+            35
+          ]
+        ]
+      },
+      "validation_real": {
+        "records": 448,
+        "accuracy": 0.9084821428571429,
+        "balanced_accuracy": 0.9260371242404054,
+        "f1_macro": 0.9067106598661044,
+        "f1_weighted": 0.9106198190672536,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 0.984375,
+            "recall": 0.9,
+            "f1-score": 0.9402985074626866,
+            "support": 70.0
+          },
+          "Finanzas": {
+            "precision": 0.92,
+            "recall": 0.8734177215189873,
+            "f1-score": 0.8961038961038961,
+            "support": 79.0
+          },
+          "Logística": {
+            "precision": 0.9642857142857143,
+            "recall": 0.9818181818181818,
+            "f1-score": 0.972972972972973,
+            "support": 55.0
+          },
+          "Marketing": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1-score": 0.8888888888888888,
+            "support": 8.0
+          },
+          "Soporte TI": {
+            "precision": 0.9602649006622517,
+            "recall": 0.90625,
+            "f1-score": 0.932475884244373,
+            "support": 160.0
+          },
+          "Ventas": {
+            "precision": 0.7391304347826086,
+            "recall": 0.8947368421052632,
+            "f1-score": 0.8095238095238095,
+            "support": 76.0
+          },
+          "accuracy": 0.9084821428571429,
+          "macro avg": {
+            "precision": 0.8946760082884291,
+            "recall": 0.9260371242404054,
+            "f1-score": 0.9067106598661044,
+            "support": 448.0
+          },
+          "weighted avg": {
+            "precision": 0.9170496907034662,
+            "recall": 0.9084821428571429,
+            "f1-score": 0.9106198190672536,
+            "support": 448.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            63,
+            0,
+            1,
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            69,
+            0,
+            0,
+            2,
+            8
+          ],
+          [
+            0,
+            0,
+            54,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            0,
+            0,
+            145,
+            11
+          ],
+          [
+            1,
+            2,
+            1,
+            2,
+            2,
+            68
+          ]
+        ]
+      }
+    },
+    "path": "candidate_12.joblib",
+    "regression_predictions": [
+      "Logística",
+      "Logística",
+      "Soporte TI",
+      "Finanzas",
+      "Logística"
+    ],
+    "passes_regressions": true
+  },
+  {
+    "config": {
+      "model": "logistic_regression",
+      "method": "stemming",
+      "ngrams": 2,
+      "parameter_name": "C",
+      "parameter_value": 30.0,
+      "class_weight": "balanced",
+      "weights": null,
+      "min_df": 5,
+      "representation": "word"
+    },
+    "evaluations": {
+      "validation": {
+        "records": 194,
+        "accuracy": 0.9329896907216495,
+        "balanced_accuracy": 0.9371237276255636,
+        "f1_macro": 0.9379620172341402,
+        "f1_weighted": 0.9320765171052151,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 0.9512195121951219,
+            "recall": 1.0,
+            "f1-score": 0.975,
+            "support": 39.0
+          },
+          "Finanzas": {
+            "precision": 0.9166666666666666,
+            "recall": 0.88,
+            "f1-score": 0.8979591836734694,
+            "support": 25.0
+          },
+          "Logística": {
+            "precision": 0.8888888888888888,
+            "recall": 0.9230769230769231,
+            "f1-score": 0.9056603773584906,
+            "support": 26.0
+          },
+          "Marketing": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 4.0
+          },
+          "Soporte TI": {
+            "precision": 0.9180327868852459,
+            "recall": 0.9824561403508771,
+            "f1-score": 0.9491525423728814,
+            "support": 57.0
+          },
+          "Ventas": {
+            "precision": 0.972972972972973,
+            "recall": 0.8372093023255814,
+            "f1-score": 0.9,
+            "support": 43.0
+          },
+          "accuracy": 0.9329896907216495,
+          "macro avg": {
+            "precision": 0.9412968046014827,
+            "recall": 0.9371237276255636,
+            "f1-score": 0.9379620172341402,
+            "support": 194.0
+          },
+          "weighted avg": {
+            "precision": 0.9344899249674453,
+            "recall": 0.9329896907216495,
+            "f1-score": 0.9320765171052151,
+            "support": 194.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            39,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            22,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            24,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            56,
+            1
+          ],
+          [
+            0,
+            1,
+            2,
+            0,
+            4,
+            36
+          ]
+        ]
+      },
+      "validation_real": {
+        "records": 448,
+        "accuracy": 0.9151785714285714,
+        "balanced_accuracy": 0.9339767716183439,
+        "f1_macro": 0.9133110797172672,
+        "f1_weighted": 0.9165013249232475,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 0.9848484848484849,
+            "recall": 0.9285714285714286,
+            "f1-score": 0.9558823529411765,
+            "support": 70.0
+          },
+          "Finanzas": {
+            "precision": 0.8987341772151899,
+            "recall": 0.8987341772151899,
+            "f1-score": 0.8987341772151899,
+            "support": 79.0
+          },
+          "Logística": {
+            "precision": 0.9642857142857143,
+            "recall": 0.9818181818181818,
+            "f1-score": 0.972972972972973,
+            "support": 55.0
+          },
+          "Marketing": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1-score": 0.8888888888888888,
+            "support": 8.0
+          },
+          "Soporte TI": {
+            "precision": 0.96,
+            "recall": 0.9,
+            "f1-score": 0.9290322580645162,
+            "support": 160.0
+          },
+          "Ventas": {
+            "precision": 0.7816091954022989,
+            "recall": 0.8947368421052632,
+            "f1-score": 0.8343558282208589,
+            "support": 76.0
+          },
+          "accuracy": 0.9151785714285714,
+          "macro avg": {
+            "precision": 0.8982462619586147,
+            "recall": 0.9339767716183439,
+            "f1-score": 0.9133110797172672,
+            "support": 448.0
+          },
+          "weighted avg": {
+            "precision": 0.920485283651078,
+            "recall": 0.9151785714285714,
+            "f1-score": 0.9165013249232475,
+            "support": 448.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            65,
+            0,
+            1,
+            0,
+            2,
+            2
+          ],
+          [
+            0,
+            71,
+            0,
+            0,
+            2,
+            6
+          ],
+          [
+            0,
+            0,
+            54,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            0,
+            0,
+            144,
+            10
+          ],
+          [
+            1,
+            2,
+            1,
+            2,
+            2,
+            68
+          ]
+        ]
+      }
+    },
+    "path": "candidate_13.joblib",
+    "regression_predictions": [
+      "Logística",
+      "Logística",
+      "Soporte TI",
+      "Finanzas",
+      "Soporte TI"
+    ],
+    "passes_regressions": false
+  },
+  {
+    "config": {
+      "model": "logistic_regression",
+      "method": "stemming",
+      "ngrams": 2,
+      "parameter_name": "C",
+      "parameter_value": 3.0,
+      "class_weight": "balanced",
+      "weights": null,
+      "min_df": 10,
+      "representation": "word"
+    },
+    "evaluations": {
+      "validation": {
+        "records": 194,
+        "accuracy": 0.9072164948453608,
+        "balanced_accuracy": 0.9159209741706681,
+        "f1_macro": 0.915720742461485,
+        "f1_weighted": 0.9074558281167099,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 0.972972972972973,
+            "recall": 0.9230769230769231,
+            "f1-score": 0.9473684210526315,
+            "support": 39.0
+          },
+          "Finanzas": {
+            "precision": 0.8461538461538461,
+            "recall": 0.88,
+            "f1-score": 0.8627450980392157,
+            "support": 25.0
+          },
+          "Logística": {
+            "precision": 0.8846153846153846,
+            "recall": 0.8846153846153846,
+            "f1-score": 0.8846153846153846,
+            "support": 26.0
+          },
+          "Marketing": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 4.0
+          },
+          "Soporte TI": {
+            "precision": 0.9310344827586207,
+            "recall": 0.9473684210526315,
+            "f1-score": 0.9391304347826087,
+            "support": 57.0
+          },
+          "Ventas": {
+            "precision": 0.8604651162790697,
+            "recall": 0.8604651162790697,
+            "f1-score": 0.8604651162790697,
+            "support": 43.0
+          },
+          "accuracy": 0.9072164948453608,
+          "macro avg": {
+            "precision": 0.915873633796649,
+            "recall": 0.9159209741706681,
+            "f1-score": 0.915720742461485,
+            "support": 194.0
+          },
+          "weighted avg": {
+            "precision": 0.9080863794692446,
+            "recall": 0.9072164948453608,
+            "f1-score": 0.9074558281167099,
+            "support": 194.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            36,
+            0,
+            0,
+            0,
+            0,
+            3
+          ],
+          [
+            1,
+            22,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            23,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            54,
+            2
+          ],
+          [
+            0,
+            2,
+            2,
+            0,
+            2,
+            37
+          ]
+        ]
+      },
+      "validation_real": {
+        "records": 448,
+        "accuracy": 0.8727678571428571,
+        "balanced_accuracy": 0.898004712226481,
+        "f1_macro": 0.8831912212840866,
+        "f1_weighted": 0.8752654078293475,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 0.96875,
+            "recall": 0.8857142857142857,
+            "f1-score": 0.9253731343283582,
+            "support": 70.0
+          },
+          "Finanzas": {
+            "precision": 0.8641975308641975,
+            "recall": 0.8860759493670886,
+            "f1-score": 0.875,
+            "support": 79.0
+          },
+          "Logística": {
+            "precision": 0.875,
+            "recall": 0.8909090909090909,
+            "f1-score": 0.8828828828828829,
+            "support": 55.0
+          },
+          "Marketing": {
+            "precision": 0.8888888888888888,
+            "recall": 1.0,
+            "f1-score": 0.9411764705882353,
+            "support": 8.0
+          },
+          "Soporte TI": {
+            "precision": 0.9440559440559441,
+            "recall": 0.84375,
+            "f1-score": 0.8910891089108911,
+            "support": 160.0
+          },
+          "Ventas": {
+            "precision": 0.7052631578947368,
+            "recall": 0.881578947368421,
+            "f1-score": 0.783625730994152,
+            "support": 76.0
+          },
+          "accuracy": 0.8727678571428571,
+          "macro avg": {
+            "precision": 0.8743592536172945,
+            "recall": 0.898004712226481,
+            "f1-score": 0.8831912212840866,
+            "support": 448.0
+          },
+          "weighted avg": {
+            "precision": 0.8838597479873521,
+            "recall": 0.8727678571428571,
+            "f1-score": 0.8752654078293475,
+            "support": 448.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            62,
+            0,
+            1,
+            0,
+            2,
+            5
+          ],
+          [
+            1,
+            70,
+            0,
+            0,
+            1,
+            7
+          ],
+          [
+            0,
+            0,
+            49,
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            1,
+            7,
+            5,
+            0,
+            135,
+            12
+          ],
+          [
+            0,
+            4,
+            1,
+            1,
+            3,
+            67
+          ]
+        ]
+      }
+    },
+    "path": "candidate_14.joblib",
+    "regression_predictions": [
+      "Logística",
+      "Logística",
+      "Marketing",
+      "Finanzas",
+      "Logística"
+    ],
+    "passes_regressions": false
+  },
+  {
+    "config": {
+      "model": "logistic_regression",
+      "method": "stemming",
+      "ngrams": 2,
+      "parameter_name": "C",
+      "parameter_value": 30.0,
+      "class_weight": "balanced",
+      "weights": null,
+      "min_df": 10,
+      "representation": "word"
+    },
+    "evaluations": {
+      "validation": {
+        "records": 194,
+        "accuracy": 0.8814432989690721,
+        "balanced_accuracy": 0.8905621985793344,
+        "f1_macro": 0.8740950533307932,
+        "f1_weighted": 0.8809967240048312,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 0.9459459459459459,
+            "recall": 0.8974358974358975,
+            "f1-score": 0.9210526315789473,
+            "support": 39.0
+          },
+          "Finanzas": {
+            "precision": 0.8333333333333334,
+            "recall": 0.8,
+            "f1-score": 0.8163265306122449,
+            "support": 25.0
+          },
+          "Logística": {
+            "precision": 0.8214285714285714,
+            "recall": 0.8846153846153846,
+            "f1-score": 0.8518518518518519,
+            "support": 26.0
+          },
+          "Marketing": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1-score": 0.8888888888888888,
+            "support": 4.0
+          },
+          "Soporte TI": {
+            "precision": 0.9,
+            "recall": 0.9473684210526315,
+            "f1-score": 0.9230769230769231,
+            "support": 57.0
+          },
+          "Ventas": {
+            "precision": 0.875,
+            "recall": 0.813953488372093,
+            "f1-score": 0.8433734939759037,
+            "support": 43.0
+          },
+          "accuracy": 0.8814432989690721,
+          "macro avg": {
+            "precision": 0.8626179751179751,
+            "recall": 0.8905621985793344,
+            "f1-score": 0.8740950533307932,
+            "support": 194.0
+          },
+          "weighted avg": {
+            "precision": 0.8825122066101448,
+            "recall": 0.8814432989690721,
+            "f1-score": 0.8809967240048312,
+            "support": 194.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            35,
+            1,
+            0,
+            0,
+            1,
+            2
+          ],
+          [
+            1,
+            20,
+            1,
+            0,
+            2,
+            1
+          ],
+          [
+            0,
+            1,
+            23,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            54,
+            1
+          ],
+          [
+            1,
+            2,
+            2,
+            1,
+            2,
+            35
+          ]
+        ]
+      },
+      "validation_real": {
+        "records": 448,
+        "accuracy": 0.8683035714285714,
+        "balanced_accuracy": 0.8937020251289903,
+        "f1_macro": 0.8713577898121273,
+        "f1_weighted": 0.8703837013984955,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 0.96875,
+            "recall": 0.8857142857142857,
+            "f1-score": 0.9253731343283582,
+            "support": 70.0
+          },
+          "Finanzas": {
+            "precision": 0.8625,
+            "recall": 0.8734177215189873,
+            "f1-score": 0.8679245283018868,
+            "support": 79.0
+          },
+          "Logística": {
+            "precision": 0.8596491228070176,
+            "recall": 0.8909090909090909,
+            "f1-score": 0.875,
+            "support": 55.0
+          },
+          "Marketing": {
+            "precision": 0.8,
+            "recall": 1.0,
+            "f1-score": 0.8888888888888888,
+            "support": 8.0
+          },
+          "Soporte TI": {
+            "precision": 0.9310344827586207,
+            "recall": 0.84375,
+            "f1-score": 0.8852459016393442,
+            "support": 160.0
+          },
+          "Ventas": {
+            "precision": 0.717391304347826,
+            "recall": 0.868421052631579,
+            "f1-score": 0.7857142857142857,
+            "support": 76.0
+          },
+          "accuracy": 0.8683035714285714,
+          "macro avg": {
+            "precision": 0.8565541516522441,
+            "recall": 0.8937020251289903,
+            "f1-score": 0.8713577898121273,
+            "support": 448.0
+          },
+          "weighted avg": {
+            "precision": 0.8774954422459823,
+            "recall": 0.8683035714285714,
+            "f1-score": 0.8703837013984955,
+            "support": 448.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            62,
+            0,
+            1,
+            0,
+            3,
+            4
+          ],
+          [
+            1,
+            69,
+            1,
+            0,
+            2,
+            6
+          ],
+          [
+            0,
+            0,
+            49,
+            0,
+            2,
+            4
+          ],
+          [
+            0,
+            0,
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            1,
+            7,
+            5,
+            0,
+            135,
+            12
+          ],
+          [
+            0,
+            4,
+            1,
+            2,
+            3,
+            66
+          ]
+        ]
+      }
+    },
+    "path": "candidate_15.joblib",
+    "regression_predictions": [
+      "Marketing",
+      "Marketing",
+      "Marketing",
+      "Finanzas",
+      "Logística"
+    ],
+    "passes_regressions": false
+  },
+  {
+    "config": {
+      "model": "logistic_regression",
+      "method": "stemming",
+      "ngrams": 2,
+      "parameter_name": "C",
+      "parameter_value": 3.0,
+      "class_weight": "balanced",
+      "weights": null,
+      "min_df": 1,
+      "representation": "word_char",
+      "char_weight": 0.5,
+      "char_range": [
+        3,
+        5
+      ],
+      "char_min_df": 2
+    },
+    "evaluations": {
+      "validation": {
+        "records": 194,
+        "accuracy": 0.9948453608247423,
+        "balanced_accuracy": 0.9935897435897436,
+        "f1_macro": 0.9952827507814721,
+        "f1_weighted": 0.9948172366212285,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 39.0
+          },
+          "Finanzas": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 25.0
+          },
+          "Logística": {
+            "precision": 1.0,
+            "recall": 0.9615384615384616,
+            "f1-score": 0.9803921568627451,
+            "support": 26.0
+          },
+          "Marketing": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 4.0
+          },
+          "Soporte TI": {
+            "precision": 0.9827586206896551,
+            "recall": 1.0,
+            "f1-score": 0.991304347826087,
+            "support": 57.0
+          },
+          "Ventas": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 43.0
+          },
+          "accuracy": 0.9948453608247423,
+          "macro avg": {
+            "precision": 0.9971264367816092,
+            "recall": 0.9935897435897436,
+            "f1-score": 0.9952827507814721,
+            "support": 194.0
+          },
+          "weighted avg": {
+            "precision": 0.9949342339139708,
+            "recall": 0.9948453608247423,
+            "f1-score": 0.9948172366212285,
+            "support": 194.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            39,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            25,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            25,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            57,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            43
+          ]
+        ]
+      },
+      "validation_real": {
+        "records": 448,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "f1_macro": 1.0,
+        "f1_weighted": 1.0,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 70.0
+          },
+          "Finanzas": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 79.0
+          },
+          "Logística": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 55.0
+          },
+          "Marketing": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 8.0
+          },
+          "Soporte TI": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 160.0
+          },
+          "Ventas": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 76.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 448.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 448.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            70,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            79,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            55,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            160,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            76
+          ]
+        ]
+      }
+    },
+    "path": "candidate_16.joblib",
+    "regression_predictions": [
+      "Logística",
+      "Logística",
+      "Marketing",
+      "Finanzas",
+      "Logística"
+    ],
+    "passes_regressions": false
+  },
+  {
+    "config": {
+      "model": "logistic_regression",
+      "method": "stemming",
+      "ngrams": 2,
+      "parameter_name": "C",
+      "parameter_value": 30.0,
+      "class_weight": "balanced",
+      "weights": null,
+      "min_df": 1,
+      "representation": "word_char",
+      "char_weight": 0.5,
+      "char_range": [
+        3,
+        5
+      ],
+      "char_min_df": 2
+    },
+    "evaluations": {
+      "validation": {
+        "records": 194,
+        "accuracy": 0.9948453608247423,
+        "balanced_accuracy": 0.9935897435897436,
+        "f1_macro": 0.9952827507814721,
+        "f1_weighted": 0.9948172366212285,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 39.0
+          },
+          "Finanzas": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 25.0
+          },
+          "Logística": {
+            "precision": 1.0,
+            "recall": 0.9615384615384616,
+            "f1-score": 0.9803921568627451,
+            "support": 26.0
+          },
+          "Marketing": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 4.0
+          },
+          "Soporte TI": {
+            "precision": 0.9827586206896551,
+            "recall": 1.0,
+            "f1-score": 0.991304347826087,
+            "support": 57.0
+          },
+          "Ventas": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 43.0
+          },
+          "accuracy": 0.9948453608247423,
+          "macro avg": {
+            "precision": 0.9971264367816092,
+            "recall": 0.9935897435897436,
+            "f1-score": 0.9952827507814721,
+            "support": 194.0
+          },
+          "weighted avg": {
+            "precision": 0.9949342339139708,
+            "recall": 0.9948453608247423,
+            "f1-score": 0.9948172366212285,
+            "support": 194.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            39,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            25,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            25,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            57,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            43
+          ]
+        ]
+      },
+      "validation_real": {
+        "records": 448,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "f1_macro": 1.0,
+        "f1_weighted": 1.0,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 70.0
+          },
+          "Finanzas": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 79.0
+          },
+          "Logística": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 55.0
+          },
+          "Marketing": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 8.0
+          },
+          "Soporte TI": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 160.0
+          },
+          "Ventas": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 76.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 448.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 448.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            70,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            79,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            55,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            160,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            76
+          ]
+        ]
+      }
+    },
+    "path": "candidate_17.joblib",
+    "regression_predictions": [
+      "Logística",
+      "Logística",
+      "Soporte TI",
+      "Finanzas",
+      "Logística"
+    ],
+    "passes_regressions": true
+  },
+  {
+    "config": {
+      "model": "logistic_regression",
+      "method": "stemming",
+      "ngrams": 2,
+      "parameter_name": "C",
+      "parameter_value": 3.0,
+      "class_weight": "balanced",
+      "weights": null,
+      "min_df": 1,
+      "representation": "word_char",
+      "char_weight": 1.5,
+      "char_range": [
+        3,
+        5
+      ],
+      "char_min_df": 2
+    },
+    "evaluations": {
+      "validation": {
+        "records": 194,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "f1_macro": 1.0,
+        "f1_weighted": 1.0,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 39.0
+          },
+          "Finanzas": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 25.0
+          },
+          "Logística": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 26.0
+          },
+          "Marketing": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 4.0
+          },
+          "Soporte TI": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 57.0
+          },
+          "Ventas": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 43.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 194.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 194.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            39,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            25,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            26,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            57,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            43
+          ]
+        ]
+      },
+      "validation_real": {
+        "records": 448,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "f1_macro": 1.0,
+        "f1_weighted": 1.0,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 70.0
+          },
+          "Finanzas": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 79.0
+          },
+          "Logística": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 55.0
+          },
+          "Marketing": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 8.0
+          },
+          "Soporte TI": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 160.0
+          },
+          "Ventas": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 76.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 448.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 448.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            70,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            79,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            55,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            160,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            76
+          ]
+        ]
+      }
+    },
+    "path": "candidate_18.joblib",
+    "regression_predictions": [
+      "Logística",
+      "Logística",
+      "Marketing",
+      "Finanzas",
+      "Marketing"
+    ],
+    "passes_regressions": false
+  },
+  {
+    "config": {
+      "model": "logistic_regression",
+      "method": "stemming",
+      "ngrams": 2,
+      "parameter_name": "C",
+      "parameter_value": 30.0,
+      "class_weight": "balanced",
+      "weights": null,
+      "min_df": 1,
+      "representation": "word_char",
+      "char_weight": 1.5,
+      "char_range": [
+        3,
+        5
+      ],
+      "char_min_df": 2
+    },
+    "evaluations": {
+      "validation": {
+        "records": 194,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "f1_macro": 1.0,
+        "f1_weighted": 1.0,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 39.0
+          },
+          "Finanzas": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 25.0
+          },
+          "Logística": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 26.0
+          },
+          "Marketing": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 4.0
+          },
+          "Soporte TI": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 57.0
+          },
+          "Ventas": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 43.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 194.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 194.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            39,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            25,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            26,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            57,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            43
+          ]
+        ]
+      },
+      "validation_real": {
+        "records": 448,
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "f1_macro": 1.0,
+        "f1_weighted": 1.0,
+        "classification_report": {
+          "Atención al Cliente": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 70.0
+          },
+          "Finanzas": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 79.0
+          },
+          "Logística": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 55.0
+          },
+          "Marketing": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 8.0
+          },
+          "Soporte TI": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 160.0
+          },
+          "Ventas": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 76.0
+          },
+          "accuracy": 1.0,
+          "macro avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 448.0
+          },
+          "weighted avg": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 448.0
+          }
+        },
+        "confusion_matrix_labels": [
+          "Atención al Cliente",
+          "Finanzas",
+          "Logística",
+          "Marketing",
+          "Soporte TI",
+          "Ventas"
+        ],
+        "confusion_matrix": [
+          [
+            70,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            79,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            55,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            160,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            76
+          ]
+        ]
+      }
+    },
+    "path": "candidate_19.joblib",
+    "regression_predictions": [
+      "Logística",
+      "Logística",
+      "Soporte TI",
+      "Finanzas",
+      "Soporte TI"
+    ],
+    "passes_regressions": false
+  }
+]

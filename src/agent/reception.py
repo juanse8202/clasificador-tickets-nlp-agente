@@ -29,6 +29,7 @@ class AgentSession:
     priority_question_asked: bool = False
     priority_start_user_index: int | None = None
     priority_detail_question_asked: bool = False
+    prediction_clarifications: int = 0
 
     @classmethod
     def new(cls) -> 'AgentSession':
@@ -48,11 +49,13 @@ class JsonlEventLogger:
 
 class ReceptionAgent:
     def __init__(self, model, decision_model: Callable | object,
-                 logger: JsonlEventLogger | None = None, ambiguity_margin: float = 0.10):
+                 logger: JsonlEventLogger | None = None, ambiguity_margin: float = 0.10,
+                 model_sha256: str | None = None):
         self.model = model
         self.decision_model = decision_model
         self.logger = logger
         self.ambiguity_margin = ambiguity_margin
+        self.model_sha256 = model_sha256
 
     def handle(self, message: str, session: AgentSession | None = None) -> dict:
         session = session or AgentSession.new()
@@ -78,7 +81,7 @@ class ReceptionAgent:
         tool_executed = False
         try:
             decision = self.decision_model.decide(session.messages, prediction=None)
-            decision = self._validate_decision(decision)
+            decision = self._validate_decision(decision, session)
             if (decision['action'] == 'ask'
                     and decision['reason'] == 'prioridad_entre_areas'):
                 session.priority_question_asked = True
@@ -87,7 +90,16 @@ class ReceptionAgent:
             elif (decision['action'] == 'ask'
                   and decision['reason'] == 'detalle_problema_prioritario'):
                 session.priority_detail_question_asked = True
-            if decision['action'] == 'classify':
+            # Una pregunta secundaria del LLM no debe bloquear una solicitud que
+            # el clasificador puede enrutar y la revisión semántica confirma.
+            # Solo se intenta para un problema dentro del alcance, nunca para
+            # prioridad, petición humana o consultas ajenas al servicio.
+            reviewer = getattr(self.decision_model, 'review_prediction', None)
+            provisional = (decision['action'] == 'ask'
+                           and decision['reason'] == 'faltan_datos_para_enrutar'
+                           and callable(reviewer))
+            original_question = decision
+            if decision['action'] == 'classify' or provisional:
                 user_messages = [item['content'] for item in session.messages
                                  if item['role'] == 'user']
                 # Classify the selected issue and its follow-up details, while the API
@@ -98,49 +110,51 @@ class ReceptionAgent:
                 ticket_text = '\n'.join(focused_messages)
                 tool_executed = True
                 prediction = predict_message(self.model, ticket_text)
+                if self.model_sha256:
+                    prediction['model_sha256'] = self.model_sha256
                 if prediction['label'] is None:
-                    decision = {'action': 'ask', 'reason': 'sin_vocabulario_reconocido',
-                                'message': 'No reconocí términos suficientes. ¿Puedes describir el producto o servicio y qué ocurre?'}
+                    decision = (original_question if provisional else {
+                        'action': 'ask', 'reason': 'sin_vocabulario_reconocido',
+                        'message': 'No reconocí términos suficientes. ¿Puedes describir el producto o servicio y qué ocurre?'})
                 elif self._is_ambiguous(prediction):
-                    if not session.priority_question_asked:
-                        session.priority_question_asked = True
-                        session.priority_start_user_index = len(user_messages)
+                    # Incertidumbre del clasificador y varios problemas son estados
+                    # distintos. Conserva el texto inicial al pedir aclaraciones.
+                    if session.prediction_clarifications == 0:
                         decision = {
                             'action': 'ask',
-                            'reason': 'prioridad_entre_areas',
-                            'message': ('Quiero entender cuál incidente es más importante para ti. '
-                                        '¿Cuál de los problemas que mencionaste quieres resolver primero? '
-                                        'Describe brevemente qué ocurrió; no necesitas saber qué área debe atenderlo.'),
+                            'reason': 'prediccion_poco_separada',
+                            'message': ('Todavía no puedo identificar un área con claridad. '
+                                        '¿Puedes precisar qué ocurrió y qué necesitabas hacer?'),
                         }
-                    elif not session.priority_detail_question_asked:
-                        session.priority_detail_question_asked = True
+                    elif session.prediction_clarifications == 1:
                         decision = {
                             'action': 'ask',
-                            'reason': 'detalle_problema_prioritario',
+                            'reason': 'prediccion_poco_separada',
                             'message': ('Gracias. Para dirigir bien el ticket, cuéntame un poco más '
                                         'sobre ese problema: ¿qué ocurrió exactamente y qué esperabas que pasara?'),
                         }
                     else:
                         decision = {'action': 'handoff', 'reason': 'prediccion_ambigua',
                                     'message': 'Con los detalles disponibles aún no puedo identificar una ruta clara. Dejaré el caso para revisión de una persona.'}
+                    if decision['action'] == 'ask':
+                        session.prediction_clarifications += 1
                 else:
-                    decision = self._validate_decision(
-                        self.decision_model.decide(session.messages,
-                                                   prediction=_decision_context(prediction)))
-                    if decision['action'] == 'classify':
-                        # The tool already ran. Report its real result instead of treating
-                        # a redundant model choice as a technical failure.
-                        decision = {'action': 'respond', 'reason': 'clasificacion_completada',
-                                    'message': ''}
-                    if decision['action'] == 'classify':
-                        raise ValueError('El modelo solicitó repetir una herramienta; límite de una llamada alcanzado.')
-                    if decision['action'] == 'respond':
-                        # La API crea automáticamente el ticket cuando la clasificación es clara.
-                        decision = {
-                            'action': 'respond',
-                            'reason': 'clasificacion_lista_para_ticket',
-                            'message': f"La clasificación sugiere el área {prediction['label']}.",
-                        }
+                    decision = {
+                        'action': 'respond',
+                        'reason': 'clasificacion_lista_para_ticket',
+                        'message': f"La clasificación sugiere el área {prediction['label']}.",
+                    }
+                    if callable(reviewer):
+                        review = reviewer(session.messages, prediction['label'])
+                        if not isinstance(review, dict) or type(review.get('consistent')) is not bool:
+                            raise ValueError('Revisión de coherencia inválida.')
+                        prediction['semantic_review'] = review
+                        if not review['consistent']:
+                            decision = original_question if provisional and review.get('needs_clarification') is True else {
+                                'action': 'handoff', 'reason': 'area_no_coherente_con_solicitud',
+                                'message': ('La sugerencia automática no permite asignar tu solicitud '
+                                            'con seguridad. Una persona revisará el área que corresponde.'),
+                            }
         except Exception as exc:
             status_code = getattr(getattr(exc, 'response', None), 'status_code', None)
             error_type = type(exc).__name__
@@ -201,7 +215,40 @@ class ReceptionAgent:
                 'message': message, 'suggested_area': area, 'reason': resolution}
 
     @staticmethod
-    def _validate_decision(decision: dict) -> dict:
+    def _validate_decision(decision: dict, session: AgentSession | None = None) -> dict:
+        assessment = decision.get('assessment') if isinstance(decision, dict) else None
+        if assessment is not None:
+            fields = ('in_scope', 'wants_human', 'needs_human_review',
+                      'multiple_unprioritized_issues', 'priority_unresolved', 'request_complete')
+            if not isinstance(assessment, dict) or any(
+                    type(assessment.get(key)) is not bool for key in fields):
+                raise ValueError('Evaluación de solicitud inválida.')
+            # Precedencia explícita: persona/riesgo, alcance, prioridad y datos suficientes.
+            if assessment['wants_human'] or assessment['needs_human_review']:
+                return {'action': 'handoff', 'reason': 'requiere_revision_humana',
+                        'message': 'Tu solicitud será revisada por una persona.'}
+            if assessment['priority_unresolved'] and session and session.priority_question_asked:
+                return {'action': 'handoff', 'reason': 'prioridad_no_resuelta',
+                        'message': 'Tu solicitud será revisada por una persona.'}
+            if not assessment['in_scope']:
+                return {'action': 'out_of_scope', 'reason': 'fuera_de_alcance',
+                        'message': 'Solo puedo recibir solicitudes de clientes para las áreas de la empresa.'}
+            if assessment['multiple_unprioritized_issues'] or assessment['priority_unresolved']:
+                message = decision.get('message')
+                use_question = (decision.get('action') == 'ask'
+                                and decision.get('reason') == 'prioridad_entre_areas'
+                                and isinstance(message, str) and message.strip())
+                return {'action': 'ask', 'reason': 'prioridad_entre_areas',
+                        'message': message[:1500] if use_question else
+                        'Describiste varios problemas. ¿Cuál quieres que atendamos primero?'}
+            if assessment['request_complete']:
+                return {'action': 'classify', 'reason': 'solicitud_concreta', 'message': ''}
+            message = decision.get('message')
+            use_question = (decision.get('action') == 'ask'
+                            and isinstance(message, str) and message.strip())
+            return {'action': 'ask', 'reason': 'faltan_datos_para_enrutar',
+                    'message': message[:1500] if use_question else
+                    '¿Puedes precisar qué ocurre o qué necesitas gestionar?'}
         if not isinstance(decision, dict) or decision.get('action') not in ALLOWED_ACTIONS:
             raise ValueError('El modelo eligió una ruta no permitida.')
         clean = {'action': decision['action'],
@@ -228,9 +275,9 @@ class ReceptionAgent:
             session.messages.append({'role': 'assistant', 'content': message})
         event = {'timestamp': datetime.now(timezone.utc).isoformat(), 'trace_id': trace_id,
                  'session_id': session.id, 'route': action, 'reason': reason,
-                 'input_sha256': hashlib.sha256(
-                     session.messages[-1]['content'].encode('utf-8')).hexdigest()
-                     if session.messages and session.messages[-1]['role'] == 'user' else None,
+                 'input_sha256': next((hashlib.sha256(item['content'].encode('utf-8')).hexdigest()
+                                       for item in reversed(session.messages) if item['role'] == 'user'), None),
+                 'history_user_turns': sum(item['role'] == 'user' for item in session.messages),
                  'decision_provider': getattr(self.decision_model, 'provider_name',
                                               type(self.decision_model).__name__),
                  'decision_model': getattr(self.decision_model, 'model', None),
@@ -242,7 +289,7 @@ class ReceptionAgent:
         return {'session_id': session.id, 'trace_id': trace_id, 'status': session.status,
                 'action': action, 'message': message,
                 'suggested_area': (prediction.get('label')
-                                   if prediction and action != 'ask' else None),
+                                   if prediction and action == 'respond' else None),
                 'prediction': _safe_prediction(prediction), 'reason': reason}
 
 
@@ -251,7 +298,11 @@ def _safe_prediction(prediction: dict | None) -> dict | None:
         return None
     return {'label': prediction.get('label'), 'probabilities': prediction.get('probabilities'),
             'recognized_features': prediction.get('recognized_features'),
-            'reason': prediction.get('reason')}
+            'reason': prediction.get('reason'),
+            **({'semantic_review': prediction['semantic_review']}
+               if 'semantic_review' in prediction else {}),
+            **({'model_sha256': prediction['model_sha256']}
+               if 'model_sha256' in prediction else {})}
 
 
 def _decision_context(prediction: dict) -> dict:

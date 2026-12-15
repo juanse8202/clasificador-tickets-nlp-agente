@@ -8,6 +8,7 @@ import sys
 import joblib
 
 from src.nlp.preprocessing import normalize
+from src.nlp.features import feature_trace
 
 MODEL = Path(__file__).resolve().parents[2] / 'artifacts/baseline/pipeline.joblib'
 GREETINGS = {'hola', 'buenos días', 'buenas tardes', 'buenas noches', 'ayuda'}
@@ -36,7 +37,7 @@ def predict_message(model, message: str) -> dict:
     """Usa el preprocesamiento y las clases del artefacto, sin ajustar el modelo."""
     tfidf = model.named_steps['tfidf']
     classifier = model.named_steps['classifier']
-    trace = tfidf.tokenizer.trace(message)
+    trace = feature_trace(tfidf, message)
     features = tfidf.transform([message])
     result = {'label': None, 'probabilities': {}, 'preprocessing': trace,
               'recognized_features': features.nnz, 'reason': None}
@@ -64,6 +65,9 @@ def print_result(index: int, path: Path, model, result: dict) -> None:
     print(f"  {method}: {trace['tokens_transformed']}")
     print(f"  TF-IDF: n-gramas {tfidf.ngram_range}; "
           f"{result['recognized_features']} términos reconocidos.")
+    if trace.get('feature_extraction'):
+        print(f"  Caracteres: n-gramas {trace['feature_extraction']['char_ngrams']}; "
+              'se combinan con los términos de palabras.')
     if result['label'] is None:
         print(f"Sin área sugerida: {result['reason']}")
         return
