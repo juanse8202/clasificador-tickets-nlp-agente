@@ -7,7 +7,7 @@ La entrega actual se revisa en un único repositorio: [juanse8202/clasificador-t
 | Archivo | Uso en la revisión |
 |---|---|
 | [Informe técnico](INFORME_TECNICO.md) | Estado actual, LR v5, agentes, resultados y límites. |
-| [Presentación HTML](PRESENTACION.html) | 14 diapositivas, flechas para navegar, pantalla completa y notas con la tecla N. |
+| [Presentación HTML](PRESENTACION.html) | 7 diapositivas, flechas para navegar, pantalla completa y notas con la tecla N. |
 | [Presentación PDF](PRESENTACION.pdf) | Copia estática para exponer sin conexión. |
 | [Guion de defensa](DEFENSA_PROYECTO.md) | Exposición de 8 a 10 minutos, demostración y respuestas. |
 | [Prueba integral](PRUEBA_INTEGRAL.md) | Comandos y escenarios de ensayo. |
@@ -30,7 +30,7 @@ Los modelos publicados permiten la inferencia sin volver a entrenar. Regenerar e
 
 ## Comprobación antes de entregar
 
-Para regenerar los materiales desde la raíz: `python docs/generar_presentacion.py`, `powershell -NoProfile -ExecutionPolicy Bypass -File docs/generar_diagrama.ps1` y `powershell -NoProfile -ExecutionPolicy Bypass -File docs/exportar_presentacion.ps1`. La exportación PDF usa Edge con un perfil local aislado; inspeccionar las 14 páginas antes de publicar. Las notas para exponer aparecen con N en el HTML y se omiten en el PDF.
+Para regenerar los materiales desde la raíz: `python docs/generar_presentacion.py`, `powershell -NoProfile -ExecutionPolicy Bypass -File docs/generar_diagrama.ps1` y `powershell -NoProfile -ExecutionPolicy Bypass -File docs/exportar_presentacion.ps1`. La exportación PDF usa Edge con un perfil local aislado; inspeccionar las 7 páginas antes de publicar. Las notas para exponer aparecen con N en el HTML y se omiten en el PDF.
 
 ```powershell
 $env:PYTHONPATH = ".;clasificador-backend"

@@ -1,29 +1,24 @@
 # Guion para exponer el proyecto
 
-Versión actual: Regresión Logística v5 y asistente administrativo ReAct. Duración sugerida: 8 a 10 minutos más preguntas. Las diapositivas están en `PRESENTACION.html` y `PRESENTACION.pdf`.
+Versión actual: Regresión Logística v5 y asistente administrativo ReAct. Duración sugerida: 6 a 8 minutos más preguntas. Las diapositivas están en `PRESENTACION.html` y `PRESENTACION.pdf`.
 
 ## Apertura en 45 segundos
 
 > Mi proyecto recibe solicitudes en español y ayuda a gestionar su atención. Primero, un agente conversa con el cliente y utiliza un clasificador entrenado para sugerir una de seis áreas. Si identifica una solicitud clara y la revisión de coherencia coincide, crea el ticket y notifica al área. Cuando falta información pregunta, y los casos que requieren intervención quedan para revisión humana. Como mejora, incorporé un asistente administrativo que consulta tickets y carga de trabajo. Usa ReAct para elegir herramientas a partir de sus resultados y prepara repartos que el administrador debe confirmar.
 
-## Recorrido de las 14 diapositivas
+## Recorrido de las 7 diapositivas
 
 | Diapositiva | Tiempo orientativo | Qué explicar |
 |---|---:|---|
-| 1. Proyecto | 30 s | Presentar el problema de recepción y gestión de tickets. |
-| 2. Seis áreas | 30 s | Diferenciar al cliente del administrador y mostrar el alcance. |
-| 3. Datos | 45 s | 15.560 originales y nueve correcciones auditadas. Los datos son mayormente sintéticos y las clases están desbalanceadas. |
-| 4. Clasificador y LLM | 45 s | LR predice el área. Claude conversa, decide herramientas y revisa coherencia. FastAPI valida y escribe. |
-| 5. Evolución | 45 s | NB v3 es histórico; v4 añadió palabras y caracteres; v5 aprendió de correcciones humanas. No prometer superioridad universal. |
-| 6. Recepción | 45 s | Separar falta de detalles, varias incidencias y margen bajo. Mostrar cuándo se crea ticket y cuándo hay revisión. |
-| 7. Patrones | 30 s | Tool Use ejecuta funciones permitidas. ReAct decide tras observar. Human in the Loop reserva decisiones a una persona. |
-| 8. ReAct | 45 s | El modelo decide una herramienta, observa el resultado y elige el siguiente paso. La secuencia depende de la consulta. |
-| 9. Reparto | 30 s | Menor cantidad de tickets abiertos, misma área, empleados activos, tickets nuevos sin revisión. Es una aproximación a la carga. |
-| 10. Confirmación | 30 s | La propuesta no asigna. Confirmar valida y aplica el lote con auditoría. Las revisiones de recepción también persisten en SQLite. |
-| 11. Demo | 2 min | Hacer los dos recorridos descritos abajo. |
-| 12. Evidencia | 30 s | 170 pruebas de software y 500 consultas con Anthropic: 407 tickets, 81 revisiones semánticas y doce fallos técnicos. |
-| 13. Concurrencia | 30 s | 20 simultáneas sin errores técnicos, p95 de 9,33 s. Con 40 hubo doce rechazos del proveedor. Mayor nivel validado, sin afirmar un máximo absoluto. |
-| 14. Cierre | 30 s | Explicar el valor añadido y los próximos pasos. La cola de llamadas todavía es una propuesta. |
+| 1. Proyecto | 30 s | Qué problema resuelve y el alcance: organiza la atención. |
+| 2. Cómo funciona | 45 s | TF-IDF representa el texto; LR predice; Claude conversa; el backend valida. |
+| 3. Recepción | 45 s | Mensaje, aclaración, clasificación, coherencia y ticket o revisión. |
+| 4. Patrones | 1 min | Tool Use, ReAct y Human in the Loop con ejemplos del sistema. |
+| 5. Administración | 45 s | Consultar carga y proponer reparto; decidir después de observar. |
+| 6. Control humano | 45 s | Revisar y confirmar; validación, persistencia y auditoría. |
+| 7. Demo y resultados | 2 min | Mensaje, ticket, consulta de carga, propuesta y confirmación. Mencionar 170 pruebas y 20 consultas simultáneas validadas. |
+
+Los detalles de entrenamiento y las cifras completas quedan como apoyo en el informe técnico y las respuestas de este guion.
 
 ## Demostración recomendada
 
