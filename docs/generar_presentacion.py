@@ -12,7 +12,7 @@ target = DOCS / 'PRESENTACION.html'
 original = target.read_text(encoding='utf-8')
 style = re.search(r'<style>(.*?)</style>', original, re.S).group(1)
 marker = '/* Notas de exposición */'
-style = style.split(marker)[0] + '''
+style = style.split(marker)[0].rstrip() + '\n' + '''
 /* Notas de exposición */
 .speaker{display:none}.notes{display:none;position:fixed;bottom:60px;left:50%;transform:translateX(-50%);width:min(920px,90vw);max-height:35vh;overflow:auto;background:#fff;color:#173047;padding:20px 25px;border:2px solid #286ca2;border-radius:12px;font-size:18px;line-height:1.5;z-index:5}.notes.open{display:block}
 .slide h2{font-size:42px}.compact li{font-size:21px;margin-bottom:11px}.diagram-link{font-size:16px}.slide .eyebrow{font-size:16px;color:#566878}.slide table.tight td{padding:14px 12px;font-size:21px}.slide table.tight th{padding:12px}.rail{display:flex;align-items:stretch;gap:16px;margin:24px 0}.rail>div{flex:1;border-top:4px solid #286ca2;padding:20px 10px;background:white}.rail b{display:block;font-size:23px;margin-bottom:12px}.rail p{font-size:20px}.reaction{display:grid;grid-template-columns:1fr 55px 1fr 55px 1fr;align-items:center;gap:10px;margin-top:28px}.reaction .card{min-height:190px}.reaction .arrow{text-align:center}.loop{font-size:22px;background:#e7eff6;padding:18px;margin:22px 0}.code-small{font-size:17px}.cover h1{font-size:64px}.cover .team{font-size:20px}
