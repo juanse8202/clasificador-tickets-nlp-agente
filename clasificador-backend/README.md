@@ -1,5 +1,7 @@
 # Clasificador de tickets — Backend
 
+El [Asistente administrativo ReAct](../docs/ASISTENTE_ADMINISTRATIVO.md) añade consultas de tickets y carga del equipo, propuestas de reparto y confirmación transaccional. Sus rutas `/admin/assistant/*` requieren autenticación administrativa. Usa la misma configuración de Anthropic que recepción; reiniciar la API registra las rutas y crea la tabla de propuestas conservando los tickets existentes.
+
 API FastAPI con tres funciones:
 
 1. Clasificar solicitudes de clientes con el pipeline NLP entrenado en la raíz de este monorepo. La lógica de NLP no se duplica: se carga `pipeline.joblib`.

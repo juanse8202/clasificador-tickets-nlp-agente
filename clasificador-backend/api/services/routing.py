@@ -130,7 +130,8 @@ def create_agent_ticket(conn: sqlite3.Connection, message: str, prediction: dict
     return ticket
 
 
-def update_ticket(conn: sqlite3.Connection, ticket_id: int, changes: dict, actor: str = 'admin') -> dict:
+def update_ticket(conn: sqlite3.Connection, ticket_id: int, changes: dict, actor: str = 'admin',
+                  *, commit: bool = True) -> dict:
     ticket = conn.execute('SELECT * FROM tickets WHERE id = ?', (ticket_id,)).fetchone()
     if ticket is None:
         raise RoutingError(404, 'Ticket no encontrado.')
@@ -199,5 +200,6 @@ def update_ticket(conn: sqlite3.Connection, ticket_id: int, changes: dict, actor
                  'motivo_revision = ?, corregido = ?, actualizado_en = ? WHERE id = ?',
                  (t['area_id'], t['empleado_id'], t['estado'], t['requiere_revision'], t['motivo_revision'],
                   t['corregido'], t['actualizado_en'], ticket_id))
-    conn.commit()
+    if commit:
+        conn.commit()
     return t

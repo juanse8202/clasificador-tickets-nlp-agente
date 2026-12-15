@@ -93,3 +93,44 @@ $destination = Join-Path $PSScriptRoot 'diagrama_recorrido_agente.png'
 $canvas.Save($destination,[System.Drawing.Imaging.ImageFormat]::Png)
 $g.Dispose(); $canvas.Dispose()
 Write-Output $destination
+
+# Segundo flujo: administración de tickets existentes con ReAct.
+$canvas = New-Object System.Drawing.Bitmap 1800,1450
+$g = [System.Drawing.Graphics]::FromImage($canvas)
+$g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
+$g.TextRenderingHint = [System.Drawing.Text.TextRenderingHint]::AntiAliasGridFit
+$g.Clear([System.Drawing.ColorTranslator]::FromHtml('#FAF9FD'))
+Text 'ASISTENTE ADMINISTRATIVO CON ReAct' 40 20 1720 65 $titleFont $inkBrush
+Text 'Consultar datos reales, preparar un reparto y confirmar antes de asignar' 40 90 1720 40 $bodyFont $purpleBrush
+Box 570 160 660 100 '1. Administrador autenticado' 'Consulta en /admin/asistente' '#EAF2FD' '#427BB9'
+Arrow @(@(900,260),@(900,310))
+Box 570 310 660 110 '2. El LLM elige el siguiente paso' 'Decide según la consulta y las observaciones'
+Arrow @(@(900,420),@(900,490))
+Label 'Usar una herramienta permitida' 580 442 640
+Box 570 490 660 190 '3. Validar y consultar' 'Áreas y sus IDs reales`nTickets con filtros y límites`nEmpleados del área y sus cargas`nPreparar propuesta, sin asignar tickets'.Replace('`n',"`n") '#E5F4EC' '#328267'
+Arrow @(@(1230,580),@(1300,580))
+Box 1300 490 430 190 '4. Observar el resultado' 'Devolver datos de la herramienta`nEl modelo decide otra consulta`no termina su respuesta'.Replace('`n',"`n") '#EAF2FD' '#427BB9'
+Arrow @(@(1515,490),@(1515,365),@(1230,365))
+Label 'Bucle ReAct acotado' 1260 300 500
+Arrow @(@(570,365),@(285,365),@(285,490))
+Box 70 490 430 150 'Responder una consulta' 'Mostrar información consultada`ny las herramientas utilizadas'.Replace('`n',"`n") '#EAF2FD' '#427BB9'
+Arrow @(@(900,680),@(900,760))
+Label 'Si solicita un reparto' 580 702 640
+Box 570 760 660 155 '5. Guardar propuesta en SQLite' 'Hasta 20 tickets nuevos sin asignar ni revisión`nEmpleados activos de la misma área`nMenor cantidad de tickets abiertos'.Replace('`n',"`n") '#E5F4EC' '#328267'
+Arrow @(@(900,915),@(900,975))
+Box 570 975 660 110 '6. La persona revisa la propuesta' 'Confirmar o cancelar; vigencia de 15 minutos'
+Arrow @(@(570,1030),@(285,1030),@(285,1160))
+Label 'Cancelar' 90 1075 380
+Box 70 1160 430 125 'Descartar propuesta' 'Ningún ticket cambia' '#FFF0E9' '#C57049'
+Arrow @(@(900,1085),@(900,1160))
+Label 'Confirmar' 600 1103 600
+Box 570 1160 660 155 '7. Verificar y ejecutar en transacción' 'Volver a comprobar tickets, área y cargas`nAplicar el lote completo o revertirlo`nGuardar auditoría; reintento sin duplicados'.Replace('`n',"`n") '#E5F4EC' '#328267'
+Arrow @(@(1230,1240),@(1320,1240))
+Box 1320 1160 410 155 'Tickets asignados' 'Actualizar estado y empleado`nMostrar confirmación en el panel`nAuditar la asignación aprobada'.Replace('`n',"`n") '#DDF3E5' '#328267'
+Box 1320 760 410 155 'Si los datos cambiaron' 'Rechazar la propuesta vencida`no desactualizada y solicitar otra'.Replace('`n',"`n") '#FFF0E9' '#C57049'
+Arrow @(@(1230,1200),@(1270,1200),@(1270,835),@(1320,835))
+Text 'La carga mide cantidad de tickets abiertos. El LLM no ejecuta SQL ni confirma asignaciones.' 60 1360 1680 50 $bodyFont $inkBrush
+$destination = Join-Path $PSScriptRoot 'diagrama_asistente_administrativo.png'
+$canvas.Save($destination,[System.Drawing.Imaging.ImageFormat]::Png)
+$g.Dispose(); $canvas.Dispose()
+Write-Output $destination

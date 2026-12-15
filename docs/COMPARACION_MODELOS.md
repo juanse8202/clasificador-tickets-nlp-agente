@@ -1,5 +1,7 @@
 # Comparación de modelos: Naive Bayes, Regresión Logística y KNN
 
+> **Antecedente v3.** La elección y las métricas de esta página pertenecen a la comparación histórica. El modelo activo es LR híbrida v5; consultar [informe técnico actual](INFORME_TECNICO.md) y [feedback v5](MEJORA_FEEDBACK_V5.md). Estas cifras de test no corresponden a v5.
+
 > Documento generado con `python -m src.models.render_comparison_report artifacts/comparison_customers_v3` a partir de `report.json` (SHA-256 `bc0945286289…`). No editar las cifras a mano; la sección 12 se redacta a mano y se conserva al regenerar.
 
 ## 1. Resumen de la decisión

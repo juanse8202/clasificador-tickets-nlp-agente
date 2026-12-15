@@ -1,100 +1,89 @@
-# Informe técnico: clasificador de solicitudes de clientes
+# Informe técnico del sistema de tickets con agentes
 
-## Problema y alcance
+## Versión y alcance
 
-El sistema asigna una solicitud escrita en español al departamento de atención inicial: Soporte TI, Finanzas, Ventas, Marketing, Atención al Cliente o Logística. Es una simulación académica para explicar NLP y clasificación de texto. El resultado orienta la atención; no diagnostica ni resuelve la incidencia.
+La entrega integra NLP, FastAPI, React y SQLite en el repositorio individual `juanse8202/clasificador-tickets-nlp-agente`. El clasificador activo es Regresión Logística v5. Hay dos asistentes: recepción de solicitudes de clientes y gestión administrativa con ReAct. El sistema es una simulación académica; recibe y organiza solicitudes, sin resolver la incidencia ni ejecutar pagos o reembolsos.
 
-La página pública recibe el mensaje y entrega un código de seguimiento. El panel administrativo muestra los tickets, las áreas, los empleados, las notificaciones, las métricas y un laboratorio para inspeccionar el preprocesamiento. Los integrantes y sus aportes verificables se registran en [CONTRIBUCIONES.md](../CONTRIBUCIONES.md).
+Las seis áreas son Soporte TI, Finanzas, Ventas, Marketing, Atención al Cliente y Logística. Solo el administrador inicia sesión. Los empleados son registros ficticios asignables, sin cuentas individuales. La procedencia de los componentes compartidos y los aportes históricos se conservan en [COMPONENTES_BASE.md](COMPONENTES_BASE.md) y [CONTRIBUCIONES.md](../CONTRIBUCIONES.md).
 
-## Datos y procedencia
+## Datos y separación de evaluaciones
 
-Se utiliza SID — Synthetic Intent Dataset, filtrado a español y mapeado a seis áreas. Su revisión está fijada en `data/sid_source.json`, junto con las huellas esperadas. La fuente declara licencia MIT; la fecha de selección y las decisiones del mapeo están en [DATASET_SID.md](DATASET_SID.md).
+SID aporta datos en español y su mapeo a las seis áreas. `data/sid_source.json` fija la revisión y las huellas de origen. El conjunto base incorpora borradores revisados con procedencia `borrador_ia`; no se presentan como mensajes humanos reales. v5 añade nueve correcciones humanas auditadas de tickets del asistente: seis de Soporte TI, dos de Logística y una de Finanzas.
 
-El entrenamiento incorpora también 90 borradores revisados de Marketing y 30 borradores revisados orientados a clientes. Su procedencia sigue siendo `borrador_ia`; no se presentan como mensajes de clientes reales. El conjunto simulado adicional contiene 24 mensajes, cuatro por área. Los archivos humanos privados pertenecen a evaluaciones históricas separadas y no se publican en Git.
-
-| Partición orientada a clientes | Registros | Uso |
+| Conjunto | Registros | Interpretación actual |
 |---|---:|---|
-| Entrenamiento | 15.560 | Validación cruzada y ajuste de los finalistas |
-| Validación | 194 | Evaluación complementaria |
-| Validación adicional | 448 | Evaluación complementaria |
-| Test | 707 | Evaluación final posterior a la selección |
+| Entrenamiento base | 15.560 | Corpus original para v3 y v4. |
+| Entrenamiento v5 | 15.569 | Base más nueve correcciones humanas. |
+| Validación | 194 | Desarrollo reutilizado para selección y promoción. |
+| Validación adicional | 448 | Desarrollo reutilizado. |
+| Simulado | 24 | Diagnóstico ya inspeccionado, no evaluación independiente. |
+| Test reservado | 707 | Evaluado históricamente para v3; no evaluado para v4/v5. |
 
-Marketing representa aproximadamente el 2,5 % del entrenamiento y tiene solo cuatro ejemplos en validación. Se prioriza F1 macro para dar el mismo peso a cada clase. Las particiones usan semillas y manifiestos; una heurística de trigramas aparta posibles similitudes entre ellas. Esta medida no garantiza detectar todas las paráfrasis.
+Las clases están desbalanceadas. F1 macro da el mismo peso a cada clase al evaluar; `class_weight="balanced"` pondera las clases durante el ajuste de LR. Esto no equivale a que las clases tengan igual cantidad de ejemplos. Los filtros de similitud reducen solapamientos conocidos, pero no detectan todas las paráfrasis. La documentación de v5 describe cómo se excluyen correcciones cercanas a las validaciones y al conjunto simulado.
 
-## Decisiones de NLP
+## Pipeline activo
 
-El pipeline completo se serializa con joblib. El backend importa el código NLP y carga ese artefacto, por lo que entrenamiento e inferencia comparten las transformaciones.
+El pipeline serializado contiene normalización, tokenización española con conservación de negaciones, stemming y TF-IDF híbrido: palabras con unigramas y bigramas, más fragmentos de 3 a 5 caracteres dentro de las palabras, con peso relativo 0,5. La Regresión Logística utiliza `C=30` y `class_weight="balanced"`. El vocabulario combinado tiene 63.367 características. Los transformadores se ajustan solo sobre entrenamiento.
 
-| Etapa | Decisión |
-|---|---|
-| Normalización | Unicode NFKC y minúsculas; eliminación de URLs, puntuación y emojis; conservación de tildes y números. |
-| Tokenización | Separación de las palabras del texto normalizado; trazas didácticas del mismo tokenizador serializado. |
-| Stop words | Lista española de spaCy, conservando negaciones como `no`, `nunca` y `sin`. |
-| Reducción de palabras | Comparación de stemming Snowball y lematización con `es_core_news_sm` 3.8.0. |
-| N-gramas | Comparación de unigramas y unigramas + bigramas. |
-| TF-IDF | Ajuste dentro de cada fold; configuración elegida con `min_df=1`, `max_df=1.0` y 9.092 términos de vocabulario. |
+La API carga el pipeline completo y verifica su huella SHA-256. Las trazas del laboratorio proceden del mismo transformador usado al predecir; el backend no implementa otro preprocesamiento. Si no hay palabras o raíces reconocidas, los fragmentos de caracteres por sí solos no fuerzan una clasificación.
 
-Ejemplo con «No puedo aplicar el cupón de descuento 😊»: la normalización produce `no puedo aplicar el cupón de descuento`; tras retirar stop words quedan `no`, `aplicar`, `cupón`, `descuento`. Stemming produce raíces como `aplic` y `descuent`; la lematización conserva `aplicar` y `descuento`.
+## Evolución y resultados
 
-## Modelos, selección y resultados
+La comparación histórica v3 exploró NB, LR y KNN bajo una regla de una desviación estándar que seleccionó NB por sencillez. Sus resultados están en [COMPARACION_MODELOS.md](COMPARACION_MODELOS.md). Las pruebas del agente mostraron errores de vocabulario y contexto, por lo que se desarrolló LR híbrida v4. v5 conserva esa configuración y añade correcciones explícitas, sin usar predicciones automáticas como etiquetas.
 
-Se compararon 120 configuraciones de Naive Bayes multinomial, Regresión Logística y KNN: dos métodos de reducción, dos rangos de n-gramas y sus hiperparámetros. Se utilizó CV estratificada de tres particiones, semilla 42 y las mismas particiones para todos los modelos. TF-IDF se ajustó dentro del entrenamiento de cada fold.
+| Medida | LR v5 | Límite de interpretación |
+|---|---:|---|
+| F1 macro CV de diagnóstico, 3 folds | 0,995655 ± 0,000645 | Corpus mayormente sintético. |
+| F1 macro validación, 194 mensajes | 0,995283 | Validación reutilizada de desarrollo. |
+| F1 macro validación adicional, 448 mensajes | 1,000000 | No demuestra exactitud universal. |
+| Diagnóstico simulado | 18/24 | Igual que v4. |
+| Diagnóstico exploratorio | 39/48 | v4 obtuvo 40/48; hay una regresión documentada. |
+| Test de v5 | No ejecutado | No atribuir a v5 las cifras históricas de v3. |
 
-| Modelo finalista | F1 macro CV | F1 macro validación | F1 macro test |
-|---|---:|---:|---:|
-| Naive Bayes, lematización, unigramas, `alpha=0.1` | 0,9689 | 0,9572 | 0,9586 |
-| Regresión Logística, stemming, unigramas, `C=30`, `balanced` | 0,9715 | 0,9735 | 0,9597 |
-| KNN coseno, stemming, unigramas, `k=5`, `distance` | 0,9335 | 0,8676 | 0,9101 |
+Fuente: `artifacts/comparison_customers_v5/report.json` y los diagnósticos descritos en [MEJORA_FEEDBACK_V5.md](MEJORA_FEEDBACK_V5.md). El caso del cobro mensual incorporado al entrenamiento comprueba aprendizaje de ese ejemplo; no es una prueba independiente de generalización. Se conservan v3 y v4 para comparación y reversión.
 
-Se eligió Naive Bayes por la regla fijada de una desviación estándar: entre configuraciones próximas a la mejor media se prioriza la sencillez. La diferencia con LR en CV es aproximadamente 0,0027, menor que la desviación de la mejor configuración, aproximadamente 0,0033. Este criterio de selección no constituye una prueba de equivalencia estadística. La elección se mantiene después de evaluar `test`; no se vuelve a ajustar usando esos resultados.
+## Agente de recepción
 
-Las métricas por clase, matrices de confusión, variantes y costos están en [COMPARACION_MODELOS.md](COMPARACION_MODELOS.md). Su sección de interpretación explica la elección para la defensa. Los resultados v3 locales se respaldan con `report.json` y `test_report.json`, cuyas huellas vinculan datos y modelos.
+![Recorrido de recepción](diagrama_recorrido_agente.png)
 
-## Análisis de errores y límites
+Claude evalúa el historial, alcance, necesidad de persona, múltiples incidencias y suficiencia de la solicitud. La aplicación valida la ruta e invoca el clasificador como herramienta. Los detalles se agregan al contexto; si el cliente elige una incidencia prioritaria se clasifica esa selección, conservando la conversación completa en el ticket.
 
-El modelo v3 comete 10 errores de 194 mensajes de validación y 8 de 24 del conjunto simulado. El vocabulario no visto, los errores ortográficos y la ambigüedad entre áreas dificultan la clasificación. El análisis automático propone causas heurísticas; su revisión humana debe distinguir una explicación plausible de una causa demostrada. [ANALISIS_ERRORES.md](ANALISIS_ERRORES.md) conserva el análisis de la versión v2 como antecedente, no como informe del modelo v3.
+La incertidumbre numérica se separa de las incidencias múltiples. Un margen `p1 - p2 < 0,10` permite hasta dos aclaraciones; no implica que haya varias incidencias. Si el resultado supera ese margen, una revisión semántica verifica la coherencia del área sin sustituir la etiqueta de LR. Los casos claros crean ticket y notificación interna; los desacuerdos, la prioridad sin resolver, las peticiones humanas, el riesgo y los fallos pueden derivar a revisión humana. Una consulta ajena al servicio termina fuera de alcance.
 
-SID es mayormente sintético. Un F1 alto sobre ese corpus no demuestra el mismo rendimiento con clientes reales. Las probabilidades no están calibradas y los mensajes con varias incidencias exceden la clasificación de una sola etiqueta. Un umbral arbitrario no garantiza detectar todos los errores; algunos errores pueden tener alta probabilidad.
+La política no garantiza detectar todo error: las probabilidades no están calibradas y el LLM también puede equivocarse. Detalle en [AGENTE_RECEPCION.md](AGENTE_RECEPCION.md).
 
-## Arquitectura e interfaz
+## Asistente administrativo ReAct
 
-1. `clasificador-tickets-nlp` prepara datos, tokeniza, compara modelos y guarda el pipeline y los informes.
-2. `clasificador-backend` carga el pipeline, valida entradas, ofrece predicción/métricas/health y persiste tickets en SQLite.
-3. `clasificador-frontend` consume la API desde React: `/soporte` para clientes y `/admin` para el panel.
+![Flujo administrativo con ReAct](diagrama_asistente_administrativo.png)
 
-Los endpoints de predicción y métricas del panel requieren autenticación. La página pública confirma la recepción sin mostrar al cliente el área predicha. El laboratorio administrativo sí muestra clase, probabilidades y trazas. Los saludos, mensajes insuficientes y casos sin vocabulario reconocido requieren detalles o revisión manual.
+El administrador consulta tickets, carga de empleados y propuestas de asignación en `/admin/asistente`. El LLM elige una herramienta permitida, observa su resultado y decide la siguiente acción. Una consulta de carga suele utilizar dos herramientas; un reparto, cuatro. Esta selección dependiente de observaciones implementa ReAct. Tool Use proporciona las funciones y Human in the Loop reserva la confirmación a una persona.
 
-El clasificador de terminal también permite repetir `--model` para comparar varios pipelines, mostrar probabilidades por área y examinar el preprocesamiento de cada uno. Su comparación no reentrena ni sustituye la evaluación con etiquetas.
+Las herramientas son `list_areas`, `list_tickets`, `employee_workload` y `propose_assignments`. Todas las rutas están autenticadas. Los argumentos se validan con esquemas y se comprueba que el agente haya consultado el área, sus tickets y cargas antes de proponer. El LLM no dispone de SQL ni una herramienta de escritura sobre tickets.
 
-## Patrones agénticos aplicados
+El reparto considera hasta 20 tickets nuevos sin empleado y sin revisión, ordenados por antigüedad. Selecciona empleados activos de la misma área con menor cantidad de tickets abiertos y actualiza la carga proyectada tras cada asignación; desempata por ID. La métrica no mide esfuerzo, habilidades ni horarios.
 
-El agente de recepción implementa **tool use** y **human in the loop** en un mismo flujo. Se eligieron porque permiten reutilizar el clasificador existente como herramienta verificable, crear automáticamente tickets cuando la clasificación es clara y reservar la revisión humana para sugerencias ambiguas, derivaciones explícitas y fallos.
+La propuesta se guarda en SQLite y vence a los 15 minutos. El administrador confirma o cancela en el panel. Antes de confirmar, la API verifica nuevamente tickets, área, empleados y cargas. Una transacción `BEGIN IMMEDIATE` aplica el lote y la auditoría juntos; un fallo revierte el lote. Repetir una confirmación exitosa no duplica eventos. Los tickets confirmados quedan asignados y registran el evento `asignacion_asistente`.
 
-### Flujo del agente
+Detalle de rutas, restricciones y demostración en [ASISTENTE_ADMINISTRATIVO.md](ASISTENTE_ADMINISTRATIVO.md).
 
-![Recorrido vigente del agente con Regresión Logística v5](diagrama_recorrido_agente.png)
+## Persistencia y privacidad
 
-**Figura 1.** Flujo del agente de recepción. El clasificador interviene como herramienta; las sugerencias claras crean un ticket y las ambiguas quedan para revisión humana.
+SQLite conserva tickets, empleados, áreas, notificaciones, bitácoras y propuestas administrativas. Las conversaciones y la cola de revisión de recepción están en memoria, expiran por inactividad y se pierden al reiniciar. Las propuestas administrativas pendientes sobreviven al reinicio hasta su vencimiento.
 
-1. **Tool use:** ante una solicitud concreta, el modelo de lenguaje evalúa el contexto y la aplicación valida una ruta dentro de un conjunto cerrado de acciones. Invoca `predict_message` con el pipeline serializado, como máximo una vez por turno; también permite un intento provisional cuando una pregunta secundaria no es necesaria para enrutar. El pipeline activo es Regresión Logística v5 con TF-IDF de palabras y caracteres. Tras superar el margen, el LLM revisa la coherencia del área sin cambiar la etiqueta. El LLM no ejecuta código ni puede llamar herramientas arbitrarias.
-2. **Human in the loop:** cuando hay problemas de varias áreas, se pregunta cuál atender primero. La incertidumbre numérica se trata por separado: un margen menor que 0,10 permite como máximo dos aclaraciones, conservando el contexto. Si persiste, no se resuelve la prioridad, la revisión semántica rechaza el área, se solicita una persona o falla el servicio, el caso queda en `handoff`. Una persona puede aprobar, corregir o rechazarlo. Si la clasificación está clara, el área es coherente y está disponible, la API crea el ticket y notifica al área automáticamente.
+Claude recibe el historial de recepción. En administración recibe la consulta y metadatos de herramientas: nombres de empleados y áreas, códigos, estados, fechas y cargas. Estas herramientas excluyen texto de tickets, nombres y correos de clientes. Los datos originales, bases locales, credenciales y temporales se excluyen de Git. Los pipelines v3/v4/v5 y sus informes agregados sí se publican para cargar y revisar el proyecto.
 
-La matriz de escenarios, el contrato, los límites y los pasos para ejecutar este flujo están en [Agente de recepción y clasificación](AGENTE_RECEPCION.md). Incluye rutas de clasificación, derivación, solicitud incompleta, fuera de alcance y fallo del servicio. Los resultados observados, registros resumidos y estado de las capturas se recogen en [Evidencias de ejecución del agente](EVIDENCIAS_AGENTE.md).
+## Verificación y límites
 
-La separación en varios repositorios fue aprobada por el docente, según la confirmación del equipo. [ARQUITECTURA.md](ARQUITECTURA.md) describe los componentes y [ENTREGA.md](ENTREGA.md) explica cómo coordinar sus versiones.
+La suite completa registró 141 pruebas aprobadas, incluidas 15 del asistente administrativo, y el frontend compiló correctamente. Las pruebas cubren autenticación, restricciones de herramientas, reparto, ausencia de asignaciones antes de confirmar, datos desactualizados, cancelación, idempotencia y rollback a mitad del lote. Esto verifica comportamiento de software, no exactitud del 100 % del clasificador.
 
-## Reproducción y evidencia
+En una base temporal, el LLM real realizó consultas de tickets y carga, preparó una propuesta y se verificaron cuatro asignaciones confirmadas. La revisión visual en Edge comprobó Enter, propuesta y confirmación de cinco tickets ficticios, visibles como asignados. No se modificaron tickets reales en estas pruebas.
 
-El [README](../README.md) contiene la instalación con Python 3.12, dependencias fijadas y modelo español de spaCy, los comandos de preparación, comparación, evaluación y ejecución. Los datos privados y artefactos generados están excluidos de Git y deben regenerarse o compartirse por un canal apropiado. No deben publicarse contraseñas ni datos de clientes.
+Los límites incluyen corpus mayormente sintético, generalización incompleta, dependencia del proveedor LLM, probabilidades no calibradas, sesiones en memoria y un único rol administrador. El chat administrativo admite seis herramientas por turno; las propuestas no sustituyen la revisión de una persona.
 
-Durante la verificación de la mejora de terminal, la suite NLP registró **67 pruebas aprobadas, sin fallos ni omisiones**, una vez disponibles los artefactos v3. Este resultado acredita las pruebas ejecutadas en ese entorno; no sustituye el ensayo de la demostración completa desde las versiones finales. Los comandos para volver a verificar cada componente figuran en sus respectivos README.
+## Reproducción y presentación
 
-## Asistencia de IA
+Un único clon del [repositorio individual](https://github.com/juanse8202/clasificador-tickets-nlp-agente) incluye backend y frontend. Seguir [PRUEBA_INTEGRAL.md](PRUEBA_INTEGRAL.md) para iniciar y ensayar. [ENTREGA.md](ENTREGA.md) identifica los materiales vigentes y separa los antecedentes. Las diapositivas están en [HTML](PRESENTACION.html) y [PDF](PRESENTACION.pdf); [DEFENSA_PROYECTO.md](DEFENSA_PROYECTO.md) contiene el guion y las preguntas esperadas.
 
-Se utilizó Codex como asistente para revisar el proyecto, implementar y verificar la mejora del clasificador de terminal, generar artefactos mediante los scripts existentes y preparar documentación y diapositivas. Se empleó para proponer cambios y explicar resultados; las métricas del informe proceden de ejecuciones de código y de sus artefactos, no de cifras inventadas por el asistente.
+## Asistencia de IA y autoría
 
-Los datos creados con asistencia de IA conservan la procedencia `borrador_ia`, diferenciada de `propio_humano`. El historial de Git mantiene los autores reales de los commits; no se atribuye a un integrante el código de otro por haber integrado un PR. Cada integrante debe revisar, explicar y poder modificar el código y las decisiones que presenta. La asistencia de IA no reemplaza la revisión real del PR por otro integrante.
-
-## Material de defensa
-
-Las diapositivas están disponibles en [PDF](PRESENTACION.pdf) y en [HTML interactivo](PRESENTACION.html). Funcionan sin conexión. En HTML se navega con las flechas, se activa pantalla completa con el botón correspondiente y se puede imprimir o guardar como PDF. Incluyen problema, datos, pipeline, comparación, decisión, demostración, limitaciones y contribuciones.
+Codex asistió en revisión, implementación, pruebas y documentación. Las cifras proceden de artefactos y ejecuciones, con sus límites declarados. El historial conserva la autoría de las contribuciones previas; integrar un componente no atribuye su código a otra persona. El expositor debe poder explicar las decisiones y modificar el sistema. No se afirma aprobación o revisión docente sin evidencia.

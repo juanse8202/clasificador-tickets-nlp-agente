@@ -1,0 +1,24 @@
+.admin-assistant-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(320px, .85fr); gap: 22px; align-items: start; margin-top: 24px }
+.admin-assistant-grid > * { min-width: 0 }
+.admin-assistant-grid h2 { font-size: 18px; margin: 0 0 12px }
+.admin-assistant-grid h3 { font-size: 16px; margin: 0 0 10px }
+.admin-assistant-grid h4 { font-size: 13px; margin: 16px 0 8px }
+.admin-assistant-grid p, .admin-assistant-grid li { font-size: 13px; line-height: 1.65; overflow-wrap: anywhere }
+.admin-assistant-grid ul { padding-left: 20px }
+.admin-assistant-toolbar { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 14px }
+.admin-assistant-toolbar h2 { margin: 0 }
+.admin-assistant-examples { display: flex; flex-direction: column; gap: 8px; margin: 18px 0 }
+.admin-assistant-examples button { text-align: left; white-space: normal; height: auto; min-height: 38px; padding: 9px 12px }
+.admin-assistant-messages { max-height: 540px; min-height: 120px }
+.admin-assistant-messages .assistant-message { max-width: 96% }
+.admin-assistant-tools { margin-top: 14px }
+.admin-assistant-observation { padding: 9px 0; border-top: 1px solid #ded8ed }
+.admin-assistant-observation summary { cursor: pointer; font-size: 12px; font-weight: 700 }
+.admin-assistant-observation a { color: #5843b0 }
+.admin-assistant-proposals > p { margin: 0 0 18px; color: #797183 }
+.admin-assistant-plan { margin-bottom: 16px; border-top: 3px solid #6952c8 }
+.admin-assistant-plan table { width: 100%; border-collapse: collapse; font-size: 12px }
+.admin-assistant-plan th, .admin-assistant-plan td { text-align: left; padding: 10px 7px; border-bottom: 1px solid #eeeaf4; white-space: normal }
+.admin-assistant-plan th { color: #797183 }
+@media (max-width: 1100px) { .admin-assistant-grid { grid-template-columns: minmax(0, 1fr) } }
+@media (max-width: 600px) { .admin-assistant-toolbar { align-items: flex-start; flex-direction: column } }

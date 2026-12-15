@@ -1,5 +1,9 @@
 # Arquitectura y flujo de aprendizaje
 
+## Versión actual para la presentación
+
+El despliegue individual usa Regresión Logística v5 y dos flujos: [recepción de clientes](AGENTE_RECEPCION.md) y [asistencia administrativa con ReAct](ASISTENTE_ADMINISTRATIVO.md). El LLM selecciona herramientas y revisa coherencia; el pipeline predice el área y la API controla la persistencia. Las propuestas administrativas requieren confirmación y una transacción verifica que los datos sigan vigentes. Los experimentos de tres modelos descritos abajo son antecedentes; v5 añade nueve correcciones humanas a la configuración híbrida v4. El [informe técnico actual](INFORME_TECNICO.md) y el [material de entrega](ENTREGA.md) reúnen las cifras y flujos vigentes.
+
 ## Cinco capas obligatorias
 
 ```text

@@ -1,5 +1,11 @@
 # Evidencias de ejecución del agente
 
+## Estado actual y antecedentes
+
+La versión actual aprobó 141 pruebas automatizadas y la compilación del frontend. En una base temporal, el asistente administrativo consultó tickets y cargas con el LLM real y se verificó una propuesta de cuatro asignaciones confirmadas. En Edge se probó además Enter, propuesta y confirmación de cinco tickets ficticios, visibles como asignados. Estos recorridos no modificaron tickets reales. Las pruebas reproducibles están en `clasificador-backend/tests/test_admin_assistant.py`; el diseño y sus límites están en [ASISTENTE_ADMINISTRATIVO.md](ASISTENTE_ADMINISTRATIVO.md).
+
+Las capturas y los conteos de las secciones siguientes son evidencia histórica de recepción, anterior a la política y al modelo actuales. No representan una ejecución nueva ni la cantidad total actual de pruebas.
+
 Esta página reúne los cinco escenarios de la consigna con sus entradas, resultados esperados, resultados observados y registros de ejecución. Las capturas y los extractos JSONL saneados se incluyen en [`evidencias_agente/`](evidencias_agente/README.md).
 
 | Caso | Entrada o condición | Resultado esperado | Resultado observado y registro |

@@ -6,6 +6,7 @@ import { Icon } from '../../components/ui.jsx'
 const NAV = [
   { to: '/admin', label: 'Dashboard', icon: 'grid', end: true },
   { to: '/admin/tickets', label: 'Tickets', icon: 'ticket' },
+  { to: '/admin/asistente', label: 'Asistente del equipo', icon: 'message' },
   { to: '/admin/revisiones-agente', label: 'Revisiones del agente', icon: 'message' },
   { to: '/admin/notificaciones', label: 'Notificaciones', icon: 'bell', badge: true },
   { to: '/admin/areas', label: 'Áreas', icon: 'layers' },
@@ -40,7 +41,7 @@ export default function Layout() {
 
   if (!authed) return <Navigate to="/admin/login" replace state={{ from: location.pathname }}/>
   const logout = () => { clearToken(); navigate('/admin/login', { replace: true }) }
-  const title = TITLES[location.pathname] || 'Panel'
+  const title = location.pathname === '/admin/asistente' ? 'Asistente del equipo' : TITLES[location.pathname] || 'Panel'
 
   return <div className="app-shell">
     <aside className="sidebar">

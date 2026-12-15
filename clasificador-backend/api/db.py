@@ -66,6 +66,13 @@ CREATE INDEX IF NOT EXISTS idx_tickets_estado ON tickets(estado);
 CREATE INDEX IF NOT EXISTS idx_tickets_area ON tickets(area_id);
 CREATE INDEX IF NOT EXISTS idx_notificaciones_area ON notificaciones(area_id, leida);
 CREATE INDEX IF NOT EXISTS idx_eventos_ticket ON eventos_ticket(ticket_id);
+CREATE TABLE IF NOT EXISTS admin_agent_proposals (
+    id TEXT PRIMARY KEY,
+    status TEXT NOT NULL CHECK(status IN ('pending','applied','cancelled')),
+    expires_at INTEGER NOT NULL,
+    plan_json TEXT NOT NULL,
+    snapshot_sha256 TEXT NOT NULL
+);
 """
 
 # Las seis áreas que conoce el modelo; su etiqueta no se puede cambiar ni eliminar.

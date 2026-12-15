@@ -69,6 +69,10 @@ El backend usa **Regresión Logística v5 con TF-IDF de palabras y caracteres**,
 
 El [diagrama actualizado del agente](docs/diagrama_recorrido_agente.png) muestra el recorrido completo; su fuente reproducible está en [generar_diagrama.ps1](docs/generar_diagrama.ps1).
 
+El panel incluye también el [Asistente administrativo ReAct](docs/ASISTENTE_ADMINISTRATIVO.md) en `/admin/asistente`: consulta tickets y carga del equipo, prepara repartos y aplica únicamente las asignaciones confirmadas por el administrador.
+
+Para exponer la versión actual, usar el [material de presentación](docs/ENTREGA.md) y el [guion de defensa](docs/DEFENSA_PROYECTO.md). Los diagramas de [recepción](docs/diagrama_recorrido_agente.png) y [administración](docs/diagrama_asistente_administrativo.png) describen flujos distintos y se regeneran con `docs/generar_diagrama.ps1`.
+
 El backend FastAPI y el frontend React están copiados en `clasificador-backend/` y `clasificador-frontend/`, con procedencia registrada en [COMPONENTES_BASE.md](docs/COMPONENTES_BASE.md). Para ejecutarlos, consulta las instrucciones de [`clasificador-backend/README.md`](clasificador-backend/README.md) y [`Agente de recepción`](docs/AGENTE_RECEPCION.md). La [guía de prueba integral](docs/PRUEBA_INTEGRAL.md) contiene comandos de PowerShell y ejemplos para recorrer la aplicación completa; el [guion de defensa](docs/DEFENSA_PROYECTO.md) resume el flujo, los patrones y sus límites. El entorno Python y los artefactos del modelo se preparan desde la raíz.
 
 Ejemplo con «No puedo aplicar el cupón de descuento 😊»:

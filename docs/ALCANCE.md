@@ -1,5 +1,7 @@
 # Alcance del proyecto
 
+La versión actual incorpora dos agentes: recepción con clasificación LR v5 y [asistencia administrativa ReAct](ASISTENTE_ADMINISTRATIVO.md), que consulta cargas y prepara asignaciones confirmadas por una persona. La comparación de tres modelos descrita abajo es un antecedente de experimentación; el [informe técnico](INFORME_TECNICO.md) documenta el despliegue y sus límites actuales.
+
 ## Finalidad
 Proyecto académico para **aprender y demostrar el pipeline NLP** exigido en el Proyecto Integrador de Tópicos y Programación Avanzada. El caso de uso es clasificar mensajes de soporte de una **empresa genérica** por departamento de atención inicial.
 

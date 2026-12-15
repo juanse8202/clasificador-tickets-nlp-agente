@@ -13,10 +13,13 @@ function eventText(e) {
   if (e.tipo === 'revision_manual') return d.motivo
   if (e.tipo === 'reasignacion_area') return `${d.hacia}${d.correccion_modelo ? ' · corrige al modelo' : ''}`
   if (e.tipo === 'asignacion') return d.empleado
+  if (e.tipo === 'asignacion_asistente') return `Propuesta ${d.proposal_id} · confirmada por el administrador`
   if (e.tipo === 'estado') return `${STATE_NAMES[d.desde]} → ${STATE_NAMES[d.hacia]}`
   if (e.tipo === 'nota') return d.texto
   return ''
 }
+
+EVENTS.asignacion_asistente = 'Asignación confirmada desde el asistente'
 
 function TicketDetail({ id, areas, onClose, onChanged }) {
   const { data: t, error, loading, reload, setData } = useResource(() => request(`/admin/tickets/${id}`), [id])

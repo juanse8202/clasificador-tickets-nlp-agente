@@ -1,5 +1,7 @@
 # Agente de recepción y clasificación
 
+El [asistente administrativo ReAct](ASISTENTE_ADMINISTRATIVO.md) es una funcionalidad adicional del panel para consultar y asignar tickets existentes. Esta página documenta el agente que recibe solicitudes del cliente.
+
 ## Diagrama del flujo actual
 
 ![Recorrido del agente con Regresión Logística v5](diagrama_recorrido_agente.png)

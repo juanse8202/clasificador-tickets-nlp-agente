@@ -4,6 +4,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import './styles.css'
 import './admin.css'
 import './agent.css'
+import './admin-assistant.css'
 import Soporte from './pages/public/Soporte.jsx'
 import Asistente from './pages/public/Asistente.jsx'
 import Login from './pages/admin/Login.jsx'
@@ -16,6 +17,7 @@ import Empleados from './pages/admin/Empleados.jsx'
 import Modelo from './pages/admin/Modelo.jsx'
 import Laboratorio from './pages/admin/Laboratorio.jsx'
 import AgentReviews from './pages/admin/AgentReviews.jsx'
+import Assistant from './pages/admin/Assistant.jsx'
 
 function App() {
   return <BrowserRouter>
@@ -33,6 +35,7 @@ function App() {
         <Route path="modelo" element={<Modelo/>}/>
         <Route path="laboratorio" element={<Laboratorio/>}/>
         <Route path="revisiones-agente" element={<AgentReviews/>}/>
+        <Route path="asistente" element={<Assistant/>}/>
       </Route>
       <Route path="*" element={<Navigate to="/soporte" replace/>}/>
     </Routes>
