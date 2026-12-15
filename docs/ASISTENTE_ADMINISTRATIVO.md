@@ -63,7 +63,7 @@ La métrica no considera dificultad, duración estimada, habilidades ni horarios
 - Las propuestas se guardan en SQLite y vencen a los 15 minutos. Las pendientes se recuperan al recargar la pantalla y sobreviven al reinicio de la API. El historial conversacional permanece en memoria, expira por inactividad a los 30 minutos y se pierde al reiniciar. Hay un máximo de 100 conversaciones por proceso.
 - Antes de confirmar se verifica la selección de tickets, su última actualización, el área y los empleados activos y sus cargas. Una propuesta desactualizada deja de aparecer como pendiente y requiere un nuevo cálculo.
 - `BEGIN IMMEDIATE` protege la comprobación y aplicación. El lote y su auditoría se confirman juntos; un fallo revierte todo. Repetir una confirmación exitosa no duplica eventos ni asignaciones.
-- Hay un máximo de seis herramientas por turno y siete decisiones del LLM, con tiempo de espera de 15 segundos por petición. El chat limita diez mensajes por minuto por IP; puede tardar más que recepción al necesitar varias llamadas.
+- Hay un máximo de seis herramientas por turno y siete decisiones del LLM, con tiempo de espera de 30 segundos por petición. El chat limita diez mensajes por minuto por navegador y tiene un techo adicional por IP; puede tardar más que recepción al necesitar varias llamadas. Estos límites no eliminan los tickets almacenados.
 - Las respuestas del LLM pueden contener errores o necesitar reformulación. Las tablas y observaciones permiten contrastarlas. Las propuestas no se aplican automáticamente.
 
 ## Datos enviados al proveedor
@@ -80,7 +80,15 @@ Usa `ANTHROPIC_API_KEY` y `AGENT_MODEL` ya configurados. Los mensajes administra
 
 ## Validación realizada
 
-141 pruebas automatizadas aprobadas (15 nuevas), compilación del frontend correcta y tres consultas con el LLM real en una base temporal: consulta de tickets, consulta de carga y propuesta seguida de confirmación de cuatro asignaciones. En Edge se comprobó también el envío con Enter, la propuesta de cinco tickets ficticios y su confirmación; los cinco aparecieron asignados en la bandeja. No se modificaron tickets reales durante estas comprobaciones.
+En la implementación inicial se aprobaron 141 pruebas automatizadas (15 nuevas), se compiló el frontend y se probaron tres consultas con el LLM real en una base temporal: consulta de tickets, consulta de carga y propuesta seguida de confirmación de cuatro asignaciones. En Edge se comprobó también el envío con Enter, la propuesta de cinco tickets ficticios y su confirmación; los cinco aparecieron asignados en la bandeja. Estas comprobaciones son antecedentes y no validan cambios posteriores del protocolo.
+
+### Respuestas estructuradas del administrador
+
+El intercambio administrativo utiliza `output_config.format` con un esquema JSON para restringir los nombres y tipos de campos de la decisión, conforme a la [documentación de Anthropic](https://platform.claude.com/docs/en/build-with-claude/structured-outputs). Ya no depende únicamente de pedir JSON en el prompt. El backend sigue comprobando la acción, los argumentos, las consultas previas y la confirmación humana. Las cotas numéricas y los requisitos del negocio se validan localmente.
+
+Se rechazan respuestas truncadas o rechazadas por el proveedor, aunque contengan un fragmento JSON válido. Los registros de diagnóstico distinguen `invalid_json`, `truncated_response`, `refused_response` y pasos inválidos; no guardan mensajes ni respuestas privadas. Los errores HTTP, de autenticación y de espera se informan por separado.
+
+Las pruebas locales simulan el protocolo HTTP y recorren consulta y propuesta sin asignar tickets. El cambio de formato no modifica el entrenamiento ni las reglas del clasificador. La comprobación de este cambio con Anthropic real sigue pendiente; no se ejecutó una nueva prueba de pago ni se enviaron datos locales durante este diagnóstico.
 
 ```powershell
 $env:PYTHONPATH = ".;clasificador-backend"

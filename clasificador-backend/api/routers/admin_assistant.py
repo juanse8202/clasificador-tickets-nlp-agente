@@ -3,12 +3,14 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 import json
+import logging
 import sqlite3
 import threading
 import time
 from typing import Literal
 from uuid import uuid4
 
+import httpx
 from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, ConfigDict
 
@@ -19,11 +21,13 @@ from api.routers.public import RateLimiter
 from api.schemas import AgentChatInput
 from api.services.admin_assistant import AdminTools, resolve_proposal
 from src.agent.admin import AdminDecisionModel
+from src.agent.llm import LLMResponseError
 
 router = APIRouter(prefix='/admin/assistant', dependencies=[Depends(require_admin)])
 limiter = RateLimiter()
 registry_lock = threading.Lock()
 MAX_TOOL_CALLS = 6
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -43,7 +47,7 @@ class Resolution(BaseModel):
 
 def decision_model():
     try:
-        return AdminDecisionModel(timeout=15)
+        return AdminDecisionModel(timeout=30)
     except ValueError as exc:
         raise HTTPException(503, 'Configura ANTHROPIC_API_KEY para habilitar el asistente administrativo.') from exc
 
@@ -83,6 +87,7 @@ def chat(payload: AgentChatInput, request: Request, conn: sqlite3.Connection = D
     observations = []
     proposal = None
     failed = False
+    error_code = None
     tools = AdminTools(conn)
     try:
         session.messages = session.messages[-12:]
@@ -113,14 +118,36 @@ def chat(payload: AgentChatInput, request: Request, conn: sqlite3.Connection = D
                            f"{proposal['area']}. Revisa el reparto y confirma para aplicarlo. "
                            'Todavía no se modificó ningún ticket.')
                 break
-    except Exception:
+    except Exception as exc:
         conn.rollback()
         failed = True
-        message = ('No pude completar la consulta. No se aplicó ninguna asignación. '
-                   'Puedes revisar los datos consultados e intentarlo de nuevo.')
+        status = exc.response.status_code if isinstance(exc, httpx.HTTPStatusError) else None
+        if isinstance(exc, httpx.TimeoutException):
+            error_code = 'provider_timeout'
+            message = 'Anthropic tardó demasiado en responder. Intenta nuevamente en unos segundos.'
+        elif status == 429:
+            error_code = 'provider_rate_limit'
+            message = 'Anthropic limitó temporalmente las consultas. Espera unos segundos e inténtalo nuevamente.'
+        elif status in (401, 403):
+            error_code = 'provider_auth'
+            message = 'No se pudo acceder a Anthropic. Revisa la configuración de la API en el backend.'
+        elif isinstance(exc, httpx.HTTPError):
+            error_code = 'provider_unavailable'
+            message = 'No se pudo obtener una respuesta de Anthropic. Intenta nuevamente más tarde.'
+        elif isinstance(exc, ValueError):
+            error_code = 'invalid_model_response'
+            message = 'El asistente devolvió una respuesta incompleta o inválida. Intenta nuevamente con un área específica.'
+        else:
+            error_code = 'internal_error'
+            message = 'No pude completar la consulta. Puedes revisar los datos consultados e intentarlo de nuevo.'
+        message += ' No se aplicó ninguna asignación.'
+        # Registrar solo metadatos: nunca claves, mensajes, respuestas ni datos de clientes.
+        reason = exc.code if isinstance(exc, LLMResponseError) else 'invalid_step' if isinstance(exc, ValueError) else None
+        logger.warning('admin_assistant_failure code=%s exception=%s status=%s tools=%s reason=%s',
+                       error_code, type(exc).__name__, status, len(observations), reason)
     finally:
         session.messages.append({'role': 'assistant', 'content': message})
         session.touched = time.monotonic()
         session.lock.release()
     return {'session_id': session_id, 'message': message, 'observations': observations,
-            'proposal': proposal, 'error': failed}
+            'proposal': proposal, 'error': failed, 'error_code': error_code}

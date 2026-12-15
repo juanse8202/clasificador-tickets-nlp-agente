@@ -6,6 +6,30 @@ No recibe SQL ni herramientas de escritura sobre tickets.
 from src.agent.llm import AnthropicDecisionModel
 
 
+ADMIN_STEP_SCHEMA = {
+    'type': 'object',
+    'properties': {
+        'action': {'type': 'string', 'enum': ['tool', 'finish']},
+        'tool': {'type': 'string', 'enum': ['list_areas', 'list_tickets',
+                                          'employee_workload', 'propose_assignments']},
+        'arguments': {
+            'type': 'object',
+            'properties': {
+                'area_id': {'type': 'integer'},
+                'unassigned': {'type': 'boolean'},
+                'status': {'type': 'string', 'enum': ['abiertos', 'nuevo', 'revision_manual',
+                                                    'asignado', 'en_progreso', 'resuelto', 'cerrado']},
+                'limit': {'type': 'integer'},
+            },
+            'additionalProperties': False,
+        },
+        'message': {'type': 'string'},
+    },
+    'required': ['action'],
+    'additionalProperties': False,
+}
+
+
 class AdminDecisionModel(AnthropicDecisionModel):
     def next_step(self, messages, observations):
         return self._request(
@@ -35,6 +59,10 @@ class AdminDecisionModel(AnthropicDecisionModel):
             'horaria: la carga significa solo cantidad de tickets abiertos, no esfuerzo. '
             'No anuncies consultas sin ejecutarlas. Para consultas generales puedes listar tickets '
             'de todas las áreas. Informa si una lista está limitada. '
+            'Al finalizar, responde en texto simple y en no más de 120 palabras. '
+            'Resume los conteos indicando si corresponden solo a la lista mostrada; '
+            'no enumeres todos los tickets: muestra como máximo cinco ejemplos. '
             'Tienes como máximo seis llamadas a herramientas por turno. '
             'Si la herramienta devuelve error, explícalo o corrige sus argumentos sin inventar resultados.',
-            {'conversation': messages, 'observations_this_turn': observations}, max_tokens=650)
+            {'conversation': messages, 'observations_this_turn': observations},
+            max_tokens=1200, output_schema=ADMIN_STEP_SCHEMA)

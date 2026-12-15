@@ -16,6 +16,14 @@ AREA_SCOPE = (
     'Logística: seguimiento, retrasos, entrega, direcciones y productos dañados o equivocados. '
 )
 
+
+class LLMResponseError(ValueError):
+    """Código de diagnóstico sin incluir el texto privado devuelto por el proveedor."""
+    def __init__(self, code: str):
+        self.code = code
+        super().__init__(code)
+
+
 class AnthropicDecisionModel:
     """Pide al LLM elegir una ruta; nunca le entrega acceso directo a herramientas."""
     provider_name = 'anthropic'
@@ -101,17 +109,24 @@ class AnthropicDecisionModel:
         return {'consistent': result['consistent'], 'needs_clarification': result['needs_clarification'],
                 'reason': str(result.get('reason', ''))[:300]}
 
-    def _request(self, system: str, payload: dict, max_tokens: int) -> dict:
+    def _request(self, system: str, payload: dict, max_tokens: int,
+                 output_schema: dict | None = None) -> dict:
+        request_body = {'model': self.model, 'max_tokens': max_tokens, 'temperature': 0,
+                        'system': system,
+                        'messages': [{'role': 'user', 'content': json.dumps(payload, ensure_ascii=False)}]}
+        if output_schema is not None:
+            request_body['output_config'] = {'format': {'type': 'json_schema', 'schema': output_schema}}
         response = httpx.post(
             'https://api.anthropic.com/v1/messages',
             headers={'x-api-key': self.api_key, 'anthropic-version': '2023-06-01',
                      'content-type': 'application/json'},
-            json={'model': self.model, 'max_tokens': max_tokens, 'temperature': 0,
-                  'system': system, 'messages': [{'role': 'user', 'content': json.dumps(payload, ensure_ascii=False)}]},
+            json=request_body,
             timeout=self.timeout,
         )
         response.raise_for_status()
         body = response.json()
+        if body.get('stop_reason') in ('max_tokens', 'refusal'):
+            raise LLMResponseError('truncated_response' if body['stop_reason'] == 'max_tokens' else 'refused_response')
         text = ''.join(part.get('text', '') for part in body.get('content', [])
                        if part.get('type') == 'text').strip()
         # Claude may wrap the requested JSON in Markdown or short prose.
@@ -123,7 +138,7 @@ class AnthropicDecisionModel:
         try:
             decision = json.loads(text)
         except json.JSONDecodeError as exc:
-            raise ValueError('El LLM no devolvió una decisión JSON válida.') from exc
+            raise LLMResponseError('invalid_json') from exc
         if not isinstance(decision, dict):
             raise ValueError('La decisión del LLM debe ser un objeto JSON.')
         return decision

@@ -2,6 +2,7 @@ import json
 import time
 
 import pytest
+import httpx
 
 from api.db import connect, now
 from api.routers import admin_assistant as router
@@ -193,3 +194,38 @@ def test_resolution_rejects_arbitrary_assignment_payload(client, auth):
     response = client.post(f"/admin/assistant/proposals/{plan['id']}/resolve", headers=auth,
                            json={'action': 'confirm', 'assignments': [{'ticket_id': 999}]})
     assert response.status_code == 422
+
+
+@pytest.mark.parametrize('failure,code', [
+    ('timeout', 'provider_timeout'),
+    (429, 'provider_rate_limit'),
+    (401, 'provider_auth'),
+    (503, 'provider_unavailable'),
+    ('json', 'invalid_model_response'),
+])
+def test_failure_reports_cause_without_exposing_data_or_assigning(
+        client, auth, monkeypatch, caplog, failure, code):
+    seed()
+    secret = 'sensitive-provider-response'
+    class Model:
+        def next_step(self, messages, observations):
+            if not observations:
+                return {'action': 'tool', 'tool': 'list_areas', 'arguments': {}}
+            if failure == 'timeout':
+                raise httpx.ReadTimeout(secret)
+            if failure == 'json':
+                raise ValueError(secret)
+            response = httpx.Response(failure, request=httpx.Request('POST', 'https://example.test'),
+                                      text=secret)
+            response.raise_for_status()
+    monkeypatch.setattr(router, 'decision_model', Model)
+    result = client.post('/admin/assistant/chat', headers=auth,
+                         json={'message': 'Propón un reparto de Logística'}).json()
+    assert result['error'] is True and result['error_code'] == code
+    assert result['proposal'] is None and len(result['observations']) == 1
+    assert 'No se aplicó ninguna asignación' in result['message']
+    assert secret not in json.dumps(result) and secret not in caplog.text
+    assert code in caplog.text
+    with connect() as conn:
+        assert conn.execute("SELECT COUNT(*) FROM tickets WHERE codigo LIKE 'TEST-%' AND empleado_id IS NULL").fetchone()[0] == 3
+        assert conn.execute('SELECT COUNT(*) FROM admin_agent_proposals').fetchone()[0] == 0
