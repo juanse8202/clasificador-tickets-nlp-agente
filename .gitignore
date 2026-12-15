@@ -263,6 +263,8 @@ node_modules/
 *.sqlite
 *.sqlite3
 *.db
+# Copia autorizada de la demostración académica; las bases de trabajo siguen excluidas.
+!/demo/tickets_presentacion.db
 /artifacts/agent/
 /respaldos/
 

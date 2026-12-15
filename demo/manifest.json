@@ -1,0 +1,16 @@
+{
+  "captured_at_utc": "2026-12-15T22:38:42.588971+00:00",
+  "file": "tickets_presentacion.db",
+  "sha256": "8fa3055e54598c7777778874ec554f3b945e66cf30389a20eb7abc7ad3f02ffb",
+  "counts": {
+    "tickets": 414,
+    "notificaciones": 414,
+    "empleados": 14,
+    "areas": 6,
+    "eventos_ticket": 1779,
+    "agent_reviews": 93,
+    "admin_agent_proposals": 3,
+    "revisiones_pendientes": 92
+  },
+  "scope": "Academic demonstration snapshot authorized for publication. No API credentials included."
+}

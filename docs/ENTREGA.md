@@ -9,7 +9,8 @@ La entrega actual se revisa en un único repositorio: [juanse8202/clasificador-t
 | [Informe técnico](INFORME_TECNICO.md) | Estado actual, LR v5, agentes, resultados y límites. |
 | [Presentación HTML](PRESENTACION.html) | 7 diapositivas, flechas para navegar, pantalla completa y notas con la tecla N. |
 | [Presentación PDF](PRESENTACION.pdf) | Copia estática para exponer sin conexión. |
-| [Guion de defensa](DEFENSA_PROYECTO.md) | Exposición de 8 a 10 minutos, demostración y respuestas. |
+| [Guion de defensa](DEFENSA_PROYECTO.md) | Exposición de 6 a 8 minutos, demostración y respuestas. |
+| [Instalación de demostración](../demo/README.md) | Datos de la presentación, contraseña administrativa e instalación en otro equipo. |
 | [Prueba integral](PRUEBA_INTEGRAL.md) | Comandos y escenarios de ensayo. |
 | [Pruebas de carga](PRUEBAS_CARGA.md) | Ensayos con LLM simulado y Anthropic real, 500 consultas y 20 concurrentes validadas sin errores técnicos. |
 | [Flujo de recepción](diagrama_recorrido_agente.png) | Cliente, aclaración, clasificación y revisión humana. |
@@ -21,7 +22,7 @@ La entrega actual se revisa en un único repositorio: [juanse8202/clasificador-t
 
 1. Clonar este repositorio y registrar el commit revisado con `git rev-parse HEAD`.
 2. Crear el entorno Python 3.12 e instalar dependencias siguiendo el README.
-3. Configurar `clasificador-backend/.env` desde `.env.example`. La contraseña administrativa y la clave de Anthropic son locales; no se comparten por Git.
+3. Seguir [la instalación de demostración](../demo/README.md): `python demo/preparar_demo.py` crea una base de trabajo y el `.env` local con contraseña pública `12345678`. La firma se genera por instalación. Configurar una clave propia de Anthropic para probar los chats.
 4. Instalar las dependencias del frontend e iniciar API y Vite siguiendo `PRUEBA_INTEGRAL.md`.
 5. Verificar que `/health` identifique `comparison_customers_v5`.
 6. Ensayar recepción, revisión humana y propuesta administrativa antes de presentar. Los empleados se precargan como registros ficticios y no tienen credenciales.
@@ -39,9 +40,9 @@ npm.cmd --prefix clasificador-frontend run build
 git diff --check
 ```
 
-Resultado verificado de la implementación: 170 pruebas aprobadas y compilación correcta. Después del push, comparar `git rev-parse HEAD` y `git rev-parse origin/main` para registrar la versión publicada. No se crea ni se mueve una etiqueta de entrega sin una instrucción específica.
+Resultado verificado de la implementación: 185 pruebas aprobadas, incluidas instalación de los datos y autenticación de demostración. La compilación del frontend se verificó en la entrega anterior; esta actualización añade datos, instalador y documentación sin cambiar el frontend. Después del push, comparar `git rev-parse HEAD` y `git rev-parse origin/main` para registrar la versión publicada. No se crea ni se mueve una etiqueta de entrega sin una instrucción específica.
 
-La base de demostración local contiene 407 tickets nuevos y 93 revisiones recuperadas del ensayo. Esos registros, las credenciales y los respaldos quedan fuera de Git. Un clon nuevo comienza con áreas y empleados ficticios, sin esos tickets. Los resultados agregados y los scripts de prueba sí están publicados; ejecutar la carga real requiere clave propia, autorización de gasto y selección explícita de una base de demostración. Para exponer en este equipo basta usar la base ya preparada: no repetir las 500 consultas.
+Por autorización del autor, se publica una instantánea en `demo/tickets_presentacion.db`: 414 tickets, 414 notificaciones, 14 empleados ficticios, seis áreas y 92 revisiones pendientes. Incluye las asignaciones y la bitácora existentes al capturarla. El instalador permite que un clon nuevo reproduzca esos datos sin volver a ejecutar las 500 consultas. El manifiesto registra sus conteos y SHA-256. La contraseña administrativa de demo `12345678` es pública; las claves de Anthropic y firma, el `.env` de trabajo y los respaldos históricos permanecen fuera de Git. Consultar la guía de demo para requisitos y límites.
 
 ## Antecedentes que no describen el despliegue actual
 

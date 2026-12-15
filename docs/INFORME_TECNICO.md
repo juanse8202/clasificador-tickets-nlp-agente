@@ -72,7 +72,7 @@ Detalle de rutas, restricciones y demostración en [ASISTENTE_ADMINISTRATIVO.md]
 
 SQLite conserva tickets, empleados, áreas, notificaciones, bitácoras, revisiones de recepción y propuestas administrativas. Las conversaciones activas están en memoria, expiran por inactividad y se pierden al reiniciar. Las revisiones pendientes persisten hasta su resolución; las propuestas administrativas sobreviven al reinicio hasta su vencimiento.
 
-Claude recibe el historial de recepción. En administración recibe la consulta y metadatos de herramientas: nombres de empleados y áreas, códigos, estados, fechas y cargas. Estas herramientas excluyen texto de tickets, nombres y correos de clientes. Los datos originales, bases locales, credenciales y temporales se excluyen de Git. Los pipelines v3/v4/v5 y sus informes agregados sí se publican para cargar y revisar el proyecto.
+Claude recibe el historial de recepción. En administración recibe la consulta y metadatos de herramientas: nombres de empleados y áreas, códigos, estados, fechas y cargas. Estas herramientas excluyen texto de tickets, nombres y correos de clientes. Los datos originales de entrenamiento, bases de trabajo, claves de API y firma y temporales se excluyen de Git. Por autorización del autor se publica una copia de la base de demostración y la contraseña administrativa pública `12345678`; la [guía de instalación](../demo/README.md) permite reproducir esos ejemplos en una copia local sin incluir la clave de Anthropic. Los pipelines v3/v4/v5 y sus informes agregados también se publican para cargar y revisar el proyecto.
 
 ## Verificación y límites
 

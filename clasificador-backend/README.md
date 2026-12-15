@@ -12,6 +12,8 @@ Este backend está en `clasificador-backend/`; el pipeline, el agente y sus depe
 
 ## Preparación
 
+Para reproducir los datos de la presentación en otro equipo, seguir [la instalación de demostración](../demo/README.md). Publica la contraseña de demo `12345678` y una copia de los tickets; no incluye claves de API. El instalador prepara el `.env` local sin sobrescribir una configuración existente.
+
 Usar el entorno `.venv312` creado desde la raíz (Python 3.12 y dependencias; ver el README principal). El modelo por defecto es `artifacts/comparison_customers_v5/`, Regresión Logística con palabras y caracteres y nueve correcciones humanas auditadas. Véase [Aprendizaje con correcciones humanas v5](../docs/MEJORA_FEEDBACK_V5.md) para entrenamiento, evidencia, límites y reinicio. v3 y v4 se conservan sin cambios.
 
 Configura las variables copiando `.env.example` a `.env` en esta carpeta. Edita al menos `ADMIN_PASSWORD`, `SECRET_KEY` y `ANTHROPIC_API_KEY`; nunca subas `.env` a GitHub. Las variables que ya estén definidas en la terminal tienen prioridad sobre el archivo.

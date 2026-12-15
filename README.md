@@ -21,6 +21,8 @@ La validación automática comprueba formato y algunas coincidencias, pero no ga
 
 ## Instalación
 
+**Para revisar el proyecto con los datos de la presentación**, seguir [Demostración lista para ejecutar](demo/README.md). Incluye 414 tickets, notificaciones, asignaciones, revisiones y la contraseña administrativa de demostración `12345678`. El instalador crea una copia de trabajo y una clave de firma local. Los chats necesitan una clave propia de Anthropic.
+
 Desde la raíz del proyecto, con **Python 3.12**:
 
 ```bash
