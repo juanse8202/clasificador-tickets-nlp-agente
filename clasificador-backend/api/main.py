@@ -7,6 +7,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from api.db import init_db
+from api.client_identity import browser_identity
 from api.routers import admin, admin_assistant, agent, classifier, metrics, public
 
 
@@ -21,6 +22,7 @@ app = FastAPI(title='Clasificador de tickets', version='0.2.0', lifespan=lifespa
                           'y panel administrativo de tickets.')
 app.add_middleware(CORSMiddleware, allow_origins=['http://localhost:5173', 'http://127.0.0.1:5173'],
                    allow_methods=['GET', 'POST', 'PATCH', 'DELETE'], allow_headers=['Content-Type', 'Authorization'])
+app.middleware('http')(browser_identity)
 app.include_router(classifier.router)
 app.include_router(metrics.router)
 app.include_router(public.router)

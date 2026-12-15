@@ -13,6 +13,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, ConfigDict
 
 from api.auth import require_admin
+from api.client_identity import check_chat_limit
 from api.db import get_db
 from api.routers.public import RateLimiter
 from api.schemas import AgentChatInput
@@ -61,8 +62,7 @@ def resolve(proposal_id: str, payload: Resolution, conn: sqlite3.Connection = De
 
 @router.post('/chat')
 def chat(payload: AgentChatInput, request: Request, conn: sqlite3.Connection = Depends(get_db)):
-    if not limiter.allow(request.client.host if request.client else 'admin', 10):
-        raise HTTPException(429, 'Demasiados mensajes. Espera un minuto para continuar.')
+    check_chat_limit(request, limiter, 10)
     model = decision_model()
     with registry_lock:
         now = time.monotonic()

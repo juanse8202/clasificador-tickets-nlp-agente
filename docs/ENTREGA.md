@@ -7,10 +7,11 @@ La entrega actual se revisa en un único repositorio: [juanse8202/clasificador-t
 | Archivo | Uso en la revisión |
 |---|---|
 | [Informe técnico](INFORME_TECNICO.md) | Estado actual, LR v5, agentes, resultados y límites. |
-| [Presentación HTML](PRESENTACION.html) | 12 diapositivas, flechas para navegar, pantalla completa y notas con la tecla N. |
+| [Presentación HTML](PRESENTACION.html) | 14 diapositivas, flechas para navegar, pantalla completa y notas con la tecla N. |
 | [Presentación PDF](PRESENTACION.pdf) | Copia estática para exponer sin conexión. |
 | [Guion de defensa](DEFENSA_PROYECTO.md) | Exposición de 8 a 10 minutos, demostración y respuestas. |
 | [Prueba integral](PRUEBA_INTEGRAL.md) | Comandos y escenarios de ensayo. |
+| [Pruebas de carga](PRUEBAS_CARGA.md) | Ensayos con LLM simulado y Anthropic real, 500 consultas y 20 concurrentes validadas sin errores técnicos. |
 | [Flujo de recepción](diagrama_recorrido_agente.png) | Cliente, aclaración, clasificación y revisión humana. |
 | [Flujo administrativo](diagrama_asistente_administrativo.png) | ReAct, propuesta, confirmación y asignación transaccional. |
 | [Asistente administrativo](ASISTENTE_ADMINISTRATIVO.md) | Implementación y controles de la mejora. |
@@ -29,7 +30,7 @@ Los modelos publicados permiten la inferencia sin volver a entrenar. Regenerar e
 
 ## Comprobación antes de entregar
 
-Para regenerar los materiales desde la raíz: `python docs/generar_presentacion.py`, `powershell -NoProfile -ExecutionPolicy Bypass -File docs/generar_diagrama.ps1` y `powershell -NoProfile -ExecutionPolicy Bypass -File docs/exportar_presentacion.ps1`. La exportación PDF usa Edge con un perfil local aislado; inspeccionar las 12 páginas antes de publicar. Las notas para exponer aparecen con N en el HTML y se omiten en el PDF.
+Para regenerar los materiales desde la raíz: `python docs/generar_presentacion.py`, `powershell -NoProfile -ExecutionPolicy Bypass -File docs/generar_diagrama.ps1` y `powershell -NoProfile -ExecutionPolicy Bypass -File docs/exportar_presentacion.ps1`. La exportación PDF usa Edge con un perfil local aislado; inspeccionar las 14 páginas antes de publicar. Las notas para exponer aparecen con N en el HTML y se omiten en el PDF.
 
 ```powershell
 $env:PYTHONPATH = ".;clasificador-backend"
@@ -38,7 +39,9 @@ npm.cmd --prefix clasificador-frontend run build
 git diff --check
 ```
 
-Resultado verificado de la implementación: 141 pruebas aprobadas y compilación correcta. Después del push, comparar `git rev-parse HEAD` y `git rev-parse origin/main` para registrar la versión publicada. No se crea ni se mueve una etiqueta de entrega sin una instrucción específica.
+Resultado verificado de la implementación: 170 pruebas aprobadas y compilación correcta. Después del push, comparar `git rev-parse HEAD` y `git rev-parse origin/main` para registrar la versión publicada. No se crea ni se mueve una etiqueta de entrega sin una instrucción específica.
+
+La base de demostración local contiene 407 tickets nuevos y 93 revisiones recuperadas del ensayo. Esos registros, las credenciales y los respaldos quedan fuera de Git. Un clon nuevo comienza con áreas y empleados ficticios, sin esos tickets. Los resultados agregados y los scripts de prueba sí están publicados; ejecutar la carga real requiere clave propia, autorización de gasto y selección explícita de una base de demostración. Para exponer en este equipo basta usar la base ya preparada: no repetir las 500 consultas.
 
 ## Antecedentes que no describen el despliegue actual
 

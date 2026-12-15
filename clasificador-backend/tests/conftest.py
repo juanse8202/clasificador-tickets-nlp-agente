@@ -14,6 +14,10 @@ def client(tmp_path, monkeypatch):
     monkeypatch.setattr(settings, 'secret_key', 'clave-de-prueba')
     monkeypatch.setattr(settings, 'review_threshold', None)
     limiter.reset()
+    from api.routers import agent
+    agent.sessions.clear()
+    agent.busy_sessions.clear()
+    agent.limiter.reset()
     load_model.cache_clear()
     with TestClient(app) as test_client:
         yield test_client

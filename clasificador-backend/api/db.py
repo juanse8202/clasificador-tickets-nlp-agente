@@ -9,6 +9,18 @@ from pathlib import Path
 from api.config import settings
 
 SCHEMA = """
+CREATE TABLE IF NOT EXISTS agent_reviews (
+    session_id TEXT PRIMARY KEY,
+    session_json TEXT NOT NULL,
+    reason TEXT,
+    status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending', 'resolved')),
+    created_at TEXT NOT NULL,
+    resolved_at TEXT,
+    resolution TEXT,
+    ticket_id INTEGER REFERENCES tickets(id),
+    result_json TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_agent_reviews_pending ON agent_reviews(status, created_at, session_id);
 CREATE TABLE IF NOT EXISTS areas (
     id INTEGER PRIMARY KEY,
     nombre TEXT NOT NULL UNIQUE COLLATE NOCASE,

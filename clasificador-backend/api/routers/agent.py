@@ -3,11 +3,14 @@ from __future__ import annotations
 
 import threading
 import time
-from fastapi import APIRouter, Depends, HTTPException, Request
+import json
+from fastapi import APIRouter, Depends, HTTPException, Request, Query
 import sqlite3
 
 from api.auth import require_admin
-from api.db import get_db
+from api.client_identity import check_chat_limit
+from api.db import get_db, now
+from api.services.agent_reviews import save_review, restore_session, review_item
 from api.model import model_or_503, model_sha256
 from api.routers.public import RateLimiter
 from api.schemas import AgentChatInput, AgentReviewInput
@@ -19,6 +22,7 @@ from src.models.train import ROOT
 router = APIRouter(prefix='/agent')
 sessions: dict[str, tuple[AgentSession, float]] = {}
 sessions_lock = threading.RLock()
+busy_sessions: set[str] = set()
 limiter = RateLimiter()
 SESSION_TTL_SECONDS = 30 * 60
 MAX_SESSIONS = 500
@@ -32,13 +36,9 @@ class _ReviewMetadata:
 
 def _cleanup_sessions(now: float) -> None:
     expired = [key for key, (_, touched) in sessions.items()
-               if now - touched > SESSION_TTL_SECONDS]
+               if now - touched > SESSION_TTL_SECONDS and key not in busy_sessions]
     for key in expired:
         sessions.pop(key, None)
-    if len(sessions) >= MAX_SESSIONS:
-        oldest = sorted(sessions, key=lambda key: sessions[key][1])
-        for key in oldest[:len(sessions) - MAX_SESSIONS + 1]:
-            sessions.pop(key, None)
 
 
 def _agent():
@@ -59,9 +59,7 @@ def _review_agent():
 @router.post('/chat')
 def chat(payload: AgentChatInput, request: Request,
          conn: sqlite3.Connection = Depends(get_db)):
-    client_ip = request.client.host if request.client else 'desconocido'
-    if not limiter.allow(client_ip, AGENT_RATE_LIMIT_PER_MINUTE):
-        raise HTTPException(status_code=429, detail='Alcanzaste el límite de mensajes. Inténtalo de nuevo en un minuto.')
+    check_chat_limit(request, limiter, AGENT_RATE_LIMIT_PER_MINUTE)
     now = time.monotonic()
     with sessions_lock:
         _cleanup_sessions(now)
@@ -71,7 +69,31 @@ def chat(payload: AgentChatInput, request: Request,
                 raise HTTPException(status_code=404, detail='La conversación expiró o no existe. Inicia otra.')
             session = record[0]
         else:
+            # Reservar el cupo antes de liberar el bloqueo evita superar el máximo
+            # con altas concurrentes. Solo se reciclan conversaciones terminadas.
+            if len(sessions) >= MAX_SESSIONS:
+                completed = [key for key, (item, _) in sessions.items()
+                             if item.status == 'completed' and key not in busy_sessions]
+                if not completed:
+                    raise HTTPException(429, 'Hay demasiadas conversaciones. Intenta más tarde.')
+                sessions.pop(min(completed, key=lambda key: sessions[key][1]))
             session = AgentSession.new()
+            sessions[session.id] = (session, now)
+        if session.id in busy_sessions:
+            raise HTTPException(409, 'Espera a que termine el mensaje anterior.')
+        if session.status != 'active':
+            raise HTTPException(409, 'La conversación ya terminó. Inicia otra.')
+        busy_sessions.add(session.id)
+    try:
+        return _handle_chat(payload, session, conn)
+    finally:
+        with sessions_lock:
+            busy_sessions.discard(session.id)
+            if session.id in sessions:
+                sessions[session.id] = (session, time.monotonic())
+
+
+def _handle_chat(payload: AgentChatInput, session: AgentSession, conn: sqlite3.Connection):
     result = _agent().handle(payload.message, session)
     if (result.get('action') == 'respond'
             and result.get('reason') == 'clasificacion_lista_para_ticket'
@@ -99,56 +121,84 @@ def chat(payload: AgentChatInput, request: Request,
             result['ticket_id'] = ticket['id']
             result['message'] = (f"Tu solicitud quedó registrada con el código {ticket['codigo']} "
                                  f"y fue enviada al área {result['prediction']['label']}.")
-    with sessions_lock:
-        sessions[session.id] = (session, time.monotonic())
+    if session.status == 'handoff':
+        with conn:
+            save_review(conn, session, result.get('reason'))
     return result
 
 
 @router.get('/reviews', dependencies=[Depends(require_admin)])
-def pending_reviews():
-    now = time.monotonic()
+def pending_reviews(page: int = Query(default=1, ge=1),
+                    page_size: int = Query(default=100, ge=1, le=200),
+                    conn: sqlite3.Connection = Depends(get_db)):
     with sessions_lock:
-        _cleanup_sessions(now)
-        pending = []
-        for session, _ in sessions.values():
-            if session.status == 'handoff':
-                pending.append({'session_id': session.id,
-                                'messages': session.messages,
-                                'prediction': session.pending_prediction})
-    return {'items': pending, 'total': len(pending)}
+        # Conserva también revisiones creadas antes de activar la persistencia.
+        with conn:
+            for session, _ in sessions.values():
+                save_review(conn, session)
+        _cleanup_sessions(time.monotonic())
+    total = conn.execute("SELECT COUNT(*) FROM agent_reviews WHERE status='pending'").fetchone()[0]
+    records = conn.execute("SELECT * FROM agent_reviews WHERE status='pending' "
+                           'ORDER BY created_at, session_id LIMIT ? OFFSET ?',
+                           (page_size, (page - 1) * page_size))
+    return {'items': [review_item(r) for r in records], 'total': total,
+            'page': page, 'page_size': page_size}
 
 
 @router.post('/reviews/{session_id}', dependencies=[Depends(require_admin)])
 def resolve_review(session_id: str, payload: AgentReviewInput,
                    conn: sqlite3.Connection = Depends(get_db)):
     with sessions_lock:
-        record = sessions.get(session_id)
-        if record is None:
-            raise HTTPException(status_code=404, detail='La revisión expiró o no existe.')
-        session = record[0]
-        prediction = session.pending_prediction or {}
-        if session.status != 'handoff':
-            raise HTTPException(status_code=409, detail='La revisión ya fue resuelta.')
-        if payload.resolution == 'approve' and not prediction.get('label'):
-            raise HTTPException(status_code=422, detail='No hay sugerencia automática para aprobar.')
-        if payload.resolution == 'correct' and not payload.corrected_area:
-            raise HTTPException(status_code=422, detail='Selecciona el área corregida.')
-        ticket = None
-        if payload.resolution in {'approve', 'correct'}:
-            area_label = payload.corrected_area if payload.resolution == 'correct' else prediction['label']
-            customer_message = '\n'.join(m['content'] for m in session.messages
-                                         if m.get('role') == 'user').strip()
-            try:
-                with conn:
-                    ticket = create_agent_ticket(conn, customer_message, prediction, area_label)
-            except RoutingError as exc:
-                raise HTTPException(status_code=exc.status, detail=exc.detail) from exc
+        if session_id in busy_sessions:
+            raise HTTPException(409, 'Espera a que termine el mensaje anterior.')
+        cached = sessions.get(session_id)
+        if cached:
+            with conn:
+                save_review(conn, cached[0])
+        # Serializa la resolución también entre procesos: ticket y revisión
+        # se confirman juntos, evitando duplicados ante dos administradores.
         try:
-            result = _review_agent().resolve_handoff(session, payload.resolution,
-                                                     corrected_area=payload.corrected_area)
-        except ValueError as exc:
-            raise HTTPException(status_code=422, detail=str(exc)) from exc
+            conn.execute('BEGIN IMMEDIATE')
+            record = conn.execute('SELECT * FROM agent_reviews WHERE session_id=?', (session_id,)).fetchone()
+            if record is None:
+                raise HTTPException(404, 'La revisión no existe.')
+            if record['status'] != 'pending':
+                raise HTTPException(409, 'La revisión ya fue resuelta.')
+            session = restore_session(record)
+            result = _resolve_persisted(conn, session, payload)
+            conn.execute("UPDATE agent_reviews SET status='resolved',resolved_at=?,resolution=?,ticket_id=?,result_json=? "
+                         'WHERE session_id=?', (now(), payload.resolution, result.get('ticket_id'),
+                                                json.dumps(result, ensure_ascii=False), session_id))
+            conn.commit()
+        except BaseException:
+            conn.rollback()
+            raise
         sessions.pop(session_id, None)
+    return result
+
+
+def _resolve_persisted(conn, session, payload):
+    prediction = session.pending_prediction or {}
+    if session.status != 'handoff':
+        raise HTTPException(status_code=409, detail='La revisión ya fue resuelta.')
+    if payload.resolution == 'approve' and not prediction.get('label'):
+        raise HTTPException(status_code=422, detail='No hay sugerencia automática para aprobar.')
+    if payload.resolution == 'correct' and not payload.corrected_area:
+        raise HTTPException(status_code=422, detail='Selecciona el área corregida.')
+    ticket = None
+    if payload.resolution in {'approve', 'correct'}:
+        area_label = payload.corrected_area if payload.resolution == 'correct' else prediction['label']
+        customer_message = '\n'.join(m['content'] for m in session.messages
+                                     if m.get('role') == 'user').strip()
+        try:
+            ticket = create_agent_ticket(conn, customer_message, prediction, area_label)
+        except RoutingError as exc:
+            raise HTTPException(status_code=exc.status, detail=exc.detail) from exc
+    try:
+        result = _review_agent().resolve_handoff(session, payload.resolution,
+                                                 corrected_area=payload.corrected_area)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
     if ticket:
         result['ticket_code'] = ticket['codigo']
         result['ticket_id'] = ticket['id']

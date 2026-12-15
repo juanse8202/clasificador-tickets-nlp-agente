@@ -6,7 +6,7 @@ Versión actual: Regresión Logística v5 y asistente administrativo ReAct. Dura
 
 > Mi proyecto recibe solicitudes en español y ayuda a gestionar su atención. Primero, un agente conversa con el cliente y utiliza un clasificador entrenado para sugerir una de seis áreas. Si identifica una solicitud clara y la revisión de coherencia coincide, crea el ticket y notifica al área. Cuando falta información pregunta, y los casos que requieren intervención quedan para revisión humana. Como mejora, incorporé un asistente administrativo que consulta tickets y carga de trabajo. Usa ReAct para elegir herramientas a partir de sus resultados y prepara repartos que el administrador debe confirmar.
 
-## Recorrido de las 12 diapositivas
+## Recorrido de las 14 diapositivas
 
 | Diapositiva | Tiempo orientativo | Qué explicar |
 |---|---:|---|
@@ -16,12 +16,14 @@ Versión actual: Regresión Logística v5 y asistente administrativo ReAct. Dura
 | 4. Clasificador y LLM | 45 s | LR predice el área. Claude conversa, decide herramientas y revisa coherencia. FastAPI valida y escribe. |
 | 5. Evolución | 45 s | NB v3 es histórico; v4 añadió palabras y caracteres; v5 aprendió de correcciones humanas. No prometer superioridad universal. |
 | 6. Recepción | 45 s | Separar falta de detalles, varias incidencias y margen bajo. Mostrar cuándo se crea ticket y cuándo hay revisión. |
-| 7. ReAct | 60 s | El modelo decide una herramienta, observa el resultado y elige el siguiente paso. La secuencia depende de la consulta. |
-| 8. Reparto | 45 s | Menor cantidad de tickets abiertos, misma área, empleados activos, tickets nuevos sin revisión. Es una aproximación a la carga. |
-| 9. Confirmación | 45 s | La propuesta no asigna. Confirmar verifica cambios y aplica el lote con auditoría, sin duplicarlo al reintentar. |
-| 10. Demo | 2 min | Hacer los dos recorridos descritos abajo. |
-| 11. Evidencia y límites | 45 s | 141 pruebas de software. Las métricas NLP son otra medida y todavía faltan evaluaciones independientes con clientes. |
-| 12. Cierre | 30 s | Explicar el valor añadido y los próximos pasos. |
+| 7. Patrones | 30 s | Tool Use ejecuta funciones permitidas. ReAct decide tras observar. Human in the Loop reserva decisiones a una persona. |
+| 8. ReAct | 45 s | El modelo decide una herramienta, observa el resultado y elige el siguiente paso. La secuencia depende de la consulta. |
+| 9. Reparto | 30 s | Menor cantidad de tickets abiertos, misma área, empleados activos, tickets nuevos sin revisión. Es una aproximación a la carga. |
+| 10. Confirmación | 30 s | La propuesta no asigna. Confirmar valida y aplica el lote con auditoría. Las revisiones de recepción también persisten en SQLite. |
+| 11. Demo | 2 min | Hacer los dos recorridos descritos abajo. |
+| 12. Evidencia | 30 s | 170 pruebas de software y 500 consultas con Anthropic: 407 tickets, 81 revisiones semánticas y doce fallos técnicos. |
+| 13. Concurrencia | 30 s | 20 simultáneas sin errores técnicos, p95 de 9,33 s. Con 40 hubo doce rechazos del proveedor. Mayor nivel validado, sin afirmar un máximo absoluto. |
+| 14. Cierre | 30 s | Explicar el valor añadido y los próximos pasos. La cola de llamadas todavía es una propuesta. |
 
 ## Demostración recomendada
 
@@ -33,7 +35,7 @@ Antes de empezar, iniciar API y frontend siguiendo `PRUEBA_INTEGRAL.md`. Entrar 
 4. Solicitar **Propón un reparto de los tickets nuevos de Logística**. Mostrar las herramientas, la tabla y la carga proyectada. Explicar que todavía no hay asignaciones.
 5. Pulsar **Confirmar asignaciones**. Mostrar los tickets asignados y su bitácora. Si no hay tickets elegibles, explicar ese resultado y preparar antes otro ejemplo de entrega ficticio.
 
-Como demostración alternativa de revisión humana: **me cobraron dos veces y mi pedido no llega** y después **las dos solicitudes son urgentes**. Revisar la cola antes de reiniciar la API, porque esa cola está en memoria. No hace falta mostrar todos los escenarios durante una exposición breve.
+Como demostración alternativa de revisión humana: **me cobraron dos veces y mi pedido no llega** y después **las dos solicitudes son urgentes**. Las revisiones quedan en SQLite y sobreviven al reinicio. También se pueden mostrar las revisiones importadas de la prueba: corregir el área de un caso claro y comprobar el ticket creado. No hace falta mostrar todos los escenarios durante una exposición breve.
 
 ## Cómo explicar cada patrón
 
@@ -71,8 +73,8 @@ Equilibra cantidad de tickets abiertos y atiende primero los nuevos más antiguo
 **¿Qué pasa si otro administrador modifica un ticket antes de confirmar?**
 La API vuelve a verificar tickets, área y empleados con sus cargas. Si cambiaron, rechaza la propuesta y solicita otra. Si falla una actualización durante el lote, revierte las anteriores. Un reintento exitoso no duplica la operación.
 
-**¿Qué demuestran las 141 pruebas?**
-Comprueban comportamiento y reglas de software con escenarios controlados. No significan 141 predicciones correctas ni exactitud del 100 % con clientes. Además se verificaron consultas con el LLM real y la interfaz en una base temporal.
+**¿Qué demuestran las 170 pruebas?**
+Comprueban comportamiento y reglas de software con escenarios controlados, incluyendo persistencia de revisiones, paginación y prevención de tickets duplicados. No significan 170 predicciones correctas ni exactitud del 100 % con clientes. En la prueba real se enviaron 500 consultas sintéticas repetidas: se crearon 407 tickets y hubo 81 revisiones semánticas y doce derivaciones por límite de concurrencia del proveedor. Esa prueba no acredita exactitud universal.
 
 **¿Qué datos salen del equipo?**
 Claude recibe el historial de recepción. En administración recibe la consulta y los metadatos observados, incluyendo nombres de empleados, códigos, estados y cargas; las herramientas excluyen textos de tickets, nombres de clientes y correos. SQLite y los artefactos permanecen locales; `.env` no se publica.
@@ -81,6 +83,9 @@ Claude recibe el historial de recepción. En administración recibe la consulta 
 Antes el administrador consultaba pantallas y asignaba individualmente. Ahora puede consultar en lenguaje natural, contrastar los resultados y aprobar un reparto de hasta 20 tickets con validación y auditoría.
 
 ## Cierre sugerido
+
+**¿Cuántas personas pueden consultar simultáneamente?**
+La medición con Anthropic real validó grupos de 20 solicitudes simultáneas sin errores técnicos: 340 consultas en ese nivel, con p95 de 9,33 segundos. Con 40 aparecieron doce errores 429 por el límite de concurrencia de la organización en Anthropic. Veinte es el mayor nivel comprobado sin errores, no un máximo absoluto; no se probaron los niveles 21 a 39. Las 500 sesiones guardadas y las 500 consultas totales de la prueba son medidas distintas de la concurrencia. Los 80 concurrentes anteriores se probaron con LLM simulado. Ver [resultados completos](PRUEBAS_CARGA.md).
 
 > La mejora extiende el proyecto desde la recepción hasta la gestión del trabajo. El clasificador propone el área, el agente consulta herramientas reales y la aplicación controla las operaciones. La persona conserva la decisión sobre las asignaciones. Los siguientes pasos serían medir resultados con consultas independientes y añadir cuentas de empleados con permisos.
 

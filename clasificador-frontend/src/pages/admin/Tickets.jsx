@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { notifyChange, request } from '../../api.js'
+import Pagination from '../../components/Pagination.jsx'
 import { Empty, ErrorBox, Icon, Loading, PageHeader, STATE_NAMES, StateBadge, dateTime, integer, percent, useResource } from '../../components/ui.jsx'
 
 const FILTERS = [['todos', 'Todos'], ['abiertos', 'Abiertos'], ['revision_manual', 'Revisión manual'], ['nuevo', 'Nuevos'], ['asignado', 'Asignados'], ['en_progreso', 'En progreso'], ['resuelto', 'Resueltos'], ['cerrado', 'Cerrados']]
@@ -94,7 +95,7 @@ export default function Tickets() {
   const areas = useResource(() => request('/admin/areas'))
   const list = useResource(() => request('/admin/tickets', { params: { estado: estado === 'todos' ? undefined : estado, area_id: areaId, q: params.get('q'), page, page_size: 15 } }), [estado, areaId, params.get('q'), page])
   const update = (changes) => { const next = new URLSearchParams(params); Object.entries(changes).forEach(([k, v]) => v === '' || v == null ? next.delete(k) : next.set(k, v)); if (!('page' in changes)) next.delete('page'); setParams(next) }
-  const pages = list.data ? Math.max(1, Math.ceil(list.data.total / list.data.page_size)) : 1
+  const pagination = list.data && <Pagination page={page} pageSize={list.data.page_size} total={list.data.total} onPage={(next) => update({ page: next })} disabled={list.loading} noun="tickets"/>
 
   return <section className={`section tickets-page${selected ? ' with-drawer' : ''}`}>
     <PageHeader kicker="BANDEJA" title="Tickets">Asigna cada ticket a un empleado del área, corrige el área si el modelo se equivocó y sigue su estado.</PageHeader>
@@ -106,6 +107,7 @@ export default function Tickets() {
       </div>
     </div>
     <ErrorBox error={list.error} onRetry={list.reload}/>
+    {pagination}
     {list.loading && !list.data ? <Loading/> : list.data && (list.data.items.length ? <div className="detail-card flush"><div className="table-wrap"><table className="data-table clickable">
       <thead><tr><th>Código</th><th>Cliente</th><th>Mensaje</th><th>Área</th><th>Estado</th><th>Empleado</th><th>Recibido</th></tr></thead>
       <tbody>{list.data.items.map((t) => <tr key={t.id} className={String(t.id) === selected ? 'selected' : ''} onClick={() => update({ id: t.id, page })} tabIndex={0} onKeyDown={(e) => e.key === 'Enter' && update({ id: t.id, page })}>
@@ -113,7 +115,7 @@ export default function Tickets() {
         <td>{t.area_nombre || <em className="muted">Sin área</em>}{t.corregido && <b className="chip warn-chip">corregido</b>}</td>
         <td><StateBadge state={t.estado}/></td><td>{t.empleado_nombre || '—'}</td><td className="nowrap">{dateTime(t.creado_en)}</td>
       </tr>)}</tbody></table></div>
-      <div className="pager"><span>{integer(list.data.total)} tickets</span><div><button type="button" className="secondary-button small" disabled={page <= 1} onClick={() => update({ page: page - 1 })}>Anterior</button><span>Página {page} de {pages}</span><button type="button" className="secondary-button small" disabled={page >= pages} onClick={() => update({ page: page + 1 })}>Siguiente</button></div></div>
+      {pagination}
     </div> : <Empty title="No hay tickets con estos filtros">Prueba con «Todos» o envía una consulta desde <a href="/soporte" target="_blank" rel="noreferrer">/soporte</a>.</Empty>)}
     {selected && <TicketDetail id={selected} areas={areas.data || []} onClose={() => update({ id: '', page })} onChanged={list.reload}/>}
   </section>

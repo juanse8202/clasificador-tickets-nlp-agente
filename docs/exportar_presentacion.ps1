@@ -7,7 +7,7 @@ $edgeOptions = @(
 )
 $edgePath = $edgeOptions | Where-Object { Test-Path -LiteralPath $_ } | Select-Object -First 1
 if (-not $edgePath) { throw 'No se encontró Edge. Abrir PRESENTACION.html y usar Imprimir / PDF.' }
-$profilePath = Join-Path $repoRoot '.pytest-tmp/edge-presentacion'
+$profilePath = Join-Path $repoRoot ('.pytest-tmp/edge-presentacion-' + [Guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Force -Path $profilePath | Out-Null
 $htmlPath = Join-Path $PSScriptRoot 'PRESENTACION.html'
 $pdfPath = Join-Path $PSScriptRoot 'PRESENTACION.pdf'

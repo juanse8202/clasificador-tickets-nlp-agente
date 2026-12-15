@@ -52,6 +52,8 @@ La incertidumbre numérica se separa de las incidencias múltiples. Un margen `p
 
 La política no garantiza detectar todo error: las probabilidades no están calibradas y el LLM también puede equivocarse. Detalle en [AGENTE_RECEPCION.md](AGENTE_RECEPCION.md).
 
+Las revisiones pendientes se conservan en SQLite, separadas de las conversaciones activas en memoria. Sobreviven al reinicio y se consultan con paginación. La decisión humana y el ticket se guardan en una transacción; repetir o concurrir sobre una revisión ya resuelta no duplica tickets. Se recuperaron los 93 casos exportados de la prueba real. Notificaciones y Tickets también permiten recorrer todos sus registros con controles arriba y abajo. Ver [pruebas y recuperación](PRUEBAS_CARGA.md).
+
 ## Asistente administrativo ReAct
 
 ![Flujo administrativo con ReAct](diagrama_asistente_administrativo.png)
@@ -68,13 +70,13 @@ Detalle de rutas, restricciones y demostración en [ASISTENTE_ADMINISTRATIVO.md]
 
 ## Persistencia y privacidad
 
-SQLite conserva tickets, empleados, áreas, notificaciones, bitácoras y propuestas administrativas. Las conversaciones y la cola de revisión de recepción están en memoria, expiran por inactividad y se pierden al reiniciar. Las propuestas administrativas pendientes sobreviven al reinicio hasta su vencimiento.
+SQLite conserva tickets, empleados, áreas, notificaciones, bitácoras, revisiones de recepción y propuestas administrativas. Las conversaciones activas están en memoria, expiran por inactividad y se pierden al reiniciar. Las revisiones pendientes persisten hasta su resolución; las propuestas administrativas sobreviven al reinicio hasta su vencimiento.
 
 Claude recibe el historial de recepción. En administración recibe la consulta y metadatos de herramientas: nombres de empleados y áreas, códigos, estados, fechas y cargas. Estas herramientas excluyen texto de tickets, nombres y correos de clientes. Los datos originales, bases locales, credenciales y temporales se excluyen de Git. Los pipelines v3/v4/v5 y sus informes agregados sí se publican para cargar y revisar el proyecto.
 
 ## Verificación y límites
 
-La suite completa registró 141 pruebas aprobadas, incluidas 15 del asistente administrativo, y el frontend compiló correctamente. Las pruebas cubren autenticación, restricciones de herramientas, reparto, ausencia de asignaciones antes de confirmar, datos desactualizados, cancelación, idempotencia y rollback a mitad del lote. Esto verifica comportamiento de software, no exactitud del 100 % del clasificador.
+La suite completa registró 170 pruebas aprobadas y el frontend compiló correctamente. Las pruebas cubren autenticación, restricciones de herramientas, reparto, ausencia de asignaciones antes de confirmar, datos desactualizados, cancelación, idempotencia, rollback, persistencia de revisiones y paginación. Esto verifica comportamiento de software, no exactitud del 100 % del clasificador.
 
 En una base temporal, el LLM real realizó consultas de tickets y carga, preparó una propuesta y se verificaron cuatro asignaciones confirmadas. La revisión visual en Edge comprobó Enter, propuesta y confirmación de cinco tickets ficticios, visibles como asignados. No se modificaron tickets reales en estas pruebas.
 

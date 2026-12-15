@@ -274,20 +274,22 @@ def patch_ticket(ticket_id: int, payload: TicketUpdate, conn: sqlite3.Connection
 
 @protected.get('/notificaciones')
 def list_notifications(area_id: int | None = None, solo_no_leidas: bool = False,
-                       limit: int = Query(default=50, ge=1, le=200), conn: sqlite3.Connection = Depends(get_db)):
+                       limit: int = Query(default=50, ge=1, le=200),
+                       page: int = Query(default=1, ge=1), conn: sqlite3.Connection = Depends(get_db)):
     where, params = [], []
     if area_id is not None:
         where.append('n.area_id = ?'); params.append(area_id)
     if solo_no_leidas:
         where.append('n.leida = 0')
     clause = (' WHERE ' + ' AND '.join(where)) if where else ''
+    total = conn.execute('SELECT COUNT(*) FROM notificaciones n' + clause, params).fetchone()[0]
     rows = conn.execute('SELECT n.*, a.nombre AS area_nombre, t.codigo, t.estado AS ticket_estado '
                         'FROM notificaciones n JOIN areas a ON a.id = n.area_id JOIN tickets t ON t.id = n.ticket_id'
-                        + clause + ' ORDER BY n.id DESC LIMIT ?', [*params, limit])
+                        + clause + ' ORDER BY n.id DESC LIMIT ? OFFSET ?', [*params, limit, (page - 1) * limit])
     unread = {r['area_id']: r['n'] for r in conn.execute(
         'SELECT area_id, COUNT(*) n FROM notificaciones WHERE leida = 0 GROUP BY area_id')}
     return {'items': [{**dict(r), 'leida': bool(r['leida'])} for r in rows], 'no_leidas_por_area': unread,
-            'no_leidas_total': sum(unread.values())}
+            'no_leidas_total': sum(unread.values()), 'total': total, 'page': page, 'page_size': limit}
 
 
 @protected.patch('/notificaciones/{notification_id}')

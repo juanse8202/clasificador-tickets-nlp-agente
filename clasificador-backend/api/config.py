@@ -71,6 +71,8 @@ class Settings:
     review_threshold: float | None = field(default_factory=_threshold)
     token_ttl_seconds: int = 8 * 3600
     rate_limit_per_minute: int = 10
+    chat_ip_limit_per_minute: int = field(default_factory=lambda: max(
+        1, int(os.environ.get('CHAT_IP_LIMIT_PER_MINUTE', '120'))))
     human_manifest: Path = ROOT / 'data/raw/custom/human_evaluation_clients_manifest.json'
 
     @property

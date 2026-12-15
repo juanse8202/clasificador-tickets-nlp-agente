@@ -80,7 +80,7 @@ Box 620 830 560 125 '5. Revisar coherencia del área' 'El LLM contrasta la suger
 Arrow @(@(1180,860),@(1320,860))
 Label 'Desacuerdo' 1180 816 140
 Arrow @(@(1530,565),@(1530,830))
-Box 1320 830 420 150 'Revisión humana' '/admin/revisiones-agente`nAprobar, corregir o rechazar'.Replace('`n',"`n")
+Box 1320 830 420 150 'Revisión humana' 'Guardar pendiente en SQLite`n/admin/revisiones-agente`nAprobar, corregir o rechazar'.Replace('`n',"`n")
 
 Arrow @(@(900,955),@(900,1040))
 Label 'Área coherente y disponible' 620 975 560

@@ -1,0 +1,205 @@
+{
+  "date_utc": "2026-12-15T02:41:35.635486+00:00",
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "logical_cpus": 16,
+    "workers": 1
+  },
+  "llm": "Simulado: 150 ms por llamada; revisión semántica siempre positiva",
+  "batches": [
+    {
+      "path": "/agent/chat",
+      "concurrency": 1,
+      "requests": 20,
+      "seconds": 7.325,
+      "requests_per_second": 2.73,
+      "p50_seconds": 0.365,
+      "p95_seconds": 0.386,
+      "max_seconds": 0.386,
+      "statuses": {
+        "200": 20
+      },
+      "successful_operations": 20
+    },
+    {
+      "path": "/agent/chat",
+      "concurrency": 5,
+      "requests": 20,
+      "seconds": 1.581,
+      "requests_per_second": 12.65,
+      "p50_seconds": 0.361,
+      "p95_seconds": 0.507,
+      "max_seconds": 0.507,
+      "statuses": {
+        "200": 20
+      },
+      "successful_operations": 20
+    },
+    {
+      "path": "/agent/chat",
+      "concurrency": 10,
+      "requests": 20,
+      "seconds": 0.875,
+      "requests_per_second": 22.86,
+      "p50_seconds": 0.371,
+      "p95_seconds": 0.517,
+      "max_seconds": 0.517,
+      "statuses": {
+        "200": 20
+      },
+      "successful_operations": 20
+    },
+    {
+      "path": "/agent/chat",
+      "concurrency": 20,
+      "requests": 40,
+      "seconds": 1.184,
+      "requests_per_second": 33.78,
+      "p50_seconds": 0.441,
+      "p95_seconds": 0.78,
+      "max_seconds": 0.845,
+      "statuses": {
+        "200": 40
+      },
+      "successful_operations": 40
+    },
+    {
+      "path": "/agent/chat",
+      "concurrency": 40,
+      "requests": 80,
+      "seconds": 1.889,
+      "requests_per_second": 42.36,
+      "p50_seconds": 0.685,
+      "p95_seconds": 1.763,
+      "max_seconds": 1.821,
+      "statuses": {
+        "200": 80
+      },
+      "successful_operations": 80
+    },
+    {
+      "path": "/agent/chat",
+      "concurrency": 80,
+      "requests": 80,
+      "seconds": 1.926,
+      "requests_per_second": 41.54,
+      "p50_seconds": 1.199,
+      "p95_seconds": 1.776,
+      "max_seconds": 1.816,
+      "statuses": {
+        "200": 80
+      },
+      "successful_operations": 80
+    },
+    {
+      "path": "/admin/assistant/chat",
+      "concurrency": 1,
+      "requests": 20,
+      "seconds": 6.307,
+      "requests_per_second": 3.17,
+      "p50_seconds": 0.315,
+      "p95_seconds": 0.32,
+      "max_seconds": 0.32,
+      "statuses": {
+        "200": 20
+      },
+      "successful_operations": 20
+    },
+    {
+      "path": "/admin/assistant/chat",
+      "concurrency": 5,
+      "requests": 20,
+      "seconds": 1.326,
+      "requests_per_second": 15.08,
+      "p50_seconds": 0.321,
+      "p95_seconds": 0.347,
+      "max_seconds": 0.347,
+      "statuses": {
+        "200": 20
+      },
+      "successful_operations": 20
+    },
+    {
+      "path": "/admin/assistant/chat",
+      "concurrency": 10,
+      "requests": 20,
+      "seconds": 0.779,
+      "requests_per_second": 25.69,
+      "p50_seconds": 0.347,
+      "p95_seconds": 0.415,
+      "max_seconds": 0.415,
+      "statuses": {
+        "200": 20
+      },
+      "successful_operations": 20
+    },
+    {
+      "path": "/admin/assistant/chat",
+      "concurrency": 20,
+      "requests": 40,
+      "seconds": 0.853,
+      "requests_per_second": 46.91,
+      "p50_seconds": 0.352,
+      "p95_seconds": 0.487,
+      "max_seconds": 0.492,
+      "statuses": {
+        "200": 40
+      },
+      "successful_operations": 40
+    },
+    {
+      "path": "/admin/assistant/chat",
+      "concurrency": 40,
+      "requests": 80,
+      "seconds": 1.299,
+      "requests_per_second": 61.6,
+      "p50_seconds": 0.458,
+      "p95_seconds": 0.791,
+      "max_seconds": 0.819,
+      "statuses": {
+        "200": 80
+      },
+      "successful_operations": 80
+    },
+    {
+      "path": "/admin/assistant/chat",
+      "concurrency": 80,
+      "requests": 80,
+      "seconds": 1.773,
+      "requests_per_second": 45.12,
+      "p50_seconds": 1.199,
+      "p95_seconds": 1.625,
+      "max_seconds": 1.677,
+      "statuses": {
+        "200": 80
+      },
+      "successful_operations": 80
+    }
+  ],
+  "rate_limit": {
+    "/agent/chat": {
+      "200": 5,
+      "429": 1
+    },
+    "/admin/assistant/chat": {
+      "200": 10,
+      "429": 1
+    }
+  },
+  "isolation": {
+    "conversations": 40,
+    "correct_ticket_histories": 40,
+    "distinct_sessions": 40
+  },
+  "session_boundary": {
+    "before": {
+      "sessions": 500
+    },
+    "continue_oldest_http": 200,
+    "after": {
+      "sessions": 500
+    },
+    "new_session_when_full_http": 429
+  }
+}

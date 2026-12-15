@@ -1,0 +1,123 @@
+{
+  "date_local": "2026-12-14",
+  "provider": "Anthropic",
+  "model": "claude-haiku-4-5-20251001",
+  "total_queries": 500,
+  "planned_by_area": {
+    "Soporte TI": 84,
+    "Finanzas": 84,
+    "Logística": 83,
+    "Ventas": 83,
+    "Marketing": 83,
+    "Atención al Cliente": 83
+  },
+  "submitted_by_area": {
+    "Soporte TI": 84,
+    "Finanzas": 84,
+    "Logística": 83,
+    "Ventas": 83,
+    "Marketing": 83,
+    "Atención al Cliente": 83
+  },
+  "tickets_by_area": {
+    "Atención al Cliente": 66,
+    "Finanzas": 83,
+    "Logística": 81,
+    "Marketing": 33,
+    "Soporte TI": 80,
+    "Ventas": 64
+  },
+  "created_tickets": 407,
+  "unassigned_tickets": 407,
+  "semantic_handoffs": 81,
+  "technical_handoffs": 12,
+  "wrong_auto_routes_in_these_examples": 0,
+  "levels": [
+    {
+      "concurrency": 1,
+      "requests": 7,
+      "p95_seconds": 4.411,
+      "max_seconds": 4.411,
+      "technical_errors": 0,
+      "tickets": 7
+    },
+    {
+      "concurrency": 2,
+      "requests": 12,
+      "p95_seconds": 4.924,
+      "max_seconds": 4.924,
+      "technical_errors": 0,
+      "tickets": 10
+    },
+    {
+      "concurrency": 5,
+      "requests": 30,
+      "p95_seconds": 4.161,
+      "max_seconds": 4.196,
+      "technical_errors": 0,
+      "tickets": 25
+    },
+    {
+      "concurrency": 10,
+      "requests": 60,
+      "p95_seconds": 4.53,
+      "max_seconds": 6.156,
+      "technical_errors": 0,
+      "tickets": 50
+    },
+    {
+      "concurrency": 11,
+      "requests": 11,
+      "p95_seconds": 4.564,
+      "max_seconds": 4.564,
+      "technical_errors": 0,
+      "tickets": 9
+    },
+    {
+      "concurrency": 20,
+      "requests": 340,
+      "p95_seconds": 9.33,
+      "max_seconds": 10.581,
+      "technical_errors": 0,
+      "tickets": 283
+    },
+    {
+      "concurrency": 40,
+      "requests": 40,
+      "p95_seconds": 6.964,
+      "max_seconds": 7.179,
+      "technical_errors": 12,
+      "tickets": 23
+    }
+  ],
+  "backend_statuses": {
+    "200": 500
+  },
+  "provider_statuses": {
+    "200": 976,
+    "429": 12
+  },
+  "provider_attempts": 988,
+  "reported_token_cost_usd": 1.145573,
+  "unverified_consumption_reserve_usd": 0.121051,
+  "conservative_budget_consumed_usd": 1.266624,
+  "budget_usd": 3.5,
+  "tokens": {
+    "input_tokens": 589453,
+    "output_tokens": 111224,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0
+  },
+  "highest_tested_without_technical_errors": 20,
+  "exact_maximum_unknown": true,
+  "observed_provider_failure": "Organization concurrent request limit exceeded (HTTP 429).",
+  "database_integrity": "ok",
+  "original_tickets_preserved": 50,
+  "conditions": {
+    "workers": 1,
+    "transport": "HTTP loopback",
+    "local_rate_limits_bypassed": true,
+    "synthetic_unique_texts": 30,
+    "notes": "Consultas nuevas de un turno; recepción; módulos no mezclados. 40 concurrentes falló; niveles 21-39 y mayores no evaluados. Revisiones exportadas, no cargadas en el servidor habitual."
+  }
+}
